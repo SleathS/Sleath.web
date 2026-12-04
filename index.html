@@ -1,335 +1,529 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SLEATH.WORLD - Jasa Pembuatan Website</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-:root{--green:#78ef91;--dark:#071b12;--panel:#102b1d}
-html{scroll-behavior:smooth}
-body{font-family:Poppins,sans-serif;background:#071b12;color:#fff;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at top,#174b2b,#071b12 65%)}
-.leaves{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.13;background-image:radial-gradient(ellipse at 20% 20%,#8cff9b 0 2px,transparent 3px),radial-gradient(ellipse at 80% 60%,#8cff9b 0 3px,transparent 4px);background-size:100px 130px,160px 180px;animation:leaves 18s linear infinite}
-@keyframes leaves{to{background-position:100px 500px,-160px 600px}}
-header{position:sticky;top:0;z-index:50;background:#071b12ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff15}
-.nav{max-width:1150px;margin:auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-.logo{font-size:22px;font-weight:900;color:var(--green);letter-spacing:1px}
-.logo span{color:white}
-nav{display:flex;gap:22px;align-items:center}
-nav a{color:#d8e9db;text-decoration:none;font-size:13px;font-weight:600}
-nav a:hover{color:var(--green)}
-.discord{background:#5865f2;color:white!important;padding:10px 16px;border-radius:30px}
-.hero{max-width:1150px;margin:auto;padding:95px 20px 85px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:35px}
-.tag{display:inline-block;background:#193e29;border:1px solid #4e9f60;color:var(--green);padding:8px 15px;border-radius:30px;font-size:12px;font-weight:700;margin-bottom:20px}
-h1{font-size:clamp(35px,6vw,65px);line-height:1.12;font-weight:900;margin-bottom:20px}
-h1 span{color:var(--green)}
-.hero p{color:#b9d0bf;line-height:1.8;font-size:14px;max-width:560px}
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.btn{border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 20px;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;transition:.25s}
-.btn:hover{transform:translateY(-3px)}
-.primary{background:var(--green);color:#092012}
-.secondary{background:#193e29;color:white;border:1px solid #4b7957}
-.hero-art{height:330px;display:flex;align-items:center;justify-content:center;position:relative}
-.hero-art:before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#65e98720;filter:blur(30px)}
-.mascot{font-size:145px;position:relative;filter:drop-shadow(0 0 25px #65e98755);animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-18px) rotate(3deg)}}
-.section{max-width:1150px;margin:auto;padding:65px 20px}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title h2{font-size:clamp(25px,4vw,38px);font-weight:900}
-.section-title h2 span{color:var(--green)}
-.section-title p{font-size:13px;color:#a8c2ae;margin-top:9px}
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.price-card{background:linear-gradient(145deg,#153b25,#0c2418);border:1px solid #ffffff16;border-radius:20px;padding:27px;transition:.3s}
-.price-card:hover{transform:translateY(-8px);border-color:var(--green)}
-.price-card.featured{border:1px solid var(--green)}
-.price-card h3{font-size:19px}
-.price-card .desc{font-size:12px;color:#a8c2ae;margin:7px 0 20px}
-.price{font-size:29px;font-weight:900;color:var(--green)}
-.price small{font-size:11px;color:#a8c2ae;font-weight:500}
-.price-card ul{list-style:none;margin:22px 0}
-.price-card li{font-size:12px;color:#d0e2d4;margin:12px 0}
-.price-card li i{color:var(--green);margin-right:8px}
-.price-card .btn{width:100%}
-.order-wrap{max-width:750px;margin:auto;background:#102b1d;border:1px solid #ffffff18;border-radius:22px;padding:30px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.field{margin-bottom:17px}
-.field.full{grid-column:1/-1}
-label{display:block;font-size:12px;font-weight:700;color:#d6ebda;margin-bottom:8px}
-input,select,textarea{width:100%;background:#071b12;border:1px solid #31533b;color:white;padding:13px 14px;border-radius:10px;font:inherit;font-size:13px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--green)}
-textarea{min-height:115px;resize:vertical}
-input[type=file]{padding:10px}
-.preview{display:none;max-width:180px;max-height:180px;margin-top:12px;border-radius:10px;border:1px solid #ffffff30}
-.qris{text-align:center;margin:20px 0;padding:20px;background:#071b12;border-radius:15px}
-.qris img{width:200px;max-width:100%;border-radius:10px;background:white}
-.qris p{font-size:12px;color:#a8c2ae;margin-top:10px}
-.submit{width:100%;margin-top:10px}
-.status{font-size:12px;margin-top:12px;text-align:center;color:var(--green);overflow-wrap:anywhere}
-footer{border-top:1px solid #ffffff15;padding:30px 20px;text-align:center;color:#8eaa96;font-size:12px}
-footer strong{color:var(--green)}
-.floating-character{position:fixed;right:18px;bottom:15px;z-index:40;width:115px;text-align:center;animation:float 3.5s ease-in-out infinite}
-.floating-character img{width:100%;max-height:145px;object-fit:contain;filter:drop-shadow(0 5px 15px #0009)}
-.promo-text{background:#102b1d;border:1px solid #5cbd71;border-radius:10px;padding:7px 9px;font-size:9px;font-weight:800;color:var(--green);line-height:1.4;animation:glow 2s infinite;transition:opacity .3s}
-@keyframes glow{50%{box-shadow:0 0 15px #5cbd7160}}
-@media(max-width:800px){
- nav{gap:10px}nav a{font-size:11px}
- .hero{grid-template-columns:1fr;text-align:center;padding-top:65px}
- .hero p{margin:auto}.hero-buttons{justify-content:center}
- .hero-art{height:200px}.mascot{font-size:110px}
- .pricing{grid-template-columns:1fr}
-}
-@media(max-width:500px){
- .nav{padding:13px}.logo{font-size:18px}
- nav a:not(.discord){display:none}
- .order-wrap{padding:20px}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .floating-character{width:85px;right:8px;bottom:8px}
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleath — Anime Ocean Voyage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-top: #1e90ff;
+            --sky-mid: #70c5ff;
+            --sky-horizon: #e0f6ff;
+            --sun-glow: #fff5cc;
+            --ocean-back: #1b6ca8;
+            --ocean-mid: #1282a2;
+            --ocean-front: #0a1128;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --accent-gold: #ffb703;
+            --accent-coral: #fb8500;
+            --ink-dark: #2b0f21;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-horizon) 75%, var(--ocean-back) 75%);
+            color: var(--ink-dark);
+            position: relative;
+        }
+
+        /* --- LANGIT ANIME & MATAHARI --- */
+        .sky-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .anime-sun {
+            position: absolute;
+            top: 8%;
+            right: 12%;
+            width: 110px;
+            height: 110px;
+            background: radial-gradient(circle, #ffffff 30%, var(--sun-glow) 70%, rgba(255,245,204,0) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 60px 25px rgba(255, 255, 255, 0.7);
+            animation: pulseSun 6s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulseSun {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.08); opacity: 1; }
+        }
+
+        /* --- AWAN ANIME CUMULUS --- */
+        .cloud {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 100px;
+            opacity: 0.92;
+            box-shadow: 0 10px 25px rgba(28, 110, 164, 0.15), inset 0 -8px 15px #d4efff;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+        }
+        .cloud-1 {
+            width: 220px;
+            height: 65px;
+            top: 12%;
+            left: -250px;
+            animation: driftCloud 45s linear infinite;
+        }
+        .cloud-1::before { width: 100px; height: 100px; top: -50px; left: 35px; }
+        .cloud-1::after { width: 75px; height: 75px; top: -30px; right: 30px; }
+
+        .cloud-2 {
+            width: 160px;
+            height: 50px;
+            top: 24%;
+            left: -200px;
+            opacity: 0.8;
+            animation: driftCloud 65s linear infinite 12s;
+        }
+        .cloud-2::before { width: 75px; height: 75px; top: -38px; left: 25px; }
+        .cloud-2::after { width: 55px; height: 55px; top: -22px; right: 20px; }
+
+        .cloud-3 {
+            width: 280px;
+            height: 80px;
+            top: 6%;
+            left: -320px;
+            opacity: 0.75;
+            animation: driftCloud 80s linear infinite 28s;
+        }
+        .cloud-3::before { width: 130px; height: 130px; top: -65px; left: 45px; }
+        .cloud-3::after { width: 95px; height: 95px; top: -40px; right: 40px; }
+
+        @keyframes driftCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 400px)); }
+        }
+
+        /* --- BURUNG CAMAR --- */
+        .seagull {
+            position: absolute;
+            top: 18%;
+            left: -10%;
+            animation: flyAcross 28s linear infinite;
+        }
+        @keyframes flyAcross {
+            0% { transform: translate(0, 0) scale(0.8); }
+            50% { transform: translate(55vw, -30px) scale(0.95); }
+            100% { transform: translate(115vw, 10px) scale(0.75); }
+        }
+
+        /* --- KAPAL BERLAYAR --- */
+        .ship-wrapper {
+            position: absolute;
+            bottom: 21vh;
+            left: -180px;
+            width: 150px;
+            z-index: 2;
+            animation: sailAcross 38s linear infinite;
+        }
+
+        .ship-bob {
+            animation: shipBobbing 3.2s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+
+        @keyframes sailAcross {
+            0% { left: -180px; }
+            100% { left: 105vw; }
+        }
+
+        @keyframes shipBobbing {
+            0%, 100% { transform: translateY(0px) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(4deg); }
+        }
+
+        /* --- ANIMASI OMBAK LAUT ANIME --- */
+        .ocean-waves {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 26vh;
+            min-height: 160px;
+            z-index: 3;
+        }
+
+        .waves-svg {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .parallax > use {
+            animation: moveForever 25s cubic-bezier(.55,.5,.45,.5) infinite;
+        }
+        .parallax > use:nth-child(1) {
+            animation-delay: -2s;
+            animation-duration: 7s;
+        }
+        .parallax > use:nth-child(2) {
+            animation-delay: -3s;
+            animation-duration: 10s;
+        }
+        .parallax > use:nth-child(3) {
+            animation-delay: -4s;
+            animation-duration: 13s;
+        }
+        .parallax > use:nth-child(4) {
+            animation-delay: -5s;
+            animation-duration: 18s;
+        }
+
+        @keyframes moveForever {
+            0% { transform: translate3d(-90px,0,0); }
+            100% { transform: translate3d(85px,0,0); }
+        }
+
+        /* --- KONTEN UTAMA --- */
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 20px 260px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* --- MASKOT TENGKORAK SLEATH --- */
+        .mascot-badge {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            background: #ffffff;
+            border-radius: 50%;
+            border: 5px solid var(--ink-dark);
+            box-shadow: 0 12px 0 var(--ink-dark), 0 20px 35px rgba(10, 17, 40, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: floatMascot 4s ease-in-out infinite;
+        }
+
+        .mascot-badge:hover {
+            transform: scale(1.1) rotate(-6deg);
+        }
+
+        @keyframes floatMascot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mascot-svg {
+            width: 125px;
+            height: 125px;
+        }
+
+        /* --- KARTU PROFIL & NAVIGASI --- */
+        .hero-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 3px solid var(--ink-dark);
+            border-radius: 28px;
+            padding: 36px 32px;
+            box-shadow: 0 10px 0 var(--ink-dark), 0 25px 50px rgba(0, 40, 85, 0.2);
+            width: 100%;
+            margin-bottom: 28px;
+        }
+
+        .badge-tag {
+            display: inline-block;
+            background: var(--accent-gold);
+            color: var(--ink-dark);
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 6px 16px;
+            border-radius: 50px;
+            border: 2px solid var(--ink-dark);
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: clamp(2.4rem, 5vw, 3.5rem);
+            color: var(--ink-dark);
+            line-height: 1.1;
+            margin-bottom: 12px;
+            text-shadow: 2px 2px 0px #ffffff;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #1d3557;
+            max-width: 580px;
+            margin: 0 auto 28px;
+            line-height: 1.6;
+            font-weight: 600;
+        }
+
+        /* --- TOMBOL LINK --- */
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 16px;
+            width: 100%;
+        }
+
+        .btn-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            background: #ffffff;
+            color: var(--ink-dark);
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 15px 22px;
+            border-radius: 16px;
+            border: 3px solid var(--ink-dark);
+            box-shadow: 0 6px 0 var(--ink-dark);
+            transition: all 0.15s ease;
+        }
+
+        .btn-link:hover {
+            background: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 var(--ink-dark);
+        }
+
+        .btn-link:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 var(--ink-dark);
+        }
+
+        .btn-primary {
+            background: #38b6ff;
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background: #1e90ff;
+            color: #ffffff;
+        }
+
+        /* --- SECTION PROJECT / KARTU INFO --- */
+        .cards-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.9);
+            border: 3px solid var(--ink-dark);
+            border-radius: 22px;
+            padding: 24px;
+            text-align: left;
+            box-shadow: 0 8px 0 var(--ink-dark);
+            transition: transform 0.25s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-card p {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #2b4162;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        @media (max-width: 600px) {
+            .ship-wrapper {
+                bottom: 18vh;
+                width: 115px;
+            }
+            .ocean-waves {
+                height: 22vh;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="leaves"></div>
 
-<header>
- <div class="nav">
-  <div class="logo">SLEATH<span>.WORLD</span></div>
-  <nav>
-   <a href="#home">Home</a>
-   <a href="#harga">Harga</a>
-   <a href="#order">Order</a>
-   <a class="discord" href="https://discord.gg/Uz2QYYsJMr" target="_blank" rel="noopener"><i class="fab fa-discord"></i> Join Discord</a>
-  </nav>
- </div>
-</header>
+    <!-- LATAR BELAKANG LAUT ANIME -->
+    <div class="sky-scene">
+        <div class="anime-sun"></div>
+        
+        <!-- Awan Anime -->
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
 
-<main>
-<section class="hero" id="home">
- <div>
-  <div class="tag"><i class="fas fa-leaf"></i> WEBSITE DEVELOPMENT SERVICE</div>
-  <h1>Jasa Pembuatan Website <span>Cepat & Rapi</span></h1>
-  <p>Wujudkan website impianmu bersama Sleath.World. Desain modern, tampilan menarik, responsif di semua perangkat, dan harga ramah di kantong.</p>
-  <div class="hero-buttons">
-   <a href="#harga" class="btn primary"><i class="fas fa-tags"></i> Lihat Harga</a>
-   <a href="https://discord.gg/Uz2QYYsJMr" target="_blank" rel="noopener" class="btn secondary"><i class="fab fa-discord"></i> Join Discord</a>
-   <button class="btn secondary" type="button" onclick="copyDiscord()"><i class="fas fa-copy"></i> Copy Invite</button>
-  </div>
-  <div class="status" id="copyStatus"></div>
- </div>
- <div class="hero-art"><div class="mascot">💀</div></div>
-</section>
+        <!-- Burung Camar -->
+        <svg class="seagull" width="40" height="20" viewBox="0 0 40 20" fill="none">
+            <path d="M2 14C8 4 16 6 20 14C24 6 32 4 38 14" stroke="#2b0f21" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
 
-<section class="section" id="harga">
- <div class="section-title">
-  <h2>PILIH <span>PAKET WEBSITE</span></h2>
-  <p>Sesuaikan dengan kebutuhan dan budget kamu.</p>
- </div>
- <div class="pricing">
-  <div class="price-card">
-   <h3>Starter</h3><p class="desc">Link Bio / Personal</p>
-   <div class="price">Rp30.000 <small>/ project</small></div>
-   <ul>
-    <li><i class="fas fa-check"></i> Website personal</li>
-    <li><i class="fas fa-check"></i> Link media sosial</li>
-    <li><i class="fas fa-check"></i> Tampilan responsif</li>
-    <li><i class="fas fa-check"></i> Desain sederhana</li>
-   </ul>
-   <button class="btn primary" onclick="choosePackage('Starter - Rp30.000')">Pilih Paket</button>
-  </div>
-  <div class="price-card featured">
-   <h3>Pro</h3><p class="desc">Katalog / Store</p>
-   <div class="price">Rp50.000 <small>/ project</small></div>
-   <ul>
-    <li><i class="fas fa-check"></i> Website katalog produk</li>
-    <li><i class="fas fa-check"></i> Tombol pemesanan</li>
-    <li><i class="fas fa-check"></i> Tampilan responsif</li>
-    <li><i class="fas fa-check"></i> Desain lebih lengkap</li>
-   </ul>
-   <button class="btn primary" onclick="choosePackage('Pro - Rp50.000')">Pilih Paket</button>
-  </div>
-  <div class="price-card">
-   <h3>Custom</h3><p class="desc">Full Fitur / Request</p>
-   <div class="price">Rp100.000 <small>/ project</small></div>
-   <ul>
-    <li><i class="fas fa-check"></i> Fitur sesuai permintaan</li>
-    <li><i class="fas fa-check"></i> Desain custom</li>
-    <li><i class="fas fa-check"></i> Tampilan responsif</li>
-    <li><i class="fas fa-check"></i> Konsultasi kebutuhan</li>
-   </ul>
-   <button class="btn primary" onclick="choosePackage('Custom - Rp100.000')">Pilih Paket</button>
-  </div>
- </div>
-</section>
+        <!-- KAPAL BERLAYAR DENGAN BENDERA MASKOT -->
+        <div class="ship-wrapper">
+            <svg class="ship-bob" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tiang Layar -->
+                <rect x="96" y="25" width="7" height="105" rx="3" fill="#4a2511" stroke="#2b0f21" stroke-width="3"/>
+                <rect x="65" y="55" width="70" height="5" rx="2" fill="#4a2511" stroke="#2b0f21" stroke-width="2.5"/>
+                
+                <!-- Bendera Kecil di Puncak -->
+                <path d="M103 26L132 33L103 40V26Z" fill="#ffb703" stroke="#2b0f21" stroke-width="2.5" stroke-linejoin="round"/>
+                
+                <!-- Layar Utama Mengembang -->
+                <path d="M62 60C50 85 52 105 64 120C90 114 115 114 140 120C152 105 150 85 138 60C115 65 88 65 62 60Z" fill="#ffffff" stroke="#2b0f21" stroke-width="3.5" stroke-linejoin="round"/>
+                <!-- Bayangan Anime di Layar -->
+                <path d="M64 112C90 107 115 107 139 113L140 120C115 114 90 114 64 120V112Z" fill="#d8efff"/>
+                
+                <!-- Mini Maskot di Layar Kapal -->
+                <ellipse cx="101" cy="89" rx="14" ry="11" fill="#f2f2f2" stroke="#2b0f21" stroke-width="2"/>
+                <circle cx="96" cy="89" r="3" fill="#2b0f21"/>
+                <circle cx="106" cy="89" r="3" fill="#2b0f21"/>
 
-<section class="section" id="order">
- <div class="section-title">
-  <h2>FORM <span>PEMESANAN</span></h2>
-  <p>Isi detail pesanan dengan benar sebelum mengirim.</p>
- </div>
- <div class="order-wrap">
-  <form id="orderForm">
-   <div class="form-grid">
-    <div class="field">
-     <label for="customer">Nama / Username</label>
-     <input type="text" id="customer" placeholder="Masukkan nama kamu" required>
+                <!-- Badan Kapal Kayu -->
+                <path d="M25 125H175L158 158H45L25 125Z" fill="#8d4925" stroke="#2b0f21" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M20 120H180V128H20V120Z" fill="#ffb703" stroke="#2b0f21" stroke-width="3" stroke-linejoin="round"/>
+                <!-- Jendela Bulat Kapal -->
+                <circle cx="65" cy="141" r="5" fill="#70c5ff" stroke="#2b0f21" stroke-width="2.5"/>
+                <circle cx="100" cy="141" r="5" fill="#70c5ff" stroke="#2b0f21" stroke-width="2.5"/>
+                <circle cx="135" cy="141" r="5" fill="#70c5ff" stroke="#2b0f21" stroke-width="2.5"/>
+            </svg>
+        </div>
+
+        <!-- OMBAK BERLAPIS (ANIMASI HALUS) -->
+        <div class="ocean-waves">
+            <svg class="waves-svg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 24 150 28" preserveAspectRatio="none" shape-rendering="auto">
+                <defs>
+                    <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z" />
+                </defs>
+                <g class="parallax">
+                    <use xlink:href="#gentle-wave" x="48" y="0" fill="rgba(27, 108, 168, 0.75)" />
+                    <use xlink:href="#gentle-wave" x="48" y="3" fill="rgba(18, 130, 162, 0.85)" />
+                    <use xlink:href="#gentle-wave" x="48" y="5" fill="rgba(72, 202, 228, 0.7)" />
+                    <use xlink:href="#gentle-wave" x="48" y="7" fill="#023e8a" />
+                </g>
+            </svg>
+        </div>
     </div>
-    <div class="field">
-     <label for="package">Pilih Paket</label>
-     <select id="package" required>
-      <option value="">-- Pilih Paket --</option>
-      <option>Starter - Rp30.000</option>
-      <option>Pro - Rp50.000</option>
-      <option>Custom - Rp100.000</option>
-     </select>
-    </div>
-    <div class="field full">
-     <label for="details">Detail Permintaan Website</label>
-     <textarea id="details" placeholder="Jelaskan website yang ingin kamu buat, warna, fitur, referensi, dan lainnya..." required></textarea>
-    </div>
-    <div class="field full">
-     <label for="proof">Upload Bukti Transfer</label>
-     <input type="file" id="proof" accept="image/*" required>
-     <img id="preview" class="preview" alt="Preview bukti transfer">
-    </div>
-   </div>
-   <div class="qris">
-    <p style="margin-bottom:12px;color:white;font-weight:700">SCAN QRIS UNTUK PEMBAYARAN</p>
-    <img src="qris.jpg" alt="QRIS pembayaran" onerror="this.style.display='none';document.getElementById('qrisError').style.display='block'">
-    <p id="qrisError" style="display:none;color:#ffb4b4">Gambar QRIS belum ditemukan. Upload file bernama qris.jpg ke folder website.</p>
-    <p>Pastikan nominal pembayaran sesuai paket yang dipilih.</p>
-   </div>
-   <button type="submit" class="btn primary submit" id="submitBtn"><i class="fab fa-discord"></i> Kirim Pesanan ke Discord</button>
-   <div class="status" id="status" role="status"></div>
-  </form>
- </div>
-</section>
-</main>
 
-<div class="floating-character">
- <img src="karakter.png" alt="Karakter Sleath" onerror="this.style.display='none'">
- <div class="promo-text" id="promoText">BUAT WEBSITE MU LEBIH MENARIK DENGAN SLEATH.WORLD</div>
-</div>
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+        
+        <!-- MASKOT TENGKORAK SLEATH (DIBUAT ULANG PRESISI DARI GAMBAR KAMU) -->
+        <div class="mascot-badge" title="Sleath Mascot" onclick="this.style.transform='scale(1.18) rotate(360deg)'; setTimeout(()=>this.style.transform='', 600)">
+            <svg class="mascot-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outline Luar Tebal Ungu Gelap -->
+                <path d="M112 24C56 24 22 58 22 96C22 128 48 144 82 144C84 158 87 174 94 174C99 174 101 163 103 163C105 163 107 176 113 176C119 176 121 161 124 161C127 161 129 171 134 171C140 171 143 155 145 142C178 137 198 117 198 89C198 51 164 24 112 24Z" fill="#320d26"/>
+                
+                <!-- Bayangan Bawah Kepala -->
+                <path d="M112 31C62 31 30 61 30 95C30 123 53 137 86 137L92 165L103 155L113 167L124 153L133 162L139 135C169 131 190 113 190 89C190 55 159 31 112 31Z" fill="#d8d4d8"/>
+                
+                <!-- Warna Utama Tengkorak (Putih Abu Lembut) -->
+                <path d="M113 31C65 31 35 59 35 91C35 117 57 131 89 131L94 162L103 153L113 165L124 151L133 160L138 131C168 127 189 110 189 87C189 54 158 31 113 31Z" fill="#efeff1"/>
 
-<footer>
- <p>© 2026 <strong>SLEATH.WORLD</strong> — Website Development Service</p>
- <p style="margin-top:7px">Join komunitas kami di <a href="https://discord.gg/Uz2QYYsJMr" style="color:#8da5ff">Discord</a></p>
-</footer>
+                <!-- Mata Kiri -->
+                <ellipse cx="80" cy="95" rx="22" ry="20" transform="rotate(-8 80 95)" fill="#320d26"/>
+                <!-- Kilau Mata Kiri -->
+                <path d="M64 88C67 79 79 77 89 81" stroke="#9e8796" stroke-width="3.5" stroke-linecap="round"/>
 
-<script>
-// MASUKKAN WEBHOOK BARU MILIKMU DI SINI.
-// PERHATIAN: webhook di HTML publik dapat dilihat dan disalahgunakan orang lain.
-const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578500213243383850/jqtkQlOsDZVNzKRYAVK5dMFPnybg3icw2W68A_LaCpUqH8IWpRr3Ny96Z-XhjIuWWzc9";
-const DISCORD_INVITE = "https://discord.gg/Uz2QYYsJMr";
+                <!-- Mata Kanan -->
+                <ellipse cx="144" cy="84" rx="21" ry="22" transform="rotate(10 144 84)" fill="#320d26"/>
+                <!-- Kilau Mata Kanan -->
+                <path d="M130 74C135 66 147 65 155 71" stroke="#9e8796" stroke-width="3.5" stroke-linecap="round"/>
 
-function copyDiscord(){
- const status=document.getElementById("copyStatus");
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(DISCORD_INVITE)
-   .then(()=>status.textContent="Invite Discord berhasil disalin!")
-   .catch(()=>status.textContent=DISCORD_INVITE);
- }else{
-  status.textContent=DISCORD_INVITE;
- }
-}
+                <!-- Hidung -->
+                <path d="M113 107C107 107 100 117 102 122C104 126 110 121 114 121C118 121 123 125 125 121C127 116 119 107 113 107Z" fill="#320d26"/>
+                <!-- Kilau Hidung -->
+                <path d="M108 114C110 111 115 111 118 114" stroke="#9e8796" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+        </div>
 
-function choosePackage(value){
- document.getElementById("package").value=value;
- document.getElementById("order").scrollIntoView({behavior:"smooth"});
-}
+        <!-- KARTU HERO -->
+        <section class="hero-card">
+            <span class="badge-tag">⚓ Selamat Datang di Samudra Sleath</span>
+            <h1>SLEATH WEB</h1>
+            <p class="subtitle">
+                Mengarungi lautan kreativitas dan kode. Jelajahi proyek, karya digital, dan petualangan seru di bawah langit biru anime!
+            </p>
 
-const promoMessages=[
- "BUAT WEBSITE MU LEBIH MENARIK DENGAN SLEATH.WORLD",
- "DESAIN KEREN, HARGA BERSAHABAT!",
- "WUJUDKAN WEBSITE IMPIANMU SEKARANG!",
- "ORDER WEBSITE MU DI SLEATH.WORLD"
-];
-let promoIndex=0;
-setInterval(()=>{
- promoIndex=(promoIndex+1)%promoMessages.length;
- const el=document.getElementById("promoText");
- el.style.opacity="0";
- setTimeout(()=>{
-  el.textContent=promoMessages[promoIndex];
-  el.style.opacity="1";
- },300);
-},3000);
+            <div class="links-grid">
+                <a href="https://github.com/sleaths" target="_blank" class="btn-link btn-primary">
+                    <span>🐙</span> GitHub Profile
+                </a>
+                <a href="#projects" class="btn-link">
+                    <span>⛵</span> Lihat Proyek
+                </a>
+                <a href="#contact" class="btn-link">
+                    <span>✉️</span> Hubungi Saya
+                </a>
+            </div>
+        </section>
 
-document.getElementById("proof").addEventListener("change",function(){
- const file=this.files[0];
- const preview=document.getElementById("preview");
- if(!file){preview.style.display="none";return}
- if(!file.type.startsWith("image/")){
-  alert("File harus berupa gambar.");
-  this.value="";
-  return;
- }
- preview.src=URL.createObjectURL(file);
- preview.style.display="block";
-});
+        <!-- KARTU INFORMASI / PROYEK -->
+        <section id="projects" class="cards-row">
+            <div class="info-card">
+                <h3>🌊 Tentang Sleath</h3>
+                <p>Kreator & pengembang web yang suka bereksperimen dengan desain visual unik, animasi interaktif, dan proyek kreatif di GitHub.</p>
+            </div>
+            <div class="info-card">
+                <h3>🏴‍☠️ Proyek & Karya</h3>
+                <p>Kumpulan eksperimen web, bot, dan alat open-source yang dibangun dari nol dengan penuh semangat petualangan.</p>
+            </div>
+            <div class="info-card" id="contact">
+                <h3>🧭 Terhubung</h3>
+                <p>Punya ide kolaborasi menarik atau sekadar ingin menyapa? Kunjungi repositori <strong>sleaths/Sleath.web</strong> di GitHub.</p>
+            </div>
+        </section>
 
-document.getElementById("orderForm").addEventListener("submit",async function(e){
- e.preventDefault();
+        <footer>
+            © 2026 Sleath.web • Berlayar di Lautan Anime
+        </footer>
+    </main>
 
- const status=document.getElementById("status");
- const button=document.getElementById("submitBtn");
- const file=document.getElementById("proof").files[0];
- const webhook=DISCORD_WEBHOOK_URL.trim();
-
- if(!webhook || webhook==="MASUKKAN_WEBHOOK_BARU_DI_SINI"){
-  status.textContent="Webhook belum diisi. Masukkan URL webhook pada bagian DISCORD_WEBHOOK_URL di kode.";
-  return;
- }
- if(!file){status.textContent="Upload bukti transfer terlebih dahulu.";return}
- if(file.size>8*1024*1024){
-  status.textContent="Ukuran bukti transfer maksimal 8 MB.";
-  return;
- }
-
- const customer=document.getElementById("customer").value.trim();
- const pack=document.getElementById("package").value;
- const details=document.getElementById("details").value.trim();
-
- const payload={
-  username:"SLEATH.WORLD ORDER",
-  embeds:[{
-   title:"📩 PESANAN WEBSITE BARU",
-   color:5763719,
-   fields:[
-    {name:"👤 Nama / Username",value:customer.slice(0,200)},
-    {name:"📦 Paket",value:pack.slice(0,200)},
-    {name:"📝 Detail Permintaan",value:details.slice(0,1000)}
-   ],
-   footer:{text:"SLEATH.WORLD • Order System"},
-   timestamp:new Date().toISOString()
-  }]
- };
-
- const formData=new FormData();
- formData.append("payload_json",JSON.stringify(payload));
- formData.append("files[0]",file,file.name);
-
- button.disabled=true;
- button.innerHTML='<i class="fas fa-spinner fa-spin"></i> Mengirim...';
- status.textContent="Sedang mengirim pesanan dan bukti transfer...";
-
- try{
-  const response=await fetch(webhook,{method:"POST",body:formData});
-  if(!response.ok) throw new Error("Discord menolak permintaan: "+response.status);
-  status.textContent="Pesanan berhasil dikirim ke Discord. Terima kasih sudah order!";
-  this.reset();
-  document.getElementById("preview").style.display="none";
- }catch(error){
-  console.error(error);
-  status.textContent="Gagal mengirim. Periksa webhook, koneksi, CORS, dan batas ukuran file. "+error.message;
- }finally{
-  button.disabled=false;
-  button.innerHTML='<i class="fab fa-discord"></i> Kirim Pesanan ke Discord';
- }
-});
-</script>
 </body>
 </html>
