@@ -517,6 +517,7 @@
             gap: 20px;
             flex-wrap: wrap;
             box-shadow: 0 9px 0 var(--ink-dark);
+            margin-bottom: 40px;
         }
 
         .discord-banner h3 {
@@ -529,6 +530,58 @@
             font-size: 0.94rem;
             color: #364966;
             font-weight: 600;
+        }
+
+        /* --- RATING & ULASAN BUYER --- */
+        .rating-card {
+            background: var(--card-white);
+            backdrop-filter: blur(12px);
+            border: 3.5px solid var(--ink-dark);
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 10px 0 var(--ink-dark), 0 22px 40px rgba(2, 62, 138, 0.22);
+        }
+
+        .star-picker {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 6px;
+        }
+
+        .star-btn {
+            background: #ffffff;
+            border: 2.5px solid var(--ink-dark);
+            border-radius: 12px;
+            width: 48px;
+            height: 48px;
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            color: #cbd5e1;
+            box-shadow: 0 4px 0 var(--ink-dark);
+            transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+        }
+
+        .star-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .star-btn.active {
+            background: #fffbeb;
+            color: #ffb703;
+        }
+
+        .star-label {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--ink-dark);
+            background: var(--accent-gold);
+            border: 2px solid var(--ink-dark);
+            padding: 6px 12px;
+            border-radius: 999px;
+            box-shadow: 0 2px 0 var(--ink-dark);
         }
 
         /* --- MODAL FORMAT BUYER & BUKTI TF --- */
@@ -728,6 +781,11 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
+            .star-btn {
+                width: 42px;
+                height: 42px;
+                font-size: 1.3rem;
+            }
         }
     </style>
 </head>
@@ -797,6 +855,7 @@
 
             <div class="nav-actions">
                 <a href="#list-harga" class="nav-btn">List Harga</a>
+                <a href="#rating-ulasan" class="nav-btn">Rating & Ulasan</a>
                 <a href="https://discord.gg/Uz2QYYsJMr" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-discord">Join Discord Diskon 50%</a>
                 <a href="https://www.tiktok.com/@sleath.id?_r=1&_t=ZS-9BxHnDLhocW" target="_blank" rel="noopener noreferrer" class="nav-btn">TikTok Sleath</a>
                 <a href="https://wa.me/6283893895704" target="_blank" rel="noopener noreferrer" class="nav-btn nav-btn-primary">Contact admin</a>
@@ -829,6 +888,7 @@
             </p>
             <div class="hero-cta-group">
                 <a href="#list-harga" class="nav-btn nav-btn-primary">⚡ Lihat List Harga</a>
+                <a href="#rating-ulasan" class="nav-btn">⭐ Beri Rating & Ulasan</a>
                 <a href="https://www.tiktok.com/@sleath.id?_r=1&_t=ZS-9BxHnDLhocW" target="_blank" rel="noopener noreferrer" class="nav-btn">🎵 TikTok Sleath</a>
                 <a href="https://wa.me/6283893895704" target="_blank" rel="noopener noreferrer" class="nav-btn">💬 Contact admin</a>
             </div>
@@ -917,6 +977,46 @@
             </div>
         </section>
 
+        <!-- FITUR RATING & ULASAN BUYER -->
+        <section id="rating-ulasan">
+            <div class="section-head">
+                <h2>Rating & Ulasan Buyer</h2>
+                <p>Pilih bintang 1 sampai 5 dan tulis ulasan kamu — otomatis terkirim ke Discord Sleath!</p>
+            </div>
+
+            <div class="rating-card">
+                <form id="ratingReviewForm">
+                    <div class="form-group">
+                        <label>1. Pilih Total Bintang (1 – 5) *</label>
+                        <div class="star-picker" id="starPicker" role="group" aria-label="Pilih rating 1 sampai 5 bintang">
+                            <button type="button" class="star-btn active" data-value="1" aria-label="1 bintang">★</button>
+                            <button type="button" class="star-btn active" data-value="2" aria-label="2 bintang">★</button>
+                            <button type="button" class="star-btn active" data-value="3" aria-label="3 bintang">★</button>
+                            <button type="button" class="star-btn active" data-value="4" aria-label="4 bintang">★</button>
+                            <button type="button" class="star-btn active" data-value="5" aria-label="5 bintang">★</button>
+                            <span class="star-label" id="starRatingLabel">5 / 5 Bintang — Mantap Pol!</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewerName">2. Nama / Username Buyer *</label>
+                        <input type="text" id="reviewerName" class="form-control" placeholder="Contoh: Raka / @sleathbuyer" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reviewComment">3. Tulis Ulasan Kamu *</label>
+                        <textarea id="reviewComment" class="form-control" placeholder="Ceritakan pengalaman order website di Sleath.web..." required></textarea>
+                    </div>
+
+                    <button type="submit" id="submitReviewBtn" class="btn-submit-discord">
+                        ⭐ Kirim Rating & Ulasan ke Discord
+                    </button>
+
+                    <div id="reviewStatusMsg" class="status-msg"></div>
+                </form>
+            </div>
+        </section>
+
         <footer>
             © 2026 Sleath.web • Berlayar di Lautan Anime
         </footer>
@@ -985,7 +1085,7 @@
     </div>
 
     <script>
-        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578500213243383850/jqtkQlOsDZVNzKRYAVK5dMFPnybg3icw2W68A_LaCpUqH8IWpRr3Ny96Z-XhjIuWWzc9";
+        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578538250518274060/pVriDoD0jn3sTGt57MWlv-PKjiHLT4pMstTBLW8_Omts7bGyYsGNi4kUyw59-jmYxSIn";
 
         const modal = document.getElementById("orderModal");
         const buyerNameInput = document.getElementById("buyerName");
@@ -1130,6 +1230,103 @@
             statusMsg.className = `status-msg ${type}`;
             statusMsg.textContent = message;
         }
+
+        /* --- LOGIKA RATING BINTANG (1-5) & ULASAN KE DISCORD --- */
+        const starButtons = document.querySelectorAll(".star-btn");
+        const starRatingLabel = document.getElementById("starRatingLabel");
+        const ratingForm = document.getElementById("ratingReviewForm");
+        const reviewerNameInput = document.getElementById("reviewerName");
+        const reviewCommentInput = document.getElementById("reviewComment");
+        const submitReviewBtn = document.getElementById("submitReviewBtn");
+        const reviewStatusMsg = document.getElementById("reviewStatusMsg");
+
+        let selectedRating = 5;
+
+        const ratingTexts = {
+            1: "1 / 5 Bintang — Perlu Perbaikan",
+            2: "2 / 5 Bintang — Cukup",
+            3: "3 / 5 Bintang — Lumayan",
+            4: "4 / 5 Bintang — Bagus Banget",
+            5: "5 / 5 Bintang — Mantap Pol!"
+        };
+
+        function renderStars(ratingValue) {
+            selectedRating = ratingValue;
+            starButtons.forEach((btn) => {
+                const val = Number(btn.dataset.value);
+                btn.classList.toggle("active", val <= ratingValue);
+            });
+            starRatingLabel.textContent = ratingTexts[ratingValue] || `${ratingValue} / 5 Bintang`;
+        }
+
+        starButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                renderStars(Number(btn.dataset.value));
+            });
+        });
+
+        renderStars(5);
+
+        function showReviewStatus(type, message) {
+            reviewStatusMsg.className = `status-msg ${type}`;
+            reviewStatusMsg.textContent = message;
+        }
+
+        ratingForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const reviewerName = reviewerNameInput.value.trim();
+            const comment = reviewCommentInput.value.trim();
+
+            if (!reviewerName || !comment) {
+                showReviewStatus("error", "Harap isi nama/username dan ulasan terlebih dahulu.");
+                return;
+            }
+
+            const starsVisual = "★".repeat(selectedRating) + "☆".repeat(5 - selectedRating);
+
+            submitReviewBtn.disabled = true;
+            submitReviewBtn.textContent = "⏳ Mengirim Rating & Ulasan...";
+            reviewStatusMsg.className = "status-msg";
+
+            const reviewPayload = {
+                username: "Sleath Rating Bot",
+                content: "⭐ **Rating & Ulasan Buyer Baru Masuk!**",
+                embeds: [
+                    {
+                        title: "🌟 Ulasan Pelanggan — SLEATH.WEB",
+                        color: 16758531,
+                        fields: [
+                            { name: "👤 Buyer", value: reviewerName, inline: true },
+                            { name: "⭐ Total Bintang", value: `${starsVisual} (${selectedRating}/5)`, inline: true },
+                            { name: "💬 Ulasan", value: comment, inline: false }
+                        ],
+                        timestamp: new Date().toISOString()
+                    }
+                ]
+            };
+
+            try {
+                const response = await fetch(DISCORD_WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(reviewPayload)
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                showReviewStatus("success", "✅ Terima kasih! Rating dan ulasan kamu sudah terkirim ke Discord.");
+                ratingForm.reset();
+                renderStars(5);
+            } catch (err) {
+                showReviewStatus("error", "❌ Gagal mengirim rating & ulasan ke Discord. Coba lagi beberapa saat.");
+            } finally {
+                submitReviewBtn.disabled = false;
+                submitReviewBtn.textContent = "⭐ Kirim Rating & Ulasan ke Discord";
+            }
+        });
     </script>
 </body>
 </html>
