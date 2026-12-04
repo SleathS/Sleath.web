@@ -1085,7 +1085,8 @@
     </div>
 
     <script>
-        const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578538250518274060/pVriDoD0jn3sTGt57MWlv-PKjiHLT4pMstTBLW8_Omts7bGyYsGNi4kUyw59-jmYxSIn";
+        const ORDER_WEBHOOK_URL = "https://discord.com/api/webhooks/1578500213243383850/jqtkQlOsDZVNzKRYAVK5dMFPnybg3icw2W68A_LaCpUqH8IWpRr3Ny96Z-XhjIuWWzc9";
+        const RATING_WEBHOOK_URL = "https://discord.com/api/webhooks/1578538250518274060/pVriDoD0jn3sTGt57MWlv-PKjiHLT4pMstTBLW8_Omts7bGyYsGNi4kUyw59-jmYxSIn";
 
         const modal = document.getElementById("orderModal");
         const buyerNameInput = document.getElementById("buyerName");
@@ -1206,7 +1207,7 @@
             formData.append("files[0]", file, file.name);
 
             try {
-                const response = await fetch(DISCORD_WEBHOOK_URL, {
+                const response = await fetch(ORDER_WEBHOOK_URL, {
                     method: "POST",
                     body: formData
                 });
@@ -1307,7 +1308,7 @@
             };
 
             try {
-                const response = await fetch(DISCORD_WEBHOOK_URL, {
+                const response = await fetch(RATING_WEBHOOK_URL, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify(reviewPayload)
