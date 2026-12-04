@@ -1,1006 +1,603 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sleath.World | Jasa Pembuatan Website — Jungle Edition</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --jungle-dark: #0b2e1e;
-            --jungle-mid: #14532d;
-            --jungle-bright: #22c55e;
-            --sun-gold: #fde047;
-            --mint-light: #dcfce7;
-            --card-bg: rgba(12, 46, 30, 0.78);
-            --card-border: rgba(134, 239, 172, 0.35);
-            --text-main: #f0fdf4;
-            --text-muted: #bbf7d0;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background: linear-gradient(160deg, #166534 0%, #15803d 35%, #0f3d28 75%, #072216 100%);
-            color: var(--text-main);
-            min-height: 100vh;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Animasi Cahaya Hutan Cerah (Sunbeams) */
-        .sunbeams {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .beam {
-            position: absolute;
-            top: -20%;
-            width: 180px;
-            height: 140vh;
-            background: linear-gradient(
-                180deg,
-                rgba(254, 249, 195, 0.28) 0%,
-                rgba(187, 247, 208, 0.12) 55%,
-                transparent 100%
-            );
-            transform: rotate(22deg);
-            filter: blur(8px);
-            animation: raySway 9s ease-in-out infinite alternate;
-        }
-
-        .beam:nth-child(1) { left: 8%; animation-duration: 8s; }
-        .beam:nth-child(2) { left: 32%; width: 240px; animation-duration: 11s; animation-delay: -2s; }
-        .beam:nth-child(3) { left: 58%; width: 150px; animation-duration: 9.5s; animation-delay: -4s; }
-        .beam:nth-child(4) { left: 80%; width: 210px; animation-duration: 12s; animation-delay: -1.5s; }
-
-        @keyframes raySway {
-            0% { transform: rotate(19deg) translateX(-15px); opacity: 0.55; }
-            100% { transform: rotate(26deg) translateX(25px); opacity: 0.95; }
-        }
-
-        /* Pohon Bergoyang di Latar Belakang */
-        .jungle-trees {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 260px;
-            z-index: 0;
-            pointer-events: none;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            padding: 0 2%;
-        }
-
-        .tree-sway {
-            transform-origin: bottom center;
-            animation: treeWind 6s ease-in-out infinite alternate;
-            opacity: 0.45;
-        }
-
-        .tree-sway.right {
-            animation-delay: -3s;
-            animation-duration: 7s;
-        }
-
-        @keyframes treeWind {
-            0% { transform: rotate(-2.5deg); }
-            100% { transform: rotate(3deg); }
-        }
-
-        /* Daun Berjatuhan */
-        .leaves-layer {
-            position: fixed;
-            inset: 0;
-            z-index: 1;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .leaf {
-            position: absolute;
-            top: -40px;
-            width: 18px;
-            height: 11px;
-            border-radius: 100% 0 100% 0;
-            background: linear-gradient(135deg, #4ade80, #16a34a);
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-            animation: leafFall linear infinite;
-        }
-
-        .leaf.gold {
-            background: linear-gradient(135deg, #fde047, #65a30d);
-        }
-
-        @keyframes leafFall {
-            0% {
-                transform: translate3d(0, -40px, 0) rotate(0deg);
-                opacity: 0;
-            }
-            12% {
-                opacity: 0.9;
-            }
-            50% {
-                transform: translate3d(45px, 50vh, 0) rotate(180deg);
-            }
-            88% {
-                opacity: 0.85;
-            }
-            100% {
-                transform: translate3d(-30px, 108vh, 0) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        header, section, footer {
-            position: relative;
-            z-index: 2;
-        }
-
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 16px 7%;
-            background: rgba(8, 36, 22, 0.82);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            border-bottom: 1px solid var(--card-border);
-        }
-
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.2rem;
-            color: var(--mint-light);
-            text-decoration: none;
-        }
-
-        .brand-skull {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            background: rgba(240, 253, 244, 0.95);
-            display: grid;
-            place-items: center;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
-        }
-
-        .nav-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .btn {
-            padding: 10px 18px;
-            border-radius: 12px;
-            border: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            text-decoration: none;
-            transition: all 0.25s ease;
-        }
-
-        .btn-outline-mint {
-            background: rgba(34, 197, 94, 0.16);
-            color: var(--mint-light);
-            border: 1px solid rgba(134, 239, 172, 0.55);
-        }
-
-        .btn-outline-mint:hover {
-            background: rgba(34, 197, 94, 0.3);
-            transform: translateY(-2px);
-        }
-
-        .btn-promo {
-            background: linear-gradient(135deg, #facc15, #22c55e);
-            color: #052e16;
-            font-weight: 700;
-            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.35);
-        }
-
-        .btn-promo:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(250, 204, 21, 0.5);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #22c55e, #15803d);
-            color: #fff;
-            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.35);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.5);
-        }
-
-        .btn-wa {
-            background: #25d366;
-            color: #052e16;
-            font-weight: 700;
-            width: 100%;
-            padding: 13px 20px;
-            font-size: 0.98rem;
-            box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
-        }
-
-        .btn-wa:hover {
-            background: #4ade80;
-            transform: translateY(-2px);
-        }
-
-        /* Hero */
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            padding: 55px 7% 35px;
-            gap: 36px;
-        }
-
-        .hero-text {
-            flex: 1.2;
-            min-width: 290px;
-        }
-
-        .promo-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(250, 204, 21, 0.18);
-            border: 1px solid var(--sun-gold);
-            color: #fef08a;
-            padding: 6px 15px;
-            border-radius: 999px;
-            font-size: 0.82rem;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .hero-text h1 {
-            font-size: 2.5rem;
-            line-height: 1.2;
-            margin-bottom: 14px;
-            color: #ffffff;
-            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-        }
-
-        .hero-text h1 span {
-            color: var(--sun-gold);
-        }
-
-        .hero-text p {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            line-height: 1.65;
-            margin-bottom: 24px;
-            max-width: 560px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        /* Maskot Tengkorak */
-        .hero-mascot {
-            flex: 0.9;
-            min-width: 260px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-        }
-
-        .sun-aura {
-            position: absolute;
-            width: 250px;
-            height: 250px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(253, 224, 71, 0.38) 0%, rgba(74, 222, 128, 0.15) 55%, transparent 75%);
-            animation: auraPulse 3.8s ease-in-out infinite;
-        }
-
-        @keyframes auraPulse {
-            0%, 100% { transform: scale(0.95); opacity: 0.7; }
-            50% { transform: scale(1.12); opacity: 1; }
-        }
-
-        .skull-float {
-            position: relative;
-            z-index: 2;
-            width: 230px;
-            height: 230px;
-            border-radius: 36px;
-            background: linear-gradient(145deg, rgba(240, 253, 244, 0.96), rgba(187, 247, 208, 0.92));
-            border: 3px solid rgba(134, 239, 172, 0.8);
-            box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
-            display: grid;
-            place-items: center;
-            animation: skullBob 4s ease-in-out infinite;
-        }
-
-        @keyframes skullBob {
-            0%, 100% { transform: translateY(0px) rotate(-2deg); }
-            50% { transform: translateY(-14px) rotate(2.5deg); }
-        }
-
-        /* Pricelist Section */
-        .section {
-            padding: 45px 7%;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 34px;
-        }
-
-        .section-title h2 {
-            font-size: 1.9rem;
-            color: #ffffff;
-        }
-
-        .section-title p {
-            color: var(--text-muted);
-            font-size: 0.94rem;
-            margin-top: 6px;
-        }
-
-        .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 22px;
-            max-width: 1120px;
-            margin: 0 auto;
-        }
-
-        .price-card {
-            background: var(--card-bg);
-            border: 1.5px solid var(--card-border);
-            border-radius: 22px;
-            padding: 26px;
-            backdrop-filter: blur(12px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .price-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--sun-gold);
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
-        }
-
-        .price-card.selected {
-            border-color: var(--sun-gold);
-            box-shadow: 0 0 26px rgba(250, 204, 21, 0.35);
-        }
-
-        .popular-tag {
-            position: absolute;
-            top: -12px;
-            right: 20px;
-            background: linear-gradient(135deg, #facc15, #eab308);
-            color: #052e16;
-            font-size: 0.75rem;
-            font-weight: 800;
-            padding: 4px 12px;
-            border-radius: 999px;
-            letter-spacing: 0.4px;
-        }
-
-        .price-card h3 {
-            font-size: 1.25rem;
-            color: #ffffff;
-            margin-bottom: 8px;
-        }
-
-        .price-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 18px;
-            line-height: 1.5;
-        }
-
-        .price-amount {
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: var(--sun-gold);
-            margin-bottom: 18px;
-            padding-bottom: 14px;
-            border-bottom: 1px solid rgba(134, 239, 172, 0.2);
-        }
-
-        .price-amount span {
-            font-size: 0.88rem;
-            font-weight: 400;
-            color: var(--text-muted);
-        }
-
-        .feature-list {
-            list-style: none;
-            margin-bottom: 24px;
-        }
-
-        .feature-list li {
-            font-size: 0.9rem;
-            color: var(--text-main);
-            margin-bottom: 10px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-        }
-
-        .feature-list li i {
-            color: #4ade80;
-            margin-top: 3px;
-        }
-
-        /* Order & QRIS Section */
-        .order-wrap {
-            max-width: 960px;
-            margin: 0 auto;
-            background: var(--card-bg);
-            border: 1.5px solid var(--card-border);
-            border-radius: 24px;
-            padding: 32px;
-            backdrop-filter: blur(12px);
-            display: grid;
-            grid-template-columns: 1.25fr 1fr;
-            gap: 30px;
-        }
-
-        @media (max-width: 780px) {
-            .order-wrap {
-                grid-template-columns: 1fr;
-                padding: 22px;
-            }
-            .hero-text h1 {
-                font-size: 2rem;
-            }
-        }
-
-        .form-group {
-            margin-bottom: 16px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 600;
-            color: var(--mint-light);
-            margin-bottom: 6px;
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 11px 14px;
-            border-radius: 11px;
-            border: 1px solid rgba(134, 239, 172, 0.35);
-            background: rgba(6, 28, 18, 0.85);
-            color: #ffffff;
-            font-size: 0.92rem;
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: var(--sun-gold);
-        }
-
-        .upload-box {
-            border: 1.5px dashed rgba(134, 239, 172, 0.55);
-            border-radius: 14px;
-            padding: 14px;
-            background: rgba(6, 28, 18, 0.7);
-            text-align: center;
-        }
-
-        #buktiTransfer {
-            display: none;
-        }
-
-        .upload-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 9px 16px;
-            border-radius: 10px;
-            background: rgba(74, 222, 128, 0.18);
-            border: 1px solid #4ade80;
-            color: var(--mint-light);
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .upload-info {
-            margin-top: 8px;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            word-break: break-all;
-        }
-
-        #buktiPreviewBox {
-            display: none;
-            margin-top: 10px;
-        }
-
-        #buktiPreviewImg {
-            max-width: 100%;
-            max-height: 160px;
-            border-radius: 10px;
-            border: 1px solid rgba(134, 239, 172, 0.45);
-        }
-
-        .qris-panel {
-            background: rgba(6, 28, 18, 0.75);
-            border: 1px dashed rgba(253, 224, 71, 0.65);
-            border-radius: 18px;
-            padding: 20px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            gap: 14px;
-        }
-
-        .qris-img {
-            width: 100%;
-            max-width: 230px;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-        }
-
-        .steps-text {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-            text-align: left;
-            width: 100%;
-        }
-
-        .btn-group-stack {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        /* Promo Banner */
-        .channel-card {
-            max-width: 820px;
-            margin: 0 auto;
-            background: linear-gradient(135deg, rgba(20, 83, 45, 0.88), rgba(11, 46, 30, 0.92));
-            border: 1.5px solid rgba(250, 204, 21, 0.55);
-            border-radius: 22px;
-            padding: 28px;
-            text-align: center;
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        .channel-card h3 {
-            font-size: 1.35rem;
-            color: var(--sun-gold);
-            margin-bottom: 8px;
-        }
-
-        .channel-card p {
-            color: var(--text-muted);
-            font-size: 0.93rem;
-            margin-bottom: 18px;
-        }
-
-        footer {
-            text-align: center;
-            padding: 24px 7%;
-            border-top: 1px solid rgba(134, 239, 172, 0.2);
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            background: rgba(6, 26, 17, 0.75);
-        }
-
-        #toast {
-            visibility: hidden;
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 999;
-            background: var(--sun-gold);
-            color: #052e16;
-            font-weight: 700;
-            padding: 12px 18px;
-            border-radius: 12px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-        }
-
-        #toast.show {
-            visibility: visible;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SLEATH.WORLD — Order & Komunitas</title>
+  <style>
+    :root {
+      --bg: #0b0d13;
+      --card: #131722;
+      --card-border: #232a3d;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --accent: #5865f2;
+      --accent-hover: #4752c4;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #181e30 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 140px; /* Extra padding bawah agar tidak tertutup karakter di layar kecil */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      position: relative;
+      z-index: 10;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a5b4fc;
+      background: rgba(88, 101, 242, 0.16);
+      border: 1px solid rgba(88, 101, 242, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .dc-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 22px;
+    }
+
+    .dc-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .dc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-discord {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-discord:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-copy {
+      background: #1d2333;
+      color: var(--text);
+      border: 1px solid #303952;
+    }
+
+    .btn-copy:hover {
+      background: #262e42;
+    }
+
+    .form-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background: #0d1018;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 84px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 16px;
+      font-size: 15px;
+    }
+
+    .btn-submit:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .status-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    /* ==========================================
+       WIDGET KARAKTER POJOK KANAN BAWAH
+       ========================================== */
+    .mascot-widget {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none; /* Supaya tidak menghalangi klik elemen di belakangnya */
+      max-width: 240px;
+    }
+
+    .mascot-canvas {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
+      animation: mascotFloat 3.2s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes mascotFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-7px) rotate(-2.5deg) scale(1.02);
+      }
+      50% {
+        transform: translateY(-2px) rotate(0deg) scale(1);
+      }
+      75% {
+        transform: translateY(-8px) rotate(2.5deg) scale(1.02);
+      }
+    }
+
+    .promo-banner {
+      margin-top: 4px;
+      background: rgba(19, 23, 34, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(88, 101, 242, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 12px rgba(88, 101, 242, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      text-align: center;
+      min-height: 48px;
+      width: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .promo-text {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      line-height: 1.4;
+      color: #f3f5fa;
+      text-transform: uppercase;
+    }
+
+    .promo-text .highlight {
+      color: #818cf8;
+      text-shadow: 0 0 8px rgba(129, 140, 248, 0.45);
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 2px;
+      height: 12px;
+      background-color: #818cf8;
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCursor 0.75s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @media (max-width: 460px) {
+      .dc-actions {
+        grid-template-columns: 1fr;
+      }
+
+      .mascot-widget {
+        bottom: 10px;
+        right: 10px;
+        max-width: 190px;
+      }
+
+      .mascot-canvas {
+        width: 105px;
+        height: 105px;
+      }
+
+      .promo-banner {
+        width: 185px;
+        padding: 6px 8px;
+        min-height: 42px;
+      }
+
+      .promo-text {
+        font-size: 9.5px;
+      }
+    }
+  </style>
 </head>
 <body>
-
-    <!-- Animasi Cahaya Hutan Cerah -->
-    <div class="sunbeams">
-        <div class="beam"></div>
-        <div class="beam"></div>
-        <div class="beam"></div>
-        <div class="beam"></div>
-    </div>
-
-    <!-- Daun Berjatuhan -->
-    <div class="leaves-layer" id="leavesLayer"></div>
-
-    <!-- Pohon Bergoyang -->
-    <div class="jungle-trees">
-        <svg class="tree-sway" width="170" height="230" viewBox="0 0 170 230" fill="none">
-            <path d="M78 230 C76 165, 82 115, 86 70 L98 70 C100 115, 102 165, 106 230 Z" fill="#3f2817"/>
-            <circle cx="88" cy="65" r="46" fill="#16a34a"/>
-            <circle cx="52" cy="82" r="34" fill="#22c55e"/>
-            <circle cx="124" cy="80" r="36" fill="#15803d"/>
-            <circle cx="90" cy="36" r="35" fill="#4ade80"/>
-        </svg>
-        <svg class="tree-sway right" width="180" height="245" viewBox="0 0 180 245" fill="none">
-            <path d="M84 245 C82 175, 86 120, 90 75 L102 75 C104 120, 108 175, 112 245 Z" fill="#3f2817"/>
-            <circle cx="95" cy="70" r="48" fill="#15803d"/>
-            <circle cx="58" cy="88" r="36" fill="#22c55e"/>
-            <circle cx="132" cy="85" r="38" fill="#4ade80"/>
-            <circle cx="96" cy="40" r="36" fill="#16a34a"/>
-        </svg>
-    </div>
-
-    <header>
-        <a href="#" class="brand">
-            <span class="brand-skull">
-                <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
-                    <ellipse cx="32" cy="29" rx="22" ry="19" fill="#f8fafc" stroke="#14532d" stroke-width="4"/>
-                    <circle cx="23" cy="29" r="6" fill="#14532d"/>
-                    <circle cx="41" cy="29" r="6" fill="#14532d"/>
-                    <path d="M32 35 L29 41 L35 41 Z" fill="#14532d"/>
-                    <path d="M23 48 V55 M32 48 V55 M41 48 V55 M20 48 H44 V55 H20 Z" fill="#f8fafc" stroke="#14532d" stroke-width="3"/>
-                </svg>
-            </span>
-            <span>SLEATH.WORLD</span>
-        </a>
-
-        <div class="nav-actions">
-            <a href="#list-harga" class="btn btn-outline-mint">List Harga</a>
-            <a href="https://whatsapp.com/channel/0029Vb8VLCcGpLHLQ73e7S3q" target="_blank" rel="noopener noreferrer" class="btn btn-promo">
-                <i class="fa-brands fa-whatsapp"></i> Follow Saluran WA (Promo 50%)
-            </a>
-        </div>
+  <main class="container">
+    <header class="header">
+      <span class="badge">Official Portal</span>
+      <h1>SLEATH.WORLD</h1>
+      <p class="subtitle">Gabung server Discord komunitas dan kirim detail order langsung.</p>
     </header>
 
-    <section class="hero">
-        <div class="hero-text">
-            <div class="promo-badge">
-                <i class="fa-solid fa-leaf"></i> JUNGLE EDITION • PROMO 50% DI SALURAN WA
-            </div>
-            <h1>Jasa Pembuatan Website <span>Cepat & Rapi</span></h1>
-            <p>Buat website komunitas, toko online, katalog, atau link bio dengan desain responsif di HP maupun laptop. Follow saluran WhatsApp resmi untuk info promo 50% dan slot terbaru.</p>
-            <div class="hero-buttons">
-                <a href="#order-form" class="btn btn-primary">
-                    <i class="fa-solid fa-paper-plane"></i> Pesan Sekarang
-                </a>
-                <a href="https://whatsapp.com/channel/0029Vb8VLCcGpLHLQ73e7S3q" target="_blank" rel="noopener noreferrer" class="btn btn-promo">
-                    <i class="fa-solid fa-tag"></i> Follow Saluran WA Buat Promo 50%
-                </a>
-            </div>
-        </div>
-
-        <div class="hero-mascot">
-            <div class="sun-aura"></div>
-            <div class="skull-float">
-                <svg width="165" height="165" viewBox="0 0 120 120" fill="none">
-                    <!-- Daun kecil di kepala tengkorak -->
-                    <path d="M60 18 C68 6, 86 8, 88 20 C76 24, 66 22, 60 18 Z" fill="#22c55e" stroke="#14532d" stroke-width="3"/>
-                    <path d="M60 18 C52 8, 36 10, 34 21 C46 25, 54 22, 60 18 Z" fill="#4ade80" stroke="#14532d" stroke-width="3"/>
-                    <!-- Tengkorak -->
-                    <ellipse cx="60" cy="56" rx="38" ry="33" fill="#ffffff" stroke="#14532d" stroke-width="4.5"/>
-                    <path d="M40 82 H80 V100 C80 103 77 105 74 105 H46 C43 105 40 103 40 100 Z" fill="#ffffff" stroke="#14532d" stroke-width="4.5"/>
-                    <!-- Mata -->
-                    <ellipse cx="45" cy="55" rx="10" ry="12" fill="#14532d"/>
-                    <ellipse cx="75" cy="55" rx="10" ry="12" fill="#14532d"/>
-                    <circle cx="42" cy="51" r="3" fill="#dcfce7"/>
-                    <circle cx="72" cy="51" r="3" fill="#dcfce7"/>
-                    <!-- Hidung -->
-                    <path d="M60 63 L55 72 H65 Z" fill="#14532d"/>
-                    <!-- Gigi -->
-                    <line x1="50" y1="84" x2="50" y2="104" stroke="#14532d" stroke-width="3.5"/>
-                    <line x1="60" y1="84" x2="60" y2="104" stroke="#14532d" stroke-width="3.5"/>
-                    <line x1="70" y1="84" x2="70" y2="104" stroke="#14532d" stroke-width="3.5"/>
-                </svg>
-            </div>
-        </div>
+    <section class="dc-box" aria-label="Komunitas Discord">
+      <span class="dc-label">Komunitas Discord Resmi</span>
+      <div class="dc-actions">
+        <a
+          id="joinDcBtn"
+          class="btn btn-discord"
+          href="https://discord.gg/LINK_INVITE_KAMU"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Join Discord
+        </a>
+        <button
+          type="button"
+          id="copyDcBtn"
+          class="btn btn-copy"
+          data-dc-link="https://discord.gg/LINK_INVITE_KAMU"
+        >
+          Salin Link DC
+        </button>
+      </div>
     </section>
 
-    <section class="section" id="list-harga">
-        <div class="section-title">
-            <h2>Daftar Paket Website</h2>
-            <p>Pilih paket sesuai kebutuhan lalu isi form pemesanan di bawah</p>
+    <section aria-label="Form Order">
+      <h2 class="form-title">Form Kirim Order</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label for="buyerName">Nama / Username</label>
+          <input
+            type="text"
+            id="buyerName"
+            name="buyerName"
+            placeholder="Contoh: SleathUser"
+            required
+          />
         </div>
 
-        <div class="pricing-grid">
-            <div class="price-card" id="card-starter">
-                <div>
-                    <h3>Paket Starter / Link Bio</h3>
-                    <p class="price-desc">Cocok untuk personal branding, link sosmed, atau promo simpel.</p>
-                    <div class="price-amount">Rp30.000 <span>/ project</span></div>
-                    <ul class="feature-list">
-                        <li><i class="fa-solid fa-check"></i> 1 Halaman Website Responsif (HP & Laptop)</li>
-                        <li><i class="fa-solid fa-check"></i> Desain clean & modern sesuai tema</li>
-                        <li><i class="fa-solid fa-check"></i> Tombol kontak / WhatsApp & link media sosial</li>
-                        <li><i class="fa-solid fa-check"></i> Gratis revisi ringan 1x</li>
-                        <li><i class="fa-solid fa-check"></i> File source code (HTML/CSS) siap pakai</li>
-                    </ul>
-                </div>
-                <button class="btn btn-primary" style="width: 100%;" onclick="pilihPaket('Paket Starter / Link Bio - Rp30.000', 'card-starter')">
-                    Pesan Sekarang
-                </button>
-            </div>
-
-            <div class="price-card" id="card-pro">
-                <span class="popular-tag">PALING LARIS</span>
-                <div>
-                    <h3>Paket Pro / Katalog & Store</h3>
-                    <p class="price-desc">Cocok untuk toko online, web JB, topup, layanan, atau berita.</p>
-                    <div class="price-amount">Rp50.000 <span>/ project</span></div>
-                    <ul class="feature-list">
-                        <li><i class="fa-solid fa-check"></i> Semua fitur Paket Rp30.000</li>
-                        <li><i class="fa-solid fa-check"></i> Struktur lebih lengkap (Hero, List Layanan/Produk, FAQ)</li>
-                        <li><i class="fa-solid fa-check"></i> Integrasi form/tombol order otomatis ke WhatsApp</li>
-                        <li><i class="fa-solid fa-check"></i> Animasi interaktif & tampilan lebih rapi</li>
-                        <li><i class="fa-solid fa-check"></i> Gratis revisi hingga 2x</li>
-                    </ul>
-                </div>
-                <button class="btn btn-primary" style="width: 100%;" onclick="pilihPaket('Paket Pro / Katalog & Store - Rp50.000', 'card-pro')">
-                    Pesan Sekarang
-                </button>
-            </div>
-
-            <div class="price-card" id="card-custom">
-                <div>
-                    <h3>Paket Custom / Full Fitur</h3>
-                    <p class="price-desc">Cocok untuk brand/komunitas yang butuh custom layout & fitur ekstra.</p>
-                    <div class="price-amount">Rp100.000 <span>/ project</span></div>
-                    <ul class="feature-list">
-                        <li><i class="fa-solid fa-check"></i> Semua fitur Paket Rp50.000</li>
-                        <li><i class="fa-solid fa-check"></i> Custom desain & tata letak sesuai request</li>
-                        <li><i class="fa-solid fa-check"></i> Multi-section / modal interaktif / kalkulator atau katalog detail</li>
-                        <li><i class="fa-solid fa-check"></i> Bantuan panduan upload ke GitHub Pages</li>
-                        <li><i class="fa-solid fa-check"></i> Prioritas pengerjaan & revisi hingga 3x</li>
-                    </ul>
-                </div>
-                <button class="btn btn-primary" style="width: 100%;" onclick="pilihPaket('Paket Custom / Full Fitur - Rp100.000', 'card-custom')">
-                    Pesan Sekarang
-                </button>
-            </div>
+        <div class="form-group">
+          <label for="buyerContact">Kontak (Discord / WhatsApp)</label>
+          <input
+            type="text"
+            id="buyerContact"
+            name="buyerContact"
+            placeholder="Contoh: @username atau 08xxxxxxxxxx"
+            required
+          />
         </div>
+
+        <div class="form-group">
+          <label for="orderPackage">Paket / Produk yang Dipesan</label>
+          <input
+            type="text"
+            id="orderPackage"
+            name="orderPackage"
+            placeholder="Contoh: Website Package / Top Up / Custom Design"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="orderNotes">Catatan Tambahan</label>
+          <textarea
+            id="orderNotes"
+            name="orderNotes"
+            placeholder="Tulis detail request, warna, atau catatan lain..."
+          ></textarea>
+        </div>
+
+        <button type="submit" id="submitOrderBtn" class="btn btn-submit">
+          Kirim Order ke Discord
+        </button>
+
+        <div id="statusMsg" class="status-msg" role="status" aria-live="polite"></div>
+      </form>
     </section>
+  </main>
 
-    <section class="section" id="order-form">
-        <div class="section-title">
-            <h2>Form Order & Bukti Transfer</h2>
-            <p>Isi detail pesanan dan pilih bukti transfer, lalu kirim langsung ke WhatsApp <b>6283893895704</b></p>
-        </div>
+  <!-- KARAKTER POJOK KANAN BAWAH -->
+  <div class="mascot-widget" aria-hidden="true">
+    <canvas id="mascotCanvas" class="mascot-canvas"></canvas>
+    <div class="promo-banner">
+      <div class="promo-text">
+        <span id="animatedPromoText"></span><span class="cursor"></span>
+      </div>
+    </div>
+  </div>
 
-        <div class="order-wrap">
-            <div>
-                <div class="form-group">
-                    <label for="paketDipilih">1. Pilih Paket *</label>
-                    <select id="paketDipilih" class="form-control">
-                        <option value="">-- Pilih Paket Website --</option>
-                        <option value="Paket Starter / Link Bio - Rp30.000">Paket Starter / Link Bio (Rp30.000 / project)</option>
-                        <option value="Paket Pro / Katalog & Store - Rp50.000">Paket Pro / Katalog & Store (Rp50.000 / project)</option>
-                        <option value="Paket Custom / Full Fitur - Rp100.000">Paket Custom / Full Fitur (Rp100.000 / project)</option>
-                    </select>
-                </div>
+  <script>
+    // ==========================================
+    // 1. LOGIKA ORDER & DISCORD WEBHOOK
+    // ==========================================
+    const DISCORD_WEBHOOK_URL = "GANTI_DENGAN_WEBHOOK_BARU_KAMU";
 
-                <div class="form-group">
-                    <label for="namaBuyer">2. Nama / Username Kamu *</label>
-                    <input type="text" id="namaBuyer" class="form-control" placeholder="Contoh: Sleath / @username">
-                </div>
+    const copyDcBtn = document.getElementById("copyDcBtn");
+    const orderForm = document.getElementById("orderForm");
+    const submitOrderBtn = document.getElementById("submitOrderBtn");
+    const statusMsg = document.getElementById("statusMsg");
 
-                <div class="form-group">
-                    <label for="catatanOrder">3. Tema, Nama Brand & Detail Request *</label>
-                    <textarea id="catatanOrder" rows="3" class="form-control" placeholder="Tulis tema warna, fitur yang diinginkan, atau kode promo saluran WA jika ada..."></textarea>
-                </div>
+    function showStatus(type, message) {
+      statusMsg.className = `status-msg ${type}`;
+      statusMsg.textContent = message;
+    }
 
-                <div class="form-group">
-                    <label for="buktiTransfer">4. File Bukti Transfer / Screenshot *</label>
-                    <div class="upload-box">
-                        <label for="buktiTransfer" class="upload-btn">
-                            <i class="fa-solid fa-image"></i> Pilih File Bukti TF
-                        </label>
-                        <input type="file" id="buktiTransfer" accept="image/*" onchange="previewBukti(event)">
-                        <div id="namaFileBukti" class="upload-info">Belum ada file bukti TF dipilih</div>
-                        <div id="buktiPreviewBox">
-                            <img id="buktiPreviewImg" src="" alt="Preview Bukti Transfer">
-                        </div>
-                    </div>
-                </div>
-            </div>
+    copyDcBtn.addEventListener("click", async () => {
+      const dcLink = copyDcBtn.dataset.dcLink;
+      const originalLabel = copyDcBtn.textContent;
 
-            <div class="qris-panel">
-                <div>
-                    <h3 style="color: var(--sun-gold); font-size: 1.05rem;">
-                        <i class="fa-solid fa-qrcode"></i> QRIS PEMBAYARAN
-                    </h3>
-                    <p style="font-size: 0.78rem; color: var(--text-muted);">Scan QRIS lalu lampirkan bukti TF ke WA</p>
-                </div>
+      try {
+        await navigator.clipboard.writeText(dcLink);
+        copyDcBtn.textContent = "Link Tersalin!";
+        setTimeout(() => {
+          copyDcBtn.textContent = originalLabel;
+        }, 2000);
+      } catch (err) {
+        showStatus("error", `Gagal menyalin otomatis. Salin manual: ${dcLink}`);
+      }
+    });
 
-                <img src="qris.jpg" alt="QRIS Pembayaran" class="qris-img" onclick="window.open('qris.jpg', '_blank')" title="Klik untuk memperbesar QRIS">
+    orderForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-                <div class="steps-text">
-                    <b>Cara Kirim Order & Bukti TF:</b><br>
-                    1. Scan QRIS & simpan screenshot bukti TF<br>
-                    2. Pilih file bukti TF pada kolom di samping<br>
-                    3. Klik <b>Kirim Order ke WA</b>, lalu lampirkan foto bukti TF di ruang chat WhatsApp ke <b>6283893895704</b>
-                </div>
+      if (!DISCORD_WEBHOOK_URL || DISCORD_WEBHOOK_URL.includes("GANTI_DENGAN_WEBHOOK_BARU_KAMU")) {
+        showStatus("error", "URL Discord Webhook belum diatur di kode HTML.");
+        return;
+      }
 
-                <div class="btn-group-stack">
-                    <button type="button" onclick="kirimKeWhatsApp()" class="btn btn-wa">
-                        <i class="fa-brands fa-whatsapp" style="font-size: 1.15rem;"></i> Kirim Order ke WA (6283893895704)
-                    </button>
-                    <button type="button" onclick="salinPesanOrder()" class="btn btn-outline-mint">
-                        <i class="fa-regular fa-copy"></i> Salin Format Pesan Order
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
+      const buyerName = document.getElementById("buyerName").value.trim();
+      const buyerContact = document.getElementById("buyerContact").value.trim();
+      const orderPackage = document.getElementById("orderPackage").value.trim();
+      const orderNotes = document.getElementById("orderNotes").value.trim() || "-";
 
-    <section class="section">
-        <div class="channel-card">
-            <h3><i class="fa-solid fa-gift"></i> Mau Promo 50% Pembuatan Website?</h3>
-            <p>Follow saluran WhatsApp resmi untuk mendapatkan info promo 50%, slot terbaru, dan update website.</p>
-            <a href="https://whatsapp.com/channel/0029Vb8VLCcGpLHLQ73e7S3q" target="_blank" rel="noopener noreferrer" class="btn btn-promo">
-                <i class="fa-brands fa-whatsapp"></i> Follow Saluran WA Buat Promo 50%
-            </a>
-        </div>
-    </section>
+      submitOrderBtn.disabled = true;
+      submitOrderBtn.textContent = "Mengirim Order...";
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
 
-    <footer>
-        <div>&copy; 2026 <b>Sleath.World</b> — Jungle Edition • WhatsApp Order: <b>6283893895704</b></div>
-    </footer>
+      const payload = {
+        username: "SLEATH.WORLD Order Bot",
+        embeds: [
+          {
+            title: "Order Baru Masuk",
+            color: 5793266,
+            fields: [
+              { name: "Pelanggan", value: buyerName, inline: true },
+              { name: "Kontak", value: buyerContact, inline: true },
+              { name: "Paket / Produk", value: orderPackage, inline: false },
+              { name: "Catatan", value: orderNotes, inline: false }
+            ],
+            footer: {
+              text: "Dikirim dari sleaths.github.io/Sleath.web"
+            },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
 
-    <div id="toast">Pesan order berhasil disalin!</div>
+      try {
+        const response = await fetch(DISCORD_WEBHOOK_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
 
-    <script>
-        const WA_TARGET = "6283893895704";
-
-        // Membuat daun berjatuhan
-        (function buatDaunJatuh() {
-            const layer = document.getElementById("leavesLayer");
-            const jumlah = 18;
-            for (let i = 0; i < jumlah; i++) {
-                const leaf = document.createElement("div");
-                leaf.className = "leaf" + (i % 4 === 0 ? " gold" : "");
-                leaf.style.left = Math.random() * 100 + "%";
-                leaf.style.animationDuration = (7 + Math.random() * 7) + "s";
-                leaf.style.animationDelay = (-Math.random() * 10) + "s";
-                const scale = 0.7 + Math.random() * 0.7;
-                leaf.style.transform = `scale(${scale})`;
-                layer.appendChild(leaf);
-            }
-        })();
-
-        function pilihPaket(namaPaket, cardId) {
-            document.getElementById("paketDipilih").value = namaPaket;
-            document.querySelectorAll(".price-card").forEach(c => c.classList.remove("selected"));
-            if (cardId) {
-                document.getElementById(cardId).classList.add("selected");
-            }
-            document.getElementById("order-form").scrollIntoView({ behavior: "smooth" });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
 
-        function previewBukti(event) {
-            const file = event.target.files[0];
-            const infoEl = document.getElementById("namaFileBukti");
-            const boxEl = document.getElementById("buktiPreviewBox");
-            const imgEl = document.getElementById("buktiPreviewImg");
+        orderForm.reset();
+        showStatus("success", "Order berhasil dikirim ke Discord! Silakan tunggu konfirmasi admin.");
+      } catch (err) {
+        showStatus("error", "Gagal mengirim order ke Discord. Periksa koneksi atau URL webhook.");
+      } finally {
+        submitOrderBtn.disabled = false;
+        submitOrderBtn.textContent = "Kirim Order ke Discord";
+      }
+    });
 
-            if (!file) {
-                infoEl.textContent = "Belum ada file bukti TF dipilih";
-                boxEl.style.display = "none";
-                imgEl.src = "";
-                return;
-            }
+    // ==========================================
+    // 2. HAPUS GREEN SCREEN OTOMATIS PADA GAMBAR
+    // ==========================================
+    const mascotCanvas = document.getElementById("mascotCanvas");
+    const ctx = mascotCanvas.getContext("2d", { willReadFrequently: true });
+    const mascotImg = new Image();
+    mascotImg.src = "1000238160.png"; // Pastikan nama file gambar sesuai
 
-            infoEl.textContent = `File terpilih: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                imgEl.src = e.target.result;
-                boxEl.style.display = "block";
-            };
-            reader.readAsDataURL(file);
+    mascotImg.onload = function () {
+      mascotCanvas.width = mascotImg.width;
+      mascotCanvas.height = mascotImg.height;
+      ctx.drawImage(mascotImg, 0, 0);
+
+      const frame = ctx.getImageData(0, 0, mascotCanvas.width, mascotCanvas.height);
+      const data = frame.data;
+
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i];
+        const g = data[i + 1];
+        const b = data[i + 2];
+
+        // Deteksi piksel hijau terang (Chroma Key)
+        if (g > 110 && g > r * 1.35 && g > b * 1.35) {
+          data[i + 3] = 0; // Jadikan transparan penuh
+        } else if (g > r && g > b && (g - Math.max(r, b)) > 35) {
+          // Penghalusan tepi (anti green-spill di pinggir rambut/jaket)
+          const spill = g - Math.max(r, b);
+          data[i + 1] = Math.max(r, b);
+          data[i + 3] = Math.max(0, 255 - spill * 2.2);
         }
+      }
 
-        function susunPesan() {
-            const paket = document.getElementById("paketDipilih").value.trim();
-            const nama = document.getElementById("namaBuyer").value.trim();
-            const catatan = document.getElementById("catatanOrder").value.trim();
-            const file = document.getElementById("buktiTransfer").files[0];
+      ctx.putImageData(frame, 0, 0);
+    };
 
-            if (!paket) {
-                alert("Silakan pilih paket website terlebih dahulu.");
-                document.getElementById("paketDipilih").focus();
-                return null;
-            }
-            if (!nama) {
-                alert("Silakan isi nama atau username kamu.");
-                document.getElementById("namaBuyer").focus();
-                return null;
-            }
-            if (!catatan) {
-                alert("Silakan isi tema atau detail request website.");
-                document.getElementById("catatanOrder").focus();
-                return null;
-            }
-            if (!file) {
-                alert("Silakan pilih file bukti transfer / screenshot terlebih dahulu.");
-                return null;
-            }
+    // ==========================================
+    // 3. ANIMASI TEKS BERGANTIAN DI BAWAH KARAKTER
+    // ==========================================
+    const promoEl = document.getElementById("animatedPromoText");
+    const promoPhrases = [
+      "BUAT WEBSITE MU",
+      "LEBIH MENARIK",
+      "DENGAN SLEATH.WEBSITE",
+      "BUAT WEBSITE MU LEBIH MENARIK DENGAN SLEATH.WEBSITE"
+    ];
 
-            return (
-                `Halo Admin Sleath.World, saya mau order website:\n\n` +
-                `• Paket: ${paket}\n` +
-                `• Nama / Username: ${nama}\n` +
-                `• Detail Request: ${catatan}\n` +
-                `• File Bukti TF: ${file.name}\n\n` +
-                `(Saya akan melampirkan foto bukti transfer pada chat ini)`
-            );
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function formatHighlightedText(text) {
+      return text.replace(
+        /(SLEATH\.WEBSITE)/g,
+        '<span class="highlight">$1</span>'
+      );
+    }
+
+    function runPromoTypewriter() {
+      const currentPhrase = promoPhrases[phraseIndex];
+
+      if (!isDeleting) {
+        charIndex++;
+        const visibleText = currentPhrase.substring(0, charIndex);
+        promoEl.innerHTML = formatHighlightedText(visibleText);
+
+        if (charIndex === currentPhrase.length) {
+          isDeleting = true;
+          // Jeda lebih lama saat kalimat lengkap tampil
+          const pauseTime = phraseIndex === promoPhrases.length - 1 ? 2400 : 1100;
+          setTimeout(runPromoTypewriter, pauseTime);
+          return;
         }
+        setTimeout(runPromoTypewriter, 55);
+      } else {
+        charIndex--;
+        const visibleText = currentPhrase.substring(0, charIndex);
+        promoEl.innerHTML = formatHighlightedText(visibleText);
 
-        function kirimKeWhatsApp() {
-            const pesan = susunPesan();
-            if (!pesan) return;
-            const url = `https://wa.me/${WA_TARGET}?text=${encodeURIComponent(pesan)}`;
-            window.open(url, "_blank", "noopener,noreferrer");
+        if (charIndex === 0) {
+          isDeleting = false;
+          phraseIndex = (phraseIndex + 1) % promoPhrases.length;
+          setTimeout(runPromoTypewriter, 250);
+          return;
         }
+        setTimeout(runPromoTypewriter, 30);
+      }
+    }
 
-        function salinPesanOrder() {
-            const pesan = susunPesan();
-            if (!pesan) return;
-            navigator.clipboard.writeText(pesan).then(() => {
-                const toast = document.getElementById("toast");
-                toast.classList.add("show");
-                setTimeout(() => toast.classList.remove("show"), 2400);
-            });
-        }
-    </script>
+    runPromoTypewriter();
+  </script>
 </body>
-  </html>
+</html>
