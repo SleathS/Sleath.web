@@ -10,11 +10,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070203;
-      --card-bg: rgba(18, 5, 8, 0.9);
+      --bg-dark: #050102;
+      --card-bg: rgba(34, 7, 14, 0.95);
       --crimson: #e11d48;
-      --crimson-bright: #ff2a55;
-      --crimson-glow: rgba(225, 29, 72, 0.45);
+      --crimson-bright: #ff3860;
+      --crimson-glow: rgba(255, 56, 96, 0.45);
     }
 
     * {
@@ -25,7 +25,7 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: #070203;
+      background-color: #050102;
       color: #f8fafc;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
@@ -48,11 +48,12 @@
       z-index: 1;
     }
 
+    /* Background lebih pekat agar kartu & tombol menonjol jelas */
     .crimson-grid {
       background-image:
-        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.18), transparent 62%),
-        linear-gradient(to right, rgba(225, 29, 72, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(225, 29, 72, 0.06) 1px, transparent 1px);
+        radial-gradient(circle at 50% 6%, rgba(225, 29, 72, 0.22), transparent 55%),
+        linear-gradient(to right, rgba(255, 56, 96, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 56, 96, 0.045) 1px, transparent 1px);
       background-size: 100% 100%, 42px 42px, 42px 42px;
     }
 
@@ -80,54 +81,80 @@
       animation: eyePulse 1.8s ease-in-out infinite;
     }
 
+    /* Kartu berbeda jelas dari background */
     .sleath-card {
-      background: linear-gradient(160deg, rgba(26, 6, 11, 0.94), rgba(10, 3, 5, 0.96));
-      border: 1px solid rgba(225, 29, 72, 0.34);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: linear-gradient(155deg, #2b0811 0%, #170409 55%, #0e0205 100%);
+      border: 1.5px solid rgba(255, 64, 102, 0.52);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.88),
+        0 0 24px rgba(225, 29, 72, 0.16),
+        inset 0 1px 0 rgba(255, 180, 195, 0.16);
       backdrop-filter: blur(12px);
     }
 
     .sleath-card-popular {
-      background: linear-gradient(160deg, rgba(44, 8, 17, 0.96), rgba(14, 4, 7, 0.98));
-      border: 1.5px solid rgba(255, 42, 85, 0.75);
-      box-shadow: 0 0 32px rgba(225, 29, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      background: linear-gradient(155deg, #470a19 0%, #24050d 55%, #120206 100%);
+      border: 2px solid #ff3860;
+      box-shadow:
+        0 20px 46px rgba(0, 0, 0, 0.92),
+        0 0 36px rgba(255, 56, 96, 0.34),
+        inset 0 1px 0 rgba(255, 200, 210, 0.24);
     }
 
     .btn-crimson {
-      background: linear-gradient(135deg, #be123c, #e11d48, #9f1239);
-      color: #fff;
-      border: 1px solid rgba(255, 110, 140, 0.45);
-      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 55%, #9f1239 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 145, 168, 0.65);
+      box-shadow: 0 6px 22px rgba(225, 29, 72, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: all 0.2s ease;
     }
 
     .btn-crimson:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 28px rgba(255, 42, 85, 0.65);
-      filter: brightness(1.08);
+      box-shadow: 0 10px 28px rgba(255, 56, 96, 0.72);
+      filter: brightness(1.1);
     }
 
     .btn-crimson:active {
       transform: translateY(0px);
     }
 
+    /* Tombol outline dengan kontras lebih terang dari background */
     .btn-outline-crimson {
-      background: rgba(24, 6, 11, 0.85);
-      border: 1px solid rgba(225, 29, 72, 0.48);
-      color: #fecdd3;
+      background: linear-gradient(180deg, rgba(66, 12, 25, 0.92), rgba(38, 6, 14, 0.95));
+      border: 1.5px solid rgba(255, 77, 115, 0.68);
+      color: #ffe4e6;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 190, 205, 0.14);
       transition: all 0.2s ease;
     }
 
     .btn-outline-crimson:hover {
-      background: rgba(225, 29, 72, 0.18);
-      border-color: #ff2a55;
-      color: #fff;
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      border-color: #ff809b;
+      color: #ffffff;
+      box-shadow: 0 6px 22px rgba(255, 56, 96, 0.55);
+    }
+
+    /* Tombol quick action bar */
+    .btn-quick-pill {
+      background: linear-gradient(180deg, #3b0a16 0%, #21050c 100%);
+      border: 1.5px solid rgba(255, 82, 118, 0.65);
+      color: #fff1f2;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 195, 208, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .btn-quick-pill:hover {
+      background: linear-gradient(135deg, #e11d48, #9f1239);
+      border-color: #ffa3b8;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.55);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 1, 2, 0.86);
+      background: rgba(3, 1, 2, 0.88);
       backdrop-filter: blur(8px);
       z-index: 60;
       display: none;
@@ -149,7 +176,7 @@
       background: #090204;
     }
     ::-webkit-scrollbar-thumb {
-      background: #881337;
+      background: #be123c;
       border-radius: 99px;
     }
   </style>
@@ -167,12 +194,12 @@
   ========================================================== -->
   <section id="authGateScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
     <div class="w-full max-w-md sleath-card rounded-3xl p-7 sm:p-8 relative overflow-hidden">
-      <div class="absolute -top-20 -right-20 w-44 h-44 bg-rose-600/20 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-20 -left-20 w-44 h-44 bg-red-700/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -top-20 -right-20 w-44 h-44 bg-rose-600/25 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-44 h-44 bg-red-700/25 rounded-full blur-3xl pointer-events-none"></div>
 
       <!-- Maskot Tengkorak Animasi -->
       <div class="flex flex-col items-center text-center mb-6">
-        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-950 to-black border border-rose-500/50 flex items-center justify-center mb-3 skull-anim">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-900 to-black border border-rose-400/60 flex items-center justify-center mb-3 skull-anim">
           <svg viewBox="0 0 100 100" class="w-14 h-14">
             <path d="M50 10 C27 10 14 26 14 46 C14 58 20 67 28 72 L28 84 C28 88 31 90 35 90 L65 90 C69 90 72 88 72 84 L72 72 C80 67 86 58 86 46 C86 26 73 10 50 10 Z" fill="#f8fafc" stroke="#be123c" stroke-width="3"/>
             <ellipse cx="35" cy="48" rx="9" ry="11" fill="#090204"/>
@@ -187,15 +214,15 @@
         </div>
         <span class="text-[11px] font-tech uppercase tracking-[0.22em] text-rose-400">SLEATH.WEBSITE ACCESS GATE</span>
         <h1 class="text-2xl sm:text-3xl font-skull font-black text-white mt-1">Masuk Ke Sleath</h1>
-        <p class="text-xs text-rose-200/75 mt-1">Register atau Login akun buyer terlebih dahulu untuk mengakses layanan jasa pembuatan website.</p>
+        <p class="text-xs text-rose-200/80 mt-1">Register atau Login akun buyer terlebih dahulu untuk mengakses layanan jasa pembuatan website.</p>
       </div>
 
       <!-- Tab Switch Register / Login -->
-      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/70 border border-rose-500/25 mb-5">
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/80 border border-rose-500/40 mb-5">
         <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider btn-crimson">
           Register Buyer
         </button>
-        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/70 hover:text-white transition">
+        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/75 hover:text-white transition">
           Login Buyer
         </button>
       </div>
@@ -204,21 +231,21 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Username Buyer</label>
           <input type="text" id="authUsernameInput" required minlength="3" maxlength="24" placeholder="Contoh: SleathMember01"
-            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-rose-500/35 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-400" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Password Akun</label>
           <input type="password" id="authPasswordInput" required minlength="4" placeholder="Masukkan password bebas..."
-            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-rose-500/35 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-400" />
         </div>
-        <div id="authErrorMsg" class="hidden text-xs text-rose-300 bg-rose-950/80 border border-rose-500/40 rounded-xl p-3"></div>
+        <div id="authErrorMsg" class="hidden text-xs text-rose-200 bg-rose-950/90 border border-rose-500/50 rounded-xl p-3"></div>
 
         <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider btn-crimson">
           Daftar & Masuk Web
         </button>
       </form>
 
-      <div class="mt-5 pt-4 border-t border-rose-500/20 flex items-center justify-between text-xs text-rose-200/60">
+      <div class="mt-5 pt-4 border-t border-rose-500/30 flex items-center justify-between text-xs text-rose-200/70">
         <span>Khusus Owner Admin:</span>
         <button type="button" onclick="openOwnerLoginModal()" class="text-rose-400 hover:text-rose-300 font-semibold underline">
           Login Owner Panel
@@ -233,11 +260,11 @@
   <div id="mainWebsiteScreen" class="hidden relative z-10 min-h-screen flex flex-col">
 
     <!-- TOP NAVBAR -->
-    <header class="sticky top-0 z-40 bg-[#090204]/90 backdrop-blur-md border-b border-rose-500/25">
+    <header class="sticky top-0 z-40 bg-[#0d0205]/95 backdrop-blur-md border-b border-rose-500/40 shadow-lg">
       <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <!-- Brand Logo -->
         <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-900 to-black border border-rose-500/60 flex items-center justify-center skull-anim">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-900 to-black border border-rose-400/70 flex items-center justify-center skull-anim">
             <svg viewBox="0 0 100 100" class="w-8 h-8">
               <path d="M50 10 C27 10 14 26 14 46 C14 58 20 67 28 72 L28 84 C28 88 31 90 35 90 L65 90 C69 90 72 88 72 84 L72 72 C80 67 86 58 86 46 C86 26 73 10 50 10 Z" fill="#fff"/>
               <ellipse cx="35" cy="48" rx="9" ry="11" fill="#090204"/>
@@ -251,17 +278,17 @@
             </svg>
           </div>
           <div>
-            <div class="font-tech font-black text-sm sm:text-base tracking-wider text-white">SLEATH<span class="text-rose-500">.WEBSITE</span></div>
-            <div class="text-[11px] text-rose-300/75">Halo, <span id="navBuyerUsername" class="font-bold text-white">-</span></div>
+            <div class="font-tech font-black text-sm sm:text-base tracking-wider text-white">SLEATH<span class="text-rose-400">.WEBSITE</span></div>
+            <div class="text-[11px] text-rose-200/80">Halo, <span id="navBuyerUsername" class="font-bold text-white">-</span></div>
           </div>
         </div>
 
         <!-- Saldo & Quick Action Buttons -->
         <div class="flex flex-wrap items-center gap-2">
           <!-- Kotak Saldo Buyer -->
-          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-950/75 border border-rose-500/40">
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-gradient-to-b from-rose-900/90 to-rose-950 border border-rose-400/60 shadow-inner">
             <div class="text-left">
-              <div class="text-[10px] uppercase tracking-wider text-rose-300/80">Saldo Akun</div>
+              <div class="text-[10px] uppercase tracking-wider text-rose-200/85">Saldo Akun</div>
               <div id="navBuyerBalance" class="font-tech font-bold text-xs sm:text-sm text-white">Rp0</div>
             </div>
             <button type="button" onclick="openTopupModal()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider btn-crimson">
@@ -270,14 +297,14 @@
           </div>
 
           <button type="button" onclick="openRatingModal()" class="px-3 py-2 rounded-xl text-xs font-bold btn-outline-crimson flex items-center gap-1.5">
-            <span>★</span> Rating
+            <span class="text-amber-400">★</span> Rating
           </button>
 
-          <button type="button" onclick="openOwnerLoginModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-black/80 border border-rose-500/35 text-rose-300 hover:text-white hover:border-rose-500 transition">
+          <button type="button" onclick="openOwnerLoginModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#1f060d] border border-rose-400/50 text-rose-200 hover:text-white hover:border-rose-300 transition">
             Owner
           </button>
 
-          <button type="button" onclick="logoutBuyer()" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-300/70 hover:text-rose-200 transition" title="Keluar Akun">
+          <button type="button" onclick="logoutBuyer()" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-200/75 hover:text-white transition" title="Keluar Akun">
             Keluar
           </button>
         </div>
@@ -289,14 +316,14 @@
 
       <!-- HERO SECTION -->
       <section class="text-center max-w-3xl mx-auto space-y-5">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-xs font-semibold text-rose-200">
-          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-900/90 to-rose-950 border border-rose-400/60 text-xs font-semibold text-rose-100 shadow">
+          <span class="w-2 h-2 rounded-full bg-rose-400 animate-ping"></span>
           OFFICIAL WEB DEVELOPMENT & CUSTOM STOREFRONT
         </div>
 
         <!-- Maskot Tengkorak Utama -->
         <div class="flex justify-center pt-1">
-          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-b from-rose-900/60 to-black border-2 border-rose-500/70 flex items-center justify-center skull-anim">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-b from-rose-800/70 via-rose-950/90 to-black border-2 border-rose-400/80 flex items-center justify-center skull-anim shadow-2xl">
             <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20">
               <path d="M50 10 C27 10 14 26 14 46 C14 58 20 67 28 72 L28 84 C28 88 31 90 35 90 L65 90 C69 90 72 88 72 84 L72 72 C80 67 86 58 86 46 C86 26 73 10 50 10 Z" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>
               <ellipse cx="35" cy="48" rx="9.5" ry="11.5" fill="#090204"/>
@@ -312,10 +339,10 @@
         </div>
 
         <div>
-          <h1 class="text-3xl sm:text-5xl font-skull font-black tracking-tight text-white drop-shadow-[0_4px_20px_rgba(225,29,72,0.55)]">
+          <h1 class="text-3xl sm:text-5xl font-skull font-black tracking-tight text-white drop-shadow-[0_4px_22px_rgba(255,56,96,0.65)]">
             Jasa bikin Website By sleath
           </h1>
-          <p class="text-sm sm:text-base text-rose-200/85 mt-2 font-medium">
+          <p class="text-sm sm:text-base text-rose-100/90 mt-2 font-medium">
             Buat website mu jadi lebih menarik dengan Sleath.website
           </p>
         </div>
@@ -342,13 +369,13 @@
 
         <!-- TOMBOL AKSI CEPAT (TOPUP / PESAN / RATING) -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          <button type="button" onclick="openTopupModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-500/50 text-rose-200 hover:bg-rose-900/70 transition">
+          <button type="button" onclick="openTopupModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold btn-quick-pill">
             💳 Topup Saldo QRIS
           </button>
-          <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-500/50 text-rose-200 hover:bg-rose-900/70 transition">
+          <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)" class="px-4 py-2.5 rounded-xl text-xs font-bold btn-quick-pill">
             🛒 Form Pesan Website
           </button>
-          <button type="button" onclick="openRatingModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-500/50 text-rose-200 hover:bg-rose-900/70 transition">
+          <button type="button" onclick="openRatingModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold btn-quick-pill">
             ⭐ Beri Rating & Ulasan
           </button>
         </div>
@@ -361,7 +388,7 @@
         <div class="text-center">
           <span class="text-xs font-tech uppercase tracking-[0.2em] text-rose-400">PRICE LIST WEBSITE</span>
           <h2 class="text-2xl sm:text-3xl font-skull font-black text-white mt-1">Pilih Paket Pembuatan Website</h2>
-          <p class="text-xs sm:text-sm text-rose-200/70 mt-1">Pembayaran menggunakan saldo akun Sleath.website Anda. Top-up saldo terlebih dahulu jika saldo belum mencukupi.</p>
+          <p class="text-xs sm:text-sm text-rose-200/80 mt-1">Pembayaran menggunakan saldo akun Sleath.website Anda. Top-up saldo terlebih dahulu jika saldo belum mencukupi.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -369,16 +396,16 @@
           <div class="sleath-card rounded-3xl p-6 flex flex-col justify-between">
             <div>
               <h3 class="text-xl font-extrabold text-white">Paket Starter / Link Bio</h3>
-              <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+              <p class="text-xs text-rose-200/80 mt-1.5 leading-relaxed">
                 Cocok untuk personal branding, link sosmed, atau promo simpel.
               </p>
 
-              <div class="my-5 pb-5 border-b border-rose-500/25 flex items-baseline gap-1.5">
+              <div class="my-5 pb-5 border-b border-rose-400/35 flex items-baseline gap-1.5">
                 <span class="text-3xl sm:text-4xl font-black text-white">Rp30.000</span>
-                <span class="text-xs text-rose-300/75">/ project</span>
+                <span class="text-xs text-rose-200/80">/ project</span>
               </div>
 
-              <ul class="space-y-3 text-xs sm:text-sm text-rose-100/90">
+              <ul class="space-y-3 text-xs sm:text-sm text-rose-50">
                 <li class="flex items-start gap-2.5">
                   <span class="text-rose-400 font-bold">✓</span>
                   <span>1 Halaman Website Responsif (HP & Laptop)</span>
@@ -403,7 +430,7 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Starter / Link Bio', 30000)"
-              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson hover:btn-crimson">
+              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson">
               Pesan Sekarang
             </button>
           </div>
@@ -416,34 +443,34 @@
 
             <div>
               <h3 class="text-xl font-extrabold text-white">Paket Pro / Katalog & Store</h3>
-              <p class="text-xs text-rose-200/80 mt-1.5 leading-relaxed">
+              <p class="text-xs text-rose-100/85 mt-1.5 leading-relaxed">
                 Cocok untuk toko online, web JB, topup, layanan, atau berita.
               </p>
 
-              <div class="my-5 pb-5 border-b border-rose-500/35 flex items-baseline gap-1.5">
+              <div class="my-5 pb-5 border-b border-rose-400/50 flex items-baseline gap-1.5">
                 <span class="text-3xl sm:text-4xl font-black text-white">Rp50.000</span>
-                <span class="text-xs text-rose-300/80">/ project</span>
+                <span class="text-xs text-rose-200/85">/ project</span>
               </div>
 
-              <ul class="space-y-3 text-xs sm:text-sm text-rose-100">
+              <ul class="space-y-3 text-xs sm:text-sm text-white">
                 <li class="flex items-start gap-2.5">
-                  <span class="text-rose-400 font-bold">✓</span>
+                  <span class="text-rose-300 font-bold">✓</span>
                   <span>Semua fitur Paket Rp30.000</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <span class="text-rose-400 font-bold">✓</span>
+                  <span class="text-rose-300 font-bold">✓</span>
                   <span>Struktur lebih lengkap (Hero, List Layanan/Produk, FAQ)</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <span class="text-rose-400 font-bold">✓</span>
+                  <span class="text-rose-300 font-bold">✓</span>
                   <span>Integrasi form/tombol order otomatis ke WhatsApp / Webhook</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <span class="text-rose-400 font-bold">✓</span>
+                  <span class="text-rose-300 font-bold">✓</span>
                   <span>Animasi interaktif & tampilan lebih rapi</span>
                 </li>
                 <li class="flex items-start gap-2.5">
-                  <span class="text-rose-400 font-bold">✓</span>
+                  <span class="text-rose-300 font-bold">✓</span>
                   <span>Gratis revisi hingga 2x</span>
                 </li>
               </ul>
@@ -459,16 +486,16 @@
           <div class="sleath-card rounded-3xl p-6 flex flex-col justify-between">
             <div>
               <h3 class="text-xl font-extrabold text-white">Paket Custom / Full Fitur</h3>
-              <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+              <p class="text-xs text-rose-200/80 mt-1.5 leading-relaxed">
                 Cocok untuk brand/komunitas yang butuh custom layout & fitur ekstra.
               </p>
 
-              <div class="my-5 pb-5 border-b border-rose-500/25 flex items-baseline gap-1.5">
+              <div class="my-5 pb-5 border-b border-rose-400/35 flex items-baseline gap-1.5">
                 <span class="text-3xl sm:text-4xl font-black text-white">Rp100.000</span>
-                <span class="text-xs text-rose-300/75">/ project</span>
+                <span class="text-xs text-rose-200/80">/ project</span>
               </div>
 
-              <ul class="space-y-3 text-xs sm:text-sm text-rose-100/90">
+              <ul class="space-y-3 text-xs sm:text-sm text-rose-50">
                 <li class="flex items-start gap-2.5">
                   <span class="text-rose-400 font-bold">✓</span>
                   <span>Semua fitur Paket Rp50.000</span>
@@ -493,7 +520,7 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Custom / Full Fitur', 100000)"
-              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson hover:btn-crimson">
+              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson">
               Pesan Sekarang
             </button>
           </div>
@@ -504,7 +531,7 @@
            LIVE LIST USERNAME BUYER YANG SUDAH MEMBELI WEBSITE
       ========================================================== -->
       <section class="sleath-card rounded-3xl p-6 sm:p-7">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rose-500/25">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rose-400/35">
           <div class="flex items-center gap-3">
             <span class="relative flex h-3 w-3">
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
@@ -512,10 +539,10 @@
             </span>
             <div>
               <h2 class="text-lg sm:text-xl font-skull font-bold text-white">Live List Buyer Website</h2>
-              <p class="text-xs text-rose-200/70">Daftar buyer yang baru saja memesan & menyelesaikan pembuatan website di Sleath.website</p>
+              <p class="text-xs text-rose-200/75">Daftar buyer yang baru saja memesan & menyelesaikan pembuatan website di Sleath.website</p>
             </div>
           </div>
-          <span id="liveBuyerCountBadge" class="px-3 py-1 rounded-full text-xs font-tech font-bold bg-rose-950 border border-rose-500/40 text-rose-300">
+          <span id="liveBuyerCountBadge" class="px-3 py-1 rounded-full text-xs font-tech font-bold bg-rose-950 border border-rose-400/50 text-rose-200">
             0 BUYER
           </span>
         </div>
@@ -528,12 +555,12 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="border-t border-rose-500/20 bg-black/70 py-5 px-4 text-center text-xs text-rose-200/60">
+    <footer class="border-t border-rose-500/30 bg-[#0d0205]/90 py-5 px-4 text-center text-xs text-rose-200/70">
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© 2026 <strong class="text-white">Sleath.website</strong> — Jasa bikin Website By sleath</span>
         <div class="flex items-center gap-4">
           <button type="button" onclick="openOwnerLoginModal()" class="text-rose-400 hover:underline">Owner Panel</button>
-          <button type="button" onclick="logoutBuyer()" class="text-rose-300/70 hover:text-white">Ganti Akun</button>
+          <button type="button" onclick="logoutBuyer()" class="text-rose-200/75 hover:text-white">Ganti Akun</button>
         </div>
       </div>
     </footer>
@@ -544,24 +571,24 @@
   ========================================================== -->
   <div id="topupModal" class="modal-backdrop">
     <div class="w-full max-w-lg sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-400/35">
         <div>
           <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">DEPOSIT SALDO AKUN</span>
           <h3 class="text-xl font-skull font-bold text-white">Top-Up Saldo via QRIS</h3>
         </div>
-        <button type="button" onclick="closeModal('topupModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+        <button type="button" onclick="closeModal('topupModal')" class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-400/50 text-rose-100 hover:text-white font-bold">✕</button>
       </div>
 
       <form id="topupForm" onsubmit="handleTopupSubmit(event)" class="mt-5 space-y-4">
         <!-- QRIS IMAGE CARD -->
         <div class="bg-white rounded-2xl p-4 text-center shadow-lg border-2 border-rose-500">
-          <img src="1000237997.jpg" alt="QRIS Sleath, Service"
+          <img src="qris.jpg" alt="QRIS Sleath, Service"
             onerror="this.style.display='none'; document.getElementById('qrisFallbackBox').classList.remove('hidden');"
             class="w-full max-w-[270px] mx-auto rounded-xl object-contain" />
           <div id="qrisFallbackBox" class="hidden py-6 px-4 text-slate-900">
             <div class="font-black text-lg text-rose-700">QRIS — Sleath, Service</div>
             <div class="text-xs font-mono text-slate-600 mt-1">NMID : ID1026511142790</div>
-            <p class="text-xs text-slate-500 mt-2">Pastikan file gambar <b>1000237997.jpg</b> berada satu folder dengan index.html</p>
+            <p class="text-xs text-slate-500 mt-2">Pastikan file gambar <b>qris.jpg</b> berada satu folder dengan index.html</p>
           </div>
           <div class="mt-2 text-[11px] font-bold text-slate-800">QRIS: Sleath, Service • Minimal Topup Rp30.000</div>
         </div>
@@ -569,7 +596,7 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Nominal Top-Up (Minimal Rp30.000)</label>
           <input type="number" id="topupAmountInput" min="30000" step="1000" value="30000" required
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm font-bold text-white focus:outline-none focus:border-rose-500" />
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm font-bold text-white focus:outline-none focus:border-rose-400" />
           <div class="flex flex-wrap gap-2 mt-2">
             <button type="button" onclick="setTopupAmount(30000)" class="px-3 py-1 rounded-lg text-xs font-bold btn-outline-crimson">Rp30.000</button>
             <button type="button" onclick="setTopupAmount(50000)" class="px-3 py-1 rounded-lg text-xs font-bold btn-outline-crimson">Rp50.000</button>
@@ -581,8 +608,8 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Upload Bukti Transfer QRIS</label>
           <input type="file" id="topupProofInput" accept="image/*" required
-            class="w-full text-xs text-rose-200 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 bg-black/75 border border-rose-500/35 rounded-xl p-1.5" />
-          <p class="text-[11px] text-rose-300/75 mt-1.5">
+            class="w-full text-xs text-rose-200 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 bg-black/80 border border-rose-500/45 rounded-xl p-1.5" />
+          <p class="text-[11px] text-rose-200/75 mt-1.5">
             * Saldo akan masuk ke akun Anda setelah dikonfirmasi oleh Owner Admin.
           </p>
         </div>
@@ -599,23 +626,23 @@
   ========================================================== -->
   <div id="orderModal" class="modal-backdrop">
     <div class="w-full max-w-lg sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-400/35">
         <div>
           <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">CHECKOUT DENGAN SALDO</span>
           <h3 class="text-xl font-skull font-bold text-white">Format Order Website</h3>
         </div>
-        <button type="button" onclick="closeModal('orderModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+        <button type="button" onclick="closeModal('orderModal')" class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-400/50 text-rose-100 hover:text-white font-bold">✕</button>
       </div>
 
       <form id="orderWebsiteForm" onsubmit="handleOrderSubmit(event)" class="mt-5 space-y-4">
         <!-- Info Paket & Saldo -->
-        <div class="p-3.5 rounded-2xl bg-black/75 border border-rose-500/35 flex items-center justify-between">
+        <div class="p-3.5 rounded-2xl bg-black/80 border border-rose-500/45 flex items-center justify-between">
           <div>
-            <div class="text-[11px] text-rose-300/75">Paket Dipilih</div>
+            <div class="text-[11px] text-rose-200/75">Paket Dipilih</div>
             <div id="orderPackageLabel" class="text-sm font-extrabold text-white">Paket Pro / Katalog & Store</div>
           </div>
           <div class="text-right">
-            <div class="text-[11px] text-rose-300/75">Harga Paket</div>
+            <div class="text-[11px] text-rose-200/75">Harga Paket</div>
             <div id="orderPriceLabel" class="font-tech text-sm font-bold text-rose-400">Rp50.000</div>
           </div>
         </div>
@@ -623,7 +650,7 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Pilih Paket Website</label>
           <select id="orderPackageSelect" onchange="onOrderPackageChange()"
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white focus:outline-none focus:border-rose-500">
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white focus:outline-none focus:border-rose-400">
             <option value="Paket Starter / Link Bio|30000">Paket Starter / Link Bio — Rp30.000</option>
             <option value="Paket Pro / Katalog & Store|50000" selected>Paket Pro / Katalog & Store — Rp50.000</option>
             <option value="Paket Custom / Full Fitur|100000">Paket Custom / Full Fitur — Rp100.000</option>
@@ -633,19 +660,19 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Username Discord (DC)</label>
           <input type="text" id="orderDiscordInput" required placeholder="Contoh: sleath.dev atau user#0001"
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-400" />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Tema & Warna Website yang Diinginkan</label>
           <input type="text" id="orderThemeInput" required placeholder="Contoh: Merah Tengkorak Dark, Neon Ungu, Cyber Blue..."
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-400" />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Konsep Website (Pilih Jenis Web)</label>
           <select id="orderConceptSelect" required
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white focus:outline-none focus:border-rose-500">
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white focus:outline-none focus:border-rose-400">
             <option value="Toko Online / E-Commerce">Toko Online / E-Commerce</option>
             <option value="Web GTPS (Growtopia Private Server)">Web GTPS (Growtopia Private Server)</option>
             <option value="Web Topup Game & PPOB">Web Topup Game & PPOB</option>
@@ -666,7 +693,7 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Catatan Tambahan / Detail Request (Opsional)</label>
           <textarea id="orderNotesInput" rows="2" placeholder="Tulis fitur tambahan, nama brand/server, atau link sosmed..."
-            class="w-full px-4 py-2.5 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500"></textarea>
+            class="w-full px-4 py-2.5 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-400"></textarea>
         </div>
 
         <button type="submit" id="orderSubmitBtn" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
@@ -675,11 +702,11 @@
       </form>
 
       <!-- GAMBAR ORDER BERHASIL ✅ (OTOMATIS MUNCUL DI BAWAH FORMAT ORDER SAAT DIBELI) -->
-      <div id="orderSuccessReceiptBox" class="hidden mt-5 pt-5 border-t border-rose-500/30 space-y-3 text-center">
+      <div id="orderSuccessReceiptBox" class="hidden mt-5 pt-5 border-t border-rose-400/35 space-y-3 text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300">
           ✅ Order Berhasil Terkirim ke Sleath!
         </div>
-        <div class="rounded-2xl overflow-hidden border-2 border-rose-500/70 shadow-xl bg-black">
+        <div class="rounded-2xl overflow-hidden border-2 border-rose-500/75 shadow-xl bg-black">
           <img id="orderReceiptImagePreview" alt="Order Berhasil" class="w-full h-auto block" />
         </div>
         <p class="text-xs text-rose-200/80">Struk gambar <b>Order Berhasil ✅</b> dan format pesanan Anda telah dikirim otomatis ke Discord Webhook Sleath.</p>
@@ -692,12 +719,12 @@
   ========================================================== -->
   <div id="ratingModal" class="modal-backdrop">
     <div class="w-full max-w-md sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-400/35">
         <div>
           <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">TESTIMONI BUYER</span>
           <h3 class="text-xl font-skull font-bold text-white">Beri Rating Sleath.website</h3>
         </div>
-        <button type="button" onclick="closeModal('ratingModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+        <button type="button" onclick="closeModal('ratingModal')" class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-400/50 text-rose-100 hover:text-white font-bold">✕</button>
       </div>
 
       <form id="ratingForm" onsubmit="handleRatingSubmit(event)" class="mt-5 space-y-4">
@@ -716,7 +743,7 @@
         <div>
           <label class="block text-xs font-semibold text-rose-200 mb-1.5">Tulis Ulasan Anda</label>
           <textarea id="ratingReviewInput" rows="3" required placeholder="Ceritakan pengalaman order website di Sleath.website..."
-            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500"></textarea>
+            class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white placeholder-rose-300/40 focus:outline-none focus:border-rose-400"></textarea>
         </div>
 
         <button type="submit" id="ratingSubmitBtn" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
@@ -731,12 +758,12 @@
   ========================================================== -->
   <div id="ownerModal" class="modal-backdrop">
     <div class="w-full max-w-2xl sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
-      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-400/35">
         <div>
           <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">RESTRICTED ADMIN ACCESS</span>
           <h3 class="text-xl font-skull font-bold text-white">Sleath Owner Control Panel</h3>
         </div>
-        <button type="button" onclick="closeModal('ownerModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+        <button type="button" onclick="closeModal('ownerModal')" class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-400/50 text-rose-100 hover:text-white font-bold">✕</button>
       </div>
 
       <!-- FORM LOGIN OWNER -->
@@ -746,7 +773,7 @@
           <div>
             <label class="block text-xs font-semibold text-rose-200 mb-1.5">Password Owner</label>
             <input type="password" id="ownerPasswordInput" required placeholder="Masukkan password owner..."
-              class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white focus:outline-none focus:border-rose-500" />
+              class="w-full px-4 py-3 rounded-xl bg-black/85 border border-rose-500/45 text-sm text-white focus:outline-none focus:border-rose-400" />
           </div>
           <button type="submit" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
             Masuk Sebagai Owner
@@ -756,7 +783,7 @@
 
       <!-- DASHBOARD KONFIRMASI SALDO OWNER -->
       <div id="ownerDashboardStep" class="hidden mt-5 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-950/60 border border-rose-500/35 rounded-2xl p-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-950/75 border border-rose-400/45 rounded-2xl p-3.5">
           <div class="text-xs text-rose-100">
             Status: <span class="font-bold text-emerald-400">Terautentikasi sebagai Owner</span>
           </div>
@@ -774,13 +801,13 @@
         </div>
 
         <!-- Tambah Saldo Manual ke Akun Buyer -->
-        <div class="pt-4 border-t border-rose-500/25">
+        <div class="pt-4 border-t border-rose-400/35">
           <h4 class="text-sm font-bold text-white mb-2.5">Tambah Saldo Buyer Secara Manual</h4>
           <form onsubmit="handleOwnerManualBalance(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <input type="text" id="manualBuyerUsername" required placeholder="Username Buyer"
-              class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-rose-500/40 text-xs text-white focus:outline-none focus:border-rose-500" />
+              class="px-3.5 py-2.5 rounded-xl bg-black/85 border border-rose-500/45 text-xs text-white focus:outline-none focus:border-rose-400" />
             <input type="number" id="manualBuyerAmount" required min="1000" step="1000" placeholder="Nominal (Rp)"
-              class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-rose-500/40 text-xs text-white focus:outline-none focus:border-rose-500" />
+              class="px-3.5 py-2.5 rounded-xl bg-black/85 border border-rose-500/45 text-xs text-white focus:outline-none focus:border-rose-400" />
             <button type="submit" class="py-2.5 px-4 rounded-xl text-xs font-bold uppercase btn-crimson">
               Tambah Saldo
             </button>
@@ -794,9 +821,6 @@
        JAVASCRIPT LOGIC (STORAGE SAFE, WEBHOOKS, CANVAS, RECEIPT)
   ========================================================== -->
   <script>
-    // ==========================================
-    // KONFIGURASI WEBHOOK & KONSTANTA
-    // ==========================================
     const OWNER_PASSWORD = 'Sleath.WebOWN';
 
     const WEBHOOK_TOPUP_REQUEST = 'https://discord.com/api/webhooks/1578900738103312516/YhQxCi77nvT1S3q__kORD7QmVhvK1sFTI5pYKCu3t8_0HVHnluEXdaNiSUR9DCTx03Vl';
@@ -811,7 +835,6 @@
       ORDERS: 'sleath_web_orders_v1'
     };
 
-    // Fallback memori jika localStorage diblokir browser/webview
     const memoryFallback = {};
 
     function safeGetItem(key, defaultValue) {
@@ -832,7 +855,6 @@
       }
     }
 
-    // Global error shield agar tidak pernah blank screen
     window.onerror = function (msg) {
       console.warn('Sleath Guard:', msg);
       return true;
@@ -841,9 +863,6 @@
       event.preventDefault();
     };
 
-    // ==========================================
-    // DATA HELPERS (BUYERS, TOPUPS, LIVE ORDERS)
-    // ==========================================
     function getBuyers() {
       return safeGetItem(STORAGE_KEYS.BUYERS, {});
     }
@@ -911,9 +930,6 @@
       }, 3600);
     }
 
-    // ==========================================
-    // REGISTER & LOGIN BUYER GATE
-    // ==========================================
     let currentAuthMode = 'register';
 
     function switchAuthTab(mode) {
@@ -927,11 +943,11 @@
 
       if (mode === 'register') {
         regBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider btn-crimson';
-        logBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/70 hover:text-white transition';
+        logBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/75 hover:text-white transition';
         submitBtn.textContent = 'Daftar & Masuk Web';
       } else {
         logBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider btn-crimson';
-        regBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/70 hover:text-white transition';
+        regBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/75 hover:text-white transition';
         submitBtn.textContent = 'Login Ke Akun Buyer';
       }
     }
@@ -1018,9 +1034,6 @@
       showToast('Anda telah keluar dari akun.', 'info');
     }
 
-    // ==========================================
-    // MODAL CONTROLS
-    // ==========================================
     function openModal(id) {
       const el = document.getElementById(id);
       if (el) el.classList.add('active');
@@ -1068,9 +1081,6 @@
       openModal('ratingModal');
     }
 
-    // ==========================================
-    // DISCORD WEBHOOK SENDER HELPERS
-    // ==========================================
     async function sendDiscordWebhookJSON(webhookUrl, payload) {
       try {
         await fetch(webhookUrl, {
@@ -1125,9 +1135,6 @@
       }
     }
 
-    // ==========================================
-    // 1. TOPUP QRIS & KIRIM WEBHOOK KONFIRMASI ADMIN
-    // ==========================================
     async function handleTopupSubmit(e) {
       e.preventDefault();
       const buyer = getActiveBuyer();
@@ -1168,7 +1175,6 @@
       requests.unshift(newReq);
       saveTopupRequests(requests);
 
-      // Kirim notifikasi ke Webhook Admin untuk dikonfirmasi via web
       const embedPayload = {
         username: 'Sleath.website Topup',
         content: `🔔 **PERMINTAAN TOP-UP BARU (${topupId})**\nKlik link website berikut untuk login Owner & konfirmasi saldo buyer:\n${currentSiteUrl}`,
@@ -1196,9 +1202,6 @@
       showToast('Bukti top-up terkirim! Menunggu konfirmasi Owner Admin.', 'success');
     }
 
-    // ==========================================
-    // 2. OWNER LOGIN & KONFIRMASI SALDO (Sleath.WebOWN)
-    // ==========================================
     let isOwnerUnlocked = false;
 
     function openOwnerLoginModal() {
@@ -1241,7 +1244,7 @@
       const list = getTopupRequests();
 
       if (list.length === 0) {
-        container.innerHTML = `<div class="p-4 rounded-2xl bg-black/70 border border-rose-500/20 text-xs text-rose-200/60 text-center">Belum ada permintaan top-up masuk.</div>`;
+        container.innerHTML = `<div class="p-4 rounded-2xl bg-black/75 border border-rose-500/25 text-xs text-rose-200/65 text-center">Belum ada permintaan top-up masuk.</div>`;
         return;
       }
 
@@ -1254,16 +1257,16 @@
           : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-500/40">DITOLAK</span>`;
 
         return `
-          <div class="p-3.5 rounded-2xl bg-black/80 border border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="p-3.5 rounded-2xl bg-black/85 border border-rose-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-              ${item.proofDataUrl ? `<img src="${item.proofDataUrl}" alt="Bukti" class="w-14 h-14 rounded-xl object-cover border border-rose-500/40 shrink-0" />` : ''}
+              ${item.proofDataUrl ? `<img src="${item.proofDataUrl}" alt="Bukti" class="w-14 h-14 rounded-xl object-cover border border-rose-500/45 shrink-0" />` : ''}
               <div>
                 <div class="flex items-center gap-2">
                   <span class="text-xs font-extrabold text-white">${item.username}</span>
                   ${statusBadge}
                 </div>
                 <div class="font-tech text-sm font-bold text-rose-400 mt-0.5">${formatRupiah(item.amount)}</div>
-                <div class="text-[10px] text-rose-200/60">${item.id} • ${item.createdAt}</div>
+                <div class="text-[10px] text-rose-200/65">${item.id} • ${item.createdAt}</div>
               </div>
             </div>
             ${isPending ? `
@@ -1291,7 +1294,6 @@
       req.status = 'CONFIRMED';
       saveTopupRequests(list);
 
-      // Tambahkan saldo ke akun buyer
       const buyers = getBuyers();
       const key = req.username.toLowerCase();
       if (buyers[key]) {
@@ -1303,7 +1305,6 @@
       renderOwnerTopupRequests();
       showToast(`Saldo ${formatRupiah(req.amount)} berhasil masuk ke akun ${req.username}!`, 'success');
 
-      // Kirim bukti topup yang sudah dikonfirmasi ke Webhook kedua
       const proofBlob = req.proofDataUrl ? dataURLToBlob(req.proofDataUrl) : null;
       const confirmPayload = {
         username: 'Sleath.website Finance',
@@ -1354,16 +1355,12 @@
       showToast(`Saldo ${formatRupiah(amount)} ditambahkan ke ${buyers[key].username}!`, 'success');
     }
 
-    // ==========================================
-    // 3. ORDER WEBSITE & GAMBAR ORDER BERHASIL ✅
-    // ==========================================
     function generateOrderSuccessCanvasImage(orderData) {
       const canvas = document.createElement('canvas');
       canvas.width = 760;
       canvas.height = 440;
       const ctx = canvas.getContext('2d');
 
-      // Background Dark Crimson Gradient
       const grad = ctx.createLinearGradient(0, 0, 760, 440);
       grad.addColorStop(0, '#180408');
       grad.addColorStop(0.5, '#090204');
@@ -1371,12 +1368,10 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 760, 440);
 
-      // Border Neon Crimson
       ctx.strokeStyle = '#ff2a55';
       ctx.lineWidth = 4;
       ctx.strokeRect(14, 14, 732, 412);
 
-      // Header Banner
       ctx.fillStyle = '#e11d48';
       ctx.fillRect(14, 14, 732, 74);
 
@@ -1387,7 +1382,6 @@
       ctx.font = 'bold 16px sans-serif';
       ctx.fillText('SLEATH.WEBSITE', 575, 58);
 
-      // Detail Order
       const rows = [
         ['ID Order', orderData.orderId],
         ['Buyer Web', orderData.buyerUsername],
@@ -1440,7 +1434,6 @@
       btn.disabled = true;
       btn.textContent = 'Memproses Pesanan...';
 
-      // Potong saldo buyer
       const buyers = getBuyers();
       const key = buyer.username.toLowerCase();
       buyers[key].balance = Number(buyers[key].balance) - price;
@@ -1459,14 +1452,12 @@
         notes
       };
 
-      // Buat gambar Order Berhasil ✅ & tampilkan di bawah format order
       const receiptDataUrl = generateOrderSuccessCanvasImage(orderData);
       const receiptPreview = document.getElementById('orderReceiptImagePreview');
       const receiptBox = document.getElementById('orderSuccessReceiptBox');
       receiptPreview.src = receiptDataUrl;
       receiptBox.classList.remove('hidden');
 
-      // Tambahkan langsung ke Live List Buyer di halaman utama
       const liveOrders = getLiveOrders();
       liveOrders.unshift({
         username: buyer.username,
@@ -1477,7 +1468,6 @@
       saveLiveOrders(liveOrders.slice(0, 18));
       renderLiveBuyersFeed();
 
-      // Kirim Format & Gambar Order Berhasil ke Webhook Order
       const receiptBlob = dataURLToBlob(receiptDataUrl);
       const orderWebhookPayload = {
         username: 'Sleath.website Order',
@@ -1506,9 +1496,6 @@
       showToast('Order berhasil! Struk gambar & format terkirim ke Sleath.', 'success');
     }
 
-    // ==========================================
-    // 4. RATING BINTANG 1 - 5 & ULASAN
-    // ==========================================
     let selectedStarValue = 5;
 
     function selectRatingStar(val) {
@@ -1562,9 +1549,6 @@
       showToast('Terima kasih! Rating & ulasan Anda telah terkirim.', 'success');
     }
 
-    // ==========================================
-    // 5. RENDER LIVE LIST BUYER WEBSITE
-    // ==========================================
     function renderLiveBuyersFeed() {
       const container = document.getElementById('liveBuyersListContainer');
       const badge = document.getElementById('liveBuyerCountBadge');
@@ -1574,26 +1558,23 @@
       if (badge) badge.textContent = `${orders.length} BUYER`;
 
       container.innerHTML = orders.map((item) => `
-        <div class="p-3.5 rounded-2xl bg-black/75 border border-rose-500/30 flex items-center justify-between gap-3 hover:border-rose-500/70 transition">
+        <div class="p-3.5 rounded-2xl bg-[#180409] border border-rose-400/40 flex items-center justify-between gap-3 hover:border-rose-300 transition shadow">
           <div class="flex items-center gap-3 min-w-0">
-            <div class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500/50 flex items-center justify-center text-sm shrink-0">
+            <div class="w-9 h-9 rounded-xl bg-rose-900/90 border border-rose-400/60 flex items-center justify-center text-sm shrink-0">
               💀
             </div>
             <div class="min-w-0">
               <div class="text-xs sm:text-sm font-extrabold text-white truncate">${item.username}</div>
-              <div class="text-[11px] text-rose-300/80 truncate">${item.concept} • ${item.packageName}</div>
+              <div class="text-[11px] text-rose-200/80 truncate">${item.concept} • ${item.packageName}</div>
             </div>
           </div>
-          <span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 shrink-0">
+          <span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-950/90 border border-emerald-500/45 text-emerald-300 shrink-0">
             ${item.time || 'Selesai'}
           </span>
         </div>
       `).join('');
     }
 
-    // ==========================================
-    // 6. ANIMASI TULANG & TENGKORAK BERJATUHAN (CANVAS)
-    // ==========================================
     function initFallingBonesAnimation() {
       const canvas = document.getElementById('boneRainCanvas');
       if (!canvas) return;
@@ -1630,7 +1611,6 @@
         ctx.globalAlpha = p.alpha;
 
         if (p.isSkull) {
-          // Mini tengkorak
           ctx.fillStyle = '#fda4af';
           ctx.beginPath();
           ctx.arc(0, -2, p.size * 0.55, 0, Math.PI * 2);
@@ -1642,7 +1622,6 @@
           ctx.arc(p.size * 0.2, -2, p.size * 0.13, 0, Math.PI * 2);
           ctx.fill();
         } else {
-          // Tulang kartun berjatuhan
           const len = p.size * 1.3;
           const r = p.size * 0.26;
           ctx.fillStyle = '#fecdd3';
@@ -1682,9 +1661,6 @@
       animate();
     }
 
-    // ==========================================
-    // INISIALISASI HALAMAN SAAT DIBUKA
-    // ==========================================
     document.addEventListener('DOMContentLoaded', () => {
       initFallingBonesAnimation();
       const activeBuyer = getActiveBuyer();
