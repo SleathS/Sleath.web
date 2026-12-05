@@ -48,7 +48,6 @@
       z-index: 1;
     }
 
-    /* Background lebih pekat agar kartu & tombol menonjol jelas */
     .crimson-grid {
       background-image:
         radial-gradient(circle at 50% 6%, rgba(225, 29, 72, 0.22), transparent 55%),
@@ -81,7 +80,61 @@
       animation: eyePulse 1.8s ease-in-out infinite;
     }
 
-    /* Kartu berbeda jelas dari background */
+    /* Efek cahaya kilau bergeser dari kanan ke kiri pada kotak price list */
+    @keyframes sheenRightToLeft {
+      0% {
+        transform: translateX(180%) skewX(-22deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.85;
+      }
+      55% {
+        opacity: 0.45;
+      }
+      100% {
+        transform: translateX(-220%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+
+    .price-shine-box {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .price-shine-box::after {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: 0;
+      width: 48%;
+      height: 140%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 165, 185, 0.08) 30%,
+        rgba(255, 255, 255, 0.24) 50%,
+        rgba(255, 165, 185, 0.08) 70%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+      animation: sheenRightToLeft 4.2s ease-in-out infinite;
+    }
+
+    .price-shine-box.shine-delay-1::after {
+      animation-delay: 0s;
+    }
+
+    .price-shine-box.shine-delay-2::after {
+      animation-delay: 1.4s;
+    }
+
+    .price-shine-box.shine-delay-3::after {
+      animation-delay: 2.8s;
+    }
+
     .sleath-card {
       background: linear-gradient(155deg, #2b0811 0%, #170409 55%, #0e0205 100%);
       border: 1.5px solid rgba(255, 64, 102, 0.52);
@@ -119,7 +172,6 @@
       transform: translateY(0px);
     }
 
-    /* Tombol outline dengan kontras lebih terang dari background */
     .btn-outline-crimson {
       background: linear-gradient(180deg, rgba(66, 12, 25, 0.92), rgba(38, 6, 14, 0.95));
       border: 1.5px solid rgba(255, 77, 115, 0.68);
@@ -135,7 +187,6 @@
       box-shadow: 0 6px 22px rgba(255, 56, 96, 0.55);
     }
 
-    /* Tombol quick action bar */
     .btn-quick-pill {
       background: linear-gradient(180deg, #3b0a16 0%, #21050c 100%);
       border: 1.5px solid rgba(255, 82, 118, 0.65);
@@ -382,7 +433,7 @@
       </section>
 
       <!-- =========================================================
-           PRICE LIST PAKET WEBSITE (SESUAI KATALOG SLEATH)
+           PRICE LIST PAKET WEBSITE (CAHAYA GESER KANAN KE KIRI)
       ========================================================== -->
       <section id="pricelistSection" class="space-y-6">
         <div class="text-center">
@@ -393,8 +444,8 @@
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           <!-- PAKET 1: STARTER / LINK BIO -->
-          <div class="sleath-card rounded-3xl p-6 flex flex-col justify-between">
-            <div>
+          <div class="sleath-card price-shine-box shine-delay-1 rounded-3xl p-6 flex flex-col justify-between">
+            <div class="relative z-10">
               <h3 class="text-xl font-extrabold text-white">Paket Starter / Link Bio</h3>
               <p class="text-xs text-rose-200/80 mt-1.5 leading-relaxed">
                 Cocok untuk personal branding, link sosmed, atau promo simpel.
@@ -430,18 +481,18 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Starter / Link Bio', 30000)"
-              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson">
+              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson">
               Pesan Sekarang
             </button>
           </div>
 
           <!-- PAKET 2: PRO / KATALOG & STORE (PALING LARIS) -->
-          <div class="sleath-card-popular rounded-3xl p-6 flex flex-col justify-between relative">
-            <div class="absolute -top-3.5 right-5 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider btn-crimson">
+          <div class="sleath-card-popular price-shine-box shine-delay-2 rounded-3xl p-6 flex flex-col justify-between relative">
+            <div class="absolute -top-3.5 right-5 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider btn-crimson z-20">
               PALING LARIS
             </div>
 
-            <div>
+            <div class="relative z-10">
               <h3 class="text-xl font-extrabold text-white">Paket Pro / Katalog & Store</h3>
               <p class="text-xs text-rose-100/85 mt-1.5 leading-relaxed">
                 Cocok untuk toko online, web JB, topup, layanan, atau berita.
@@ -477,14 +528,14 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)"
-              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-crimson">
+              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-crimson">
               Pesan Sekarang
             </button>
           </div>
 
           <!-- PAKET 3: CUSTOM / FULL FITUR -->
-          <div class="sleath-card rounded-3xl p-6 flex flex-col justify-between">
-            <div>
+          <div class="sleath-card price-shine-box shine-delay-3 rounded-3xl p-6 flex flex-col justify-between">
+            <div class="relative z-10">
               <h3 class="text-xl font-extrabold text-white">Paket Custom / Full Fitur</h3>
               <p class="text-xs text-rose-200/80 mt-1.5 leading-relaxed">
                 Cocok untuk brand/komunitas yang butuh custom layout & fitur ekstra.
@@ -520,7 +571,7 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Custom / Full Fitur', 100000)"
-              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson">
+              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson">
               Pesan Sekarang
             </button>
           </div>
@@ -635,7 +686,6 @@
       </div>
 
       <form id="orderWebsiteForm" onsubmit="handleOrderSubmit(event)" class="mt-5 space-y-4">
-        <!-- Info Paket & Saldo -->
         <div class="p-3.5 rounded-2xl bg-black/80 border border-rose-500/45 flex items-center justify-between">
           <div>
             <div class="text-[11px] text-rose-200/75">Paket Dipilih</div>
@@ -701,7 +751,7 @@
         </button>
       </form>
 
-      <!-- GAMBAR ORDER BERHASIL ✅ (OTOMATIS MUNCUL DI BAWAH FORMAT ORDER SAAT DIBELI) -->
+      <!-- GAMBAR ORDER BERHASIL ✅ -->
       <div id="orderSuccessReceiptBox" class="hidden mt-5 pt-5 border-t border-rose-400/35 space-y-3 text-center">
         <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300">
           ✅ Order Berhasil Terkirim ke Sleath!
@@ -766,7 +816,6 @@
         <button type="button" onclick="closeModal('ownerModal')" class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-400/50 text-rose-100 hover:text-white font-bold">✕</button>
       </div>
 
-      <!-- FORM LOGIN OWNER -->
       <div id="ownerLoginStep" class="mt-5 space-y-4">
         <p class="text-xs text-rose-200/80">Masukkan password khusus Owner untuk memvalidasi bukti transfer QRIS dan mengonfirmasi saldo buyer.</p>
         <form onsubmit="handleOwnerLoginSubmit(event)" class="space-y-4">
@@ -781,7 +830,6 @@
         </form>
       </div>
 
-      <!-- DASHBOARD KONFIRMASI SALDO OWNER -->
       <div id="ownerDashboardStep" class="hidden mt-5 space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-950/75 border border-rose-400/45 rounded-2xl p-3.5">
           <div class="text-xs text-rose-100">
@@ -792,15 +840,11 @@
           </button>
         </div>
 
-        <!-- Daftar Request Top-Up Menunggu Konfirmasi -->
         <div>
           <h4 class="text-sm font-bold text-white mb-2.5">Permintaan Top-Up QRIS Buyer</h4>
-          <div id="ownerTopupRequestsList" class="space-y-3 max-h-72 overflow-y-auto pr-1">
-            <!-- Diisi via JS -->
-          </div>
+          <div id="ownerTopupRequestsList" class="space-y-3 max-h-72 overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- Tambah Saldo Manual ke Akun Buyer -->
         <div class="pt-4 border-t border-rose-400/35">
           <h4 class="text-sm font-bold text-white mb-2.5">Tambah Saldo Buyer Secara Manual</h4>
           <form onsubmit="handleOwnerManualBalance(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -818,7 +862,7 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT LOGIC (STORAGE SAFE, WEBHOOKS, CANVAS, RECEIPT)
+       JAVASCRIPT LOGIC
   ========================================================== -->
   <script>
     const OWNER_PASSWORD = 'Sleath.WebOWN';
@@ -850,9 +894,7 @@
       memoryFallback[key] = value;
       try {
         window.localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        // Tetap aman menggunakan memoryFallback
-      }
+      } catch (e) {}
     }
 
     window.onerror = function (msg) {
