@@ -1,1775 +1,1699 @@
 <!DOCTYPE html>
-<html lang="id" class="dark scroll-smooth">
+<html lang="id" class="dark">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sleath.website - Jasa bikin Website By sleath</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sleath.website — Jasa bikin Website By sleath</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #070203;
+      --card-bg: rgba(18, 5, 8, 0.9);
+      --crimson: #e11d48;
+      --crimson-bright: #ff2a55;
+      --crimson-glow: rgba(225, 29, 72, 0.45);
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    * {
+      box-sizing: border-box;
+    }
 
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: #070203;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    .font-skull {
+      font-family: 'Cinzel', serif;
+    }
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    },
-                    colors: {
-                        obsidian: '#070304',
-                        crimsonBg: '#110608',
-                        crimsonNeon: '#ff2a55'
-                    },
-                    boxShadow: {
-                        'crimson-glow': '0 0 28px rgba(239, 68, 68, 0.38)',
-                        'crimson-strong': '0 0 42px rgba(255, 42, 85, 0.52)'
-                    }
-                }
-            }
-        };
-    </script>
+    .font-tech {
+      font-family: 'Orbitron', sans-serif;
+    }
 
-    <style>
-        /* Custom animations & scrollbar for Dark Crimson Skull theme */
-        body {
-            background-color: #070304;
-            color: #f4f4f5;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
+    #boneRainCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-        @keyframes floatSkull {
-            0%, 100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-9px) rotate(1.8deg);
-            }
-        }
+    .crimson-grid {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(225, 29, 72, 0.18), transparent 62%),
+        linear-gradient(to right, rgba(225, 29, 72, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(225, 29, 72, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 42px 42px, 42px 42px;
+    }
 
-        @keyframes pulseEye {
-            0%, 100% {
-                opacity: 1;
-                filter: drop-shadow(0 0 8px #ff2a55);
-            }
-            50% {
-                opacity: 0.45;
-                filter: drop-shadow(0 0 2px #dc2626);
-            }
-        }
+    @keyframes skullFloat {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg) scale(1);
+        filter: drop-shadow(0 0 18px rgba(255, 42, 85, 0.65));
+      }
+      50% {
+        transform: translateY(-9px) rotate(2deg) scale(1.04);
+        filter: drop-shadow(0 0 32px rgba(255, 42, 85, 0.95));
+      }
+    }
 
-        @keyframes highlightOrder {
-            0% {
-                background-color: rgba(239, 68, 68, 0.35);
-                transform: scale(1.015);
-            }
-            100% {
-                background-color: rgba(24, 10, 13, 0.85);
-                transform: scale(1);
-            }
-        }
+    @keyframes eyePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
 
-        .skull-float {
-            animation: floatSkull 3.6s ease-in-out infinite;
-        }
+    .skull-anim {
+      animation: skullFloat 3.4s ease-in-out infinite;
+    }
 
-        .skull-eye-glow {
-            animation: pulseEye 1.9s ease-in-out infinite;
-        }
+    .skull-eye {
+      animation: eyePulse 1.8s ease-in-out infinite;
+    }
 
-        .new-order-flash {
-            animation: highlightOrder 1.8s ease-out;
-        }
+    .sleath-card {
+      background: linear-gradient(160deg, rgba(26, 6, 11, 0.94), rgba(10, 3, 5, 0.96));
+      border: 1px solid rgba(225, 29, 72, 0.34);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+    }
 
-        .crimson-grid-bg {
-            background-image:
-                radial-gradient(circle at 50% 0%, rgba(220, 38, 38, 0.22) 0%, rgba(7, 3, 4, 0) 62%),
-                linear-gradient(rgba(239, 68, 68, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(239, 68, 68, 0.05) 1px, transparent 1px);
-            background-size: 100% 100%, 34px 34px, 34px 34px;
-        }
+    .sleath-card-popular {
+      background: linear-gradient(160deg, rgba(44, 8, 17, 0.96), rgba(14, 4, 7, 0.98));
+      border: 1.5px solid rgba(255, 42, 85, 0.75);
+      box-shadow: 0 0 32px rgba(225, 29, 72, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
 
-        ::-webkit-scrollbar {
-            width: 7px;
-            height: 7px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0a0405;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #7f1d1d;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #dc2626;
-        }
-    </style>
+    .btn-crimson {
+      background: linear-gradient(135deg, #be123c, #e11d48, #9f1239);
+      color: #fff;
+      border: 1px solid rgba(255, 110, 140, 0.45);
+      box-shadow: 0 6px 20px rgba(225, 29, 72, 0.4);
+      transition: all 0.2s ease;
+    }
+
+    .btn-crimson:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(255, 42, 85, 0.65);
+      filter: brightness(1.08);
+    }
+
+    .btn-crimson:active {
+      transform: translateY(0px);
+    }
+
+    .btn-outline-crimson {
+      background: rgba(24, 6, 11, 0.85);
+      border: 1px solid rgba(225, 29, 72, 0.48);
+      color: #fecdd3;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline-crimson:hover {
+      background: rgba(225, 29, 72, 0.18);
+      border-color: #ff2a55;
+      color: #fff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 1, 2, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090204;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #881337;
+      border-radius: 99px;
+    }
+  </style>
 </head>
-<body class="min-h-screen crimson-grid-bg selection:bg-red-600 selection:text-white relative">
+<body class="crimson-grid text-slate-100 selection:bg-rose-600 selection:text-white">
 
-    <!-- ==================== FALLING BONES & SKULLS BACKGROUND CANVAS ==================== -->
-    <canvas id="boneRainCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+  <!-- ANIMASI TULANG & TENGKORAK BERJATUHAN -->
+  <canvas id="boneRainCanvas"></canvas>
 
-    <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
-    <div id="toastContainer" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2.5 max-w-sm w-[92%] pointer-events-none"></div>
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 max-w-sm pointer-events-none"></div>
 
-    <!-- ==================== VIEW 1: BUYER REGISTER / LOGIN GATE ==================== -->
-    <section id="authGateView" class="relative z-10 min-h-screen flex flex-col justify-between p-4 sm:p-6">
-        <!-- Top Bar on Auth Gate -->
-        <div class="max-w-6xl w-full mx-auto flex items-center justify-between pt-1">
-            <div class="flex items-center gap-2.5">
-                <div class="w-10 h-10 rounded-2xl bg-red-950/90 border border-red-500/50 flex items-center justify-center shadow-crimson-glow">
-                    <i class="fa-solid fa-skull text-red-500 text-lg"></i>
-                </div>
-                <div>
-                    <span class="font-black text-base sm:text-lg tracking-tight text-white">Sleath<span class="text-red-500">.website</span></span>
-                    <p class="text-[11px] text-zinc-400">Portal Resmi Jasa Pembuatan Website</p>
-                </div>
+  <!-- =========================================================
+       GERBANG LOGIN / REGISTER BUYER (WAJIB SEBELUM MASUK WEB)
+  ========================================================== -->
+  <section id="authGateScreen" class="relative z-10 min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md sleath-card rounded-3xl p-7 sm:p-8 relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-44 h-44 bg-rose-600/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-20 -left-20 w-44 h-44 bg-red-700/20 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Maskot Tengkorak Animasi -->
+      <div class="flex flex-col items-center text-center mb-6">
+        <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-rose-950 to-black border border-rose-500/50 flex items-center justify-center mb-3 skull-anim">
+          <svg viewBox="0 0 100 100" class="w-14 h-14">
+            <path d="M50 10 C27 10 14 26 14 46 C14 58 20 67 28 72 L28 84 C28 88 31 90 35 90 L65 90 C69 90 72 88 72 84 L72 72 C80 67 86 58 86 46 C86 26 73 10 50 10 Z" fill="#f8fafc" stroke="#be123c" stroke-width="3"/>
+            <ellipse cx="35" cy="48" rx="9" ry="11" fill="#090204"/>
+            <ellipse cx="65" cy="48" rx="9" ry="11" fill="#090204"/>
+            <circle cx="35" cy="48" r="3.5" fill="#ff2a55" class="skull-eye"/>
+            <circle cx="65" cy="48" r="3.5" fill="#ff2a55" class="skull-eye"/>
+            <polygon points="50,56 44,68 56,68" fill="#090204"/>
+            <rect x="37" y="76" width="4" height="12" rx="1.5" fill="#090204"/>
+            <rect x="48" y="76" width="4" height="12" rx="1.5" fill="#090204"/>
+            <rect x="59" y="76" width="4" height="12" rx="1.5" fill="#090204"/>
+          </svg>
+        </div>
+        <span class="text-[11px] font-tech uppercase tracking-[0.22em] text-rose-400">SLEATH.WEBSITE ACCESS GATE</span>
+        <h1 class="text-2xl sm:text-3xl font-skull font-black text-white mt-1">Masuk Ke Sleath</h1>
+        <p class="text-xs text-rose-200/75 mt-1">Register atau Login akun buyer terlebih dahulu untuk mengakses layanan jasa pembuatan website.</p>
+      </div>
+
+      <!-- Tab Switch Register / Login -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-black/70 border border-rose-500/25 mb-5">
+        <button type="button" id="tabRegisterBtn" onclick="switchAuthTab('register')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider btn-crimson">
+          Register Buyer
+        </button>
+        <button type="button" id="tabLoginBtn" onclick="switchAuthTab('login')" class="py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/70 hover:text-white transition">
+          Login Buyer
+        </button>
+      </div>
+
+      <form id="buyerAuthForm" onsubmit="handleGateAuthSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Username Buyer</label>
+          <input type="text" id="authUsernameInput" required minlength="3" maxlength="24" placeholder="Contoh: SleathMember01"
+            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-rose-500/35 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Password Akun</label>
+          <input type="password" id="authPasswordInput" required minlength="4" placeholder="Masukkan password bebas..."
+            class="w-full px-4 py-3 rounded-xl bg-black/75 border border-rose-500/35 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+        </div>
+        <div id="authErrorMsg" class="hidden text-xs text-rose-300 bg-rose-950/80 border border-rose-500/40 rounded-xl p-3"></div>
+
+        <button type="submit" id="authSubmitBtn" class="w-full py-3.5 rounded-xl font-bold text-sm uppercase tracking-wider btn-crimson">
+          Daftar & Masuk Web
+        </button>
+      </form>
+
+      <div class="mt-5 pt-4 border-t border-rose-500/20 flex items-center justify-between text-xs text-rose-200/60">
+        <span>Khusus Owner Admin:</span>
+        <button type="button" onclick="openOwnerLoginModal()" class="text-rose-400 hover:text-rose-300 font-semibold underline">
+          Login Owner Panel
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HALAMAN UTAMA SLEATH.WEBSITE (SETELAH REGISTER / LOGIN)
+  ========================================================== -->
+  <div id="mainWebsiteScreen" class="hidden relative z-10 min-h-screen flex flex-col">
+
+    <!-- TOP NAVBAR -->
+    <header class="sticky top-0 z-40 bg-[#090204]/90 backdrop-blur-md border-b border-rose-500/25">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-900 to-black border border-rose-500/60 flex items-center justify-center skull-anim">
+            <svg viewBox="0 0 100 100" class="w-8 h-8">
+              <path d="M50 10 C27 10 14 26 14 46 C14 58 20 67 28 72 L28 84 C28 88 31 90 35 90 L65 90 C69 90 72 88 72 84 L72 72 C80 67 86 58 86 46 C86 26 73 10 50 10 Z" fill="#fff"/>
+              <ellipse cx="35" cy="48" rx="9" ry="11" fill="#090204"/>
+              <ellipse cx="65" cy="48" rx="9" ry="11" fill="#090204"/>
+              <circle cx="35" cy="48" r="3.5" fill="#ff2a55" class="skull-eye"/>
+              <circle cx="65" cy="48" r="3.5" fill="#ff2a55" class="skull-eye"/>
+              <polygon points="50,56 44,68 56,68" fill="#090204"/>
+              <rect x="37" y="76" width="4" height="12" rx="1.5" fill="#090204"/>
+              <rect x="48" y="76" width="4" height="12" rx="1.5" fill="#090204"/>
+              <rect x="59" y="76" width="4" height="12" rx="1.5" fill="#090204"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-tech font-black text-sm sm:text-base tracking-wider text-white">SLEATH<span class="text-rose-500">.WEBSITE</span></div>
+            <div class="text-[11px] text-rose-300/75">Halo, <span id="navBuyerUsername" class="font-bold text-white">-</span></div>
+          </div>
+        </div>
+
+        <!-- Saldo & Quick Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Kotak Saldo Buyer -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-950/75 border border-rose-500/40">
+            <div class="text-left">
+              <div class="text-[10px] uppercase tracking-wider text-rose-300/80">Saldo Akun</div>
+              <div id="navBuyerBalance" class="font-tech font-bold text-xs sm:text-sm text-white">Rp0</div>
             </div>
-
-            <button type="button" onclick="openOwnerModal()" class="px-3.5 py-2 rounded-xl bg-zinc-950/90 hover:bg-red-950/80 border border-red-600/50 text-red-300 hover:text-white text-xs font-bold transition flex items-center gap-2 shadow-lg">
-                <i class="fa-solid fa-crown text-amber-400"></i>
-                <span>Owner Login</span>
+            <button type="button" onclick="openTopupModal()" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold uppercase tracking-wider btn-crimson">
+              + Topup
             </button>
+          </div>
+
+          <button type="button" onclick="openRatingModal()" class="px-3 py-2 rounded-xl text-xs font-bold btn-outline-crimson flex items-center gap-1.5">
+            <span>★</span> Rating
+          </button>
+
+          <button type="button" onclick="openOwnerLoginModal()" class="px-3 py-2 rounded-xl text-xs font-bold bg-black/80 border border-rose-500/35 text-rose-300 hover:text-white hover:border-rose-500 transition">
+            Owner
+          </button>
+
+          <button type="button" onclick="logoutBuyer()" class="px-2.5 py-2 rounded-xl text-xs font-semibold text-rose-300/70 hover:text-rose-200 transition" title="Keluar Akun">
+            Keluar
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8 sm:py-12 space-y-12">
+
+      <!-- HERO SECTION -->
+      <section class="text-center max-w-3xl mx-auto space-y-5">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/40 text-xs font-semibold text-rose-200">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          OFFICIAL WEB DEVELOPMENT & CUSTOM STOREFRONT
         </div>
 
-        <!-- Center Register / Login Card -->
-        <div class="max-w-md w-full mx-auto my-8">
-            <div class="rounded-3xl bg-[#110608]/95 border border-red-600/40 p-6 sm:p-8 shadow-crimson-strong backdrop-blur-xl">
-                <!-- Animated Skull Mascot -->
-                <div class="flex flex-col items-center text-center mb-6">
-                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-b from-red-950/90 to-black border border-red-500/50 flex items-center justify-center shadow-crimson-glow mb-4 skull-float">
-                        <svg viewBox="0 0 120 120" class="w-16 h-16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <radialGradient id="skullGlowGate" cx="50%" cy="45%" r="55%">
-                                    <stop offset="0%" stop-color="#ff2a55" stop-opacity="0.45" />
-                                    <stop offset="100%" stop-color="#070304" stop-opacity="0" />
-                                </radialGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="54" fill="url(#skullGlowGate)" />
-                            <!-- Cranium -->
-                            <path d="M28 54C28 33.5 42 20 60 20C78 20 92 33.5 92 54C92 64.5 87 72 81 77.5L78 91C77.5 94 75 96 72 96H48C45 96 42.5 94 42 91L39 77.5C33 72 28 64.5 28 54Z" fill="#f4f4f5" stroke="#dc2626" stroke-width="3.5" />
-                            <!-- Crimson Crown Mark -->
-                            <path d="M52 29L60 23L68 29L64 35H56L52 29Z" fill="#dc2626" />
-                            <!-- Glowing Eyes -->
-                            <ellipse cx="46" cy="56" rx="8.5" ry="9.5" fill="#140406" />
-                            <ellipse cx="74" cy="56" rx="8.5" ry="9.5" fill="#140406" />
-                            <circle cx="46" cy="56" r="4.5" fill="#ff2a55" class="skull-eye-glow" />
-                            <circle cx="74" cy="56" r="4.5" fill="#ff2a55" class="skull-eye-glow" />
-                            <!-- Nasal Cavity -->
-                            <path d="M60 66L55.5 74H64.5L60 66Z" fill="#140406" />
-                            <!-- Teeth -->
-                            <line x1="50" y1="84" x2="50" y2="95" stroke="#140406" stroke-width="3" stroke-linecap="round" />
-                            <line x1="60" y1="84" x2="60" y2="95" stroke="#140406" stroke-width="3" stroke-linecap="round" />
-                            <line x1="70" y1="84" x2="70" y2="95" stroke="#140406" stroke-width="3" stroke-linecap="round" />
-                        </svg>
-                    </div>
-                    <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">Masuk ke <span class="text-red-500">Sleath.website</span></h1>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">
-                        Silakan <span class="text-red-400 font-semibold">Register</span> atau <span class="text-red-400 font-semibold">Login</span> terlebih dahulu untuk mengakses katalog jasa pembuatan website & top-up saldo.
-                    </p>
-                </div>
-
-                <!-- Switch Register / Login Tabs -->
-                <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-black/80 border border-red-900/50 mb-5">
-                    <button type="button" id="gateTabRegister" onclick="switchGateAuthTab('register')" class="py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-red-600 text-white shadow-crimson-glow transition">
-                        Register Buyer
-                    </button>
-                    <button type="button" id="gateTabLogin" onclick="switchGateAuthTab('login')" class="py-2.5 rounded-xl text-xs font-extrabold text-zinc-400 hover:text-white transition">
-                        Login Buyer
-                    </button>
-                </div>
-
-                <!-- Form Register / Login -->
-                <form id="buyerAuthForm" onsubmit="handleGateAuthSubmit(event)" class="space-y-4">
-                    <div>
-                        <label for="gateUsername" class="block text-xs font-bold text-zinc-300 mb-1.5">Username Buyer</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-400">
-                                <i class="fa-solid fa-user-skull"></i>
-                            </span>
-                            <input id="gateUsername" type="text" required minlength="3" maxlength="28" placeholder="Buat username sesuka kamu..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-black/85 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition" />
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="gatePassword" class="block text-xs font-bold text-zinc-300 mb-1.5">Password Akun</label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-red-400">
-                                <i class="fa-solid fa-lock"></i>
-                            </span>
-                            <input id="gatePassword" type="password" required minlength="3" maxlength="40" placeholder="Buat password sesuka kamu..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-black/85 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm text-white placeholder-zinc-500 transition" />
-                        </div>
-                    </div>
-
-                    <button type="submit" id="gateSubmitBtn" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-sm shadow-crimson-glow transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-fire"></i>
-                        <span>Daftar & Masuk Web</span>
-                    </button>
-                </form>
-            </div>
+        <!-- Maskot Tengkorak Utama -->
+        <div class="flex justify-center pt-1">
+          <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-b from-rose-900/60 to-black border-2 border-rose-500/70 flex items-center justify-center skull-anim">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 sm:w-20 sm:h-20">
+              <path d="M50 10 C27 10 14 26 14 46 C14 58 20 67 28 72 L28 84 C28 88 31 90 35 90 L65 90 C69 90 72 88 72 84 L72 72 C80 67 86 58 86 46 C86 26 73 10 50 10 Z" fill="#ffffff" stroke="#e11d48" stroke-width="2.5"/>
+              <ellipse cx="35" cy="48" rx="9.5" ry="11.5" fill="#090204"/>
+              <ellipse cx="65" cy="48" rx="9.5" ry="11.5" fill="#090204"/>
+              <circle cx="35" cy="48" r="4" fill="#ff2a55" class="skull-eye"/>
+              <circle cx="65" cy="48" r="4" fill="#ff2a55" class="skull-eye"/>
+              <polygon points="50,55 43,68 57,68" fill="#090204"/>
+              <rect x="36" y="76" width="4.5" height="12" rx="1.5" fill="#090204"/>
+              <rect x="47.7" y="76" width="4.5" height="12" rx="1.5" fill="#090204"/>
+              <rect x="59.5" y="76" width="4.5" height="12" rx="1.5" fill="#090204"/>
+            </svg>
+          </div>
         </div>
 
-        <!-- Bottom Gate Footer -->
-        <div class="text-center text-[11px] text-zinc-500 pb-2">
-            &copy; 2026 <span class="text-red-400 font-bold">Sleath.website</span> &bull; Dark Crimson Web Studio
+        <div>
+          <h1 class="text-3xl sm:text-5xl font-skull font-black tracking-tight text-white drop-shadow-[0_4px_20px_rgba(225,29,72,0.55)]">
+            Jasa bikin Website By sleath
+          </h1>
+          <p class="text-sm sm:text-base text-rose-200/85 mt-2 font-medium">
+            Buat website mu jadi lebih menarik dengan Sleath.website
+          </p>
         </div>
-    </section>
 
-    <!-- ==================== VIEW 2: MAIN APPLICATION PAGE ==================== -->
-    <div id="mainAppView" class="hidden relative z-10 min-h-screen flex flex-col">
+        <!-- TOMBOL SOSMED & KONTAK ADMIN -->
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="https://discord.gg/Uz2QYYsJMr" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold btn-crimson flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
+            Join Discord
+          </a>
 
-        <!-- Sticky Top Navbar -->
-        <header class="sticky top-0 z-40 bg-[#090304]/90 backdrop-blur-xl border-b border-red-900/50">
-            <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-                <!-- Brand Logo -->
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-red-700 to-red-950 border border-red-500/60 flex items-center justify-center shadow-crimson-glow">
-                        <i class="fa-solid fa-skull text-white text-lg"></i>
-                    </div>
-                    <div>
-                        <div class="font-black text-base sm:text-lg text-white leading-none">
-                            Sleath<span class="text-red-500">.website</span>
-                        </div>
-                        <div class="text-[11px] text-zinc-400 mt-0.5">
-                            Halo, <span id="navBuyerUsername" class="text-red-400 font-bold">Buyer</span>
-                        </div>
-                    </div>
-                </div>
+          <a href="https://www.tiktok.com/@sleath.id?_r=1&_t=ZS-9Bz7wVOMZ76" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold btn-outline-crimson flex items-center gap-2">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+            TikTok Sleath
+          </a>
 
-                <!-- Right Controls: Saldo + Topup + Rating + Owner + Logout -->
-                <div class="flex flex-wrap items-center gap-2">
-                    <!-- Saldo Pill -->
-                    <div class="px-3.5 py-2 rounded-2xl bg-red-950/60 border border-red-600/50 flex items-center gap-2">
-                        <i class="fa-solid fa-wallet text-red-400 text-xs"></i>
-                        <span class="text-[11px] text-zinc-300 hidden sm:inline">Saldo:</span>
-                        <span id="navBuyerSaldo" class="text-xs sm:text-sm font-black text-white">Rp 0</span>
-                    </div>
+          <a href="https://wa.me/6283893895704" target="_blank" rel="noopener noreferrer"
+            class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold btn-outline-crimson flex items-center gap-2">
+            <span>💬</span> Contact Admin
+          </a>
+        </div>
 
-                    <!-- Topup Button (Opens Topup Modal) -->
-                    <button type="button" onclick="openTopupModal()" class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white text-xs font-extrabold shadow-crimson-glow transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-plus"></i>
-                        <span>Topup</span>
-                    </button>
+        <!-- TOMBOL AKSI CEPAT (TOPUP / PESAN / RATING) -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <button type="button" onclick="openTopupModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-500/50 text-rose-200 hover:bg-rose-900/70 transition">
+            💳 Topup Saldo QRIS
+          </button>
+          <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-500/50 text-rose-200 hover:bg-rose-900/70 transition">
+            🛒 Form Pesan Website
+          </button>
+          <button type="button" onclick="openRatingModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-950/90 border border-rose-500/50 text-rose-200 hover:bg-rose-900/70 transition">
+            ⭐ Beri Rating & Ulasan
+          </button>
+        </div>
+      </section>
 
-                    <!-- Rating Button (Opens Rating Modal) -->
-                    <button type="button" onclick="openRatingModal()" class="px-3.5 py-2 rounded-2xl bg-zinc-900 hover:bg-amber-950/70 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition flex items-center gap-1.5">
-                        <i class="fa-solid fa-star text-amber-400"></i>
-                        <span>Rating</span>
-                    </button>
+      <!-- =========================================================
+           PRICE LIST PAKET WEBSITE (SESUAI KATALOG SLEATH)
+      ========================================================== -->
+      <section id="pricelistSection" class="space-y-6">
+        <div class="text-center">
+          <span class="text-xs font-tech uppercase tracking-[0.2em] text-rose-400">PRICE LIST WEBSITE</span>
+          <h2 class="text-2xl sm:text-3xl font-skull font-black text-white mt-1">Pilih Paket Pembuatan Website</h2>
+          <p class="text-xs sm:text-sm text-rose-200/70 mt-1">Pembayaran menggunakan saldo akun Sleath.website Anda. Top-up saldo terlebih dahulu jika saldo belum mencukupi.</p>
+        </div>
 
-                    <!-- Owner Button -->
-                    <button type="button" onclick="openOwnerModal()" class="px-3 py-2 rounded-2xl bg-zinc-950 hover:bg-red-950/80 border border-red-700/50 text-red-300 text-xs font-bold transition flex items-center gap-1.5" title="Owner Admin Panel">
-                        <i class="fa-solid fa-crown text-amber-400"></i>
-                        <span class="hidden md:inline">Owner</span>
-                    </button>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- PAKET 1: STARTER / LINK BIO -->
+          <div class="sleath-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Paket Starter / Link Bio</h3>
+              <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+                Cocok untuk personal branding, link sosmed, atau promo simpel.
+              </p>
 
-                    <!-- Logout Button -->
-                    <button type="button" onclick="logoutBuyer()" class="px-3 py-2 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700/70 text-zinc-300 text-xs font-bold transition" title="Keluar Akun">
-                        <i class="fa-solid fa-right-from-bracket"></i>
-                    </button>
-                </div>
+              <div class="my-5 pb-5 border-b border-rose-500/25 flex items-baseline gap-1.5">
+                <span class="text-3xl sm:text-4xl font-black text-white">Rp30.000</span>
+                <span class="text-xs text-rose-300/75">/ project</span>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-rose-100/90">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>1 Halaman Website Responsif (HP & Laptop)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Desain clean & modern sesuai tema</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Tombol kontak / WhatsApp & link media sosial</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Gratis revisi ringan 1x</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>File source code (HTML/CSS) siap pakai</span>
+                </li>
+              </ul>
             </div>
-        </header>
 
-        <!-- Main Content Container -->
-        <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-8 sm:py-12 space-y-12">
+            <button type="button" onclick="openOrderModal('Paket Starter / Link Bio', 30000)"
+              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson hover:btn-crimson">
+              Pesan Sekarang
+            </button>
+          </div>
 
-            <!-- HERO SECTION -->
-            <section class="rounded-3xl bg-gradient-to-b from-[#16070a]/95 to-[#0b0405]/95 border border-red-600/40 p-6 sm:p-10 text-center shadow-crimson-strong relative overflow-hidden">
-                <div class="max-w-2xl mx-auto flex flex-col items-center">
-                    <!-- Animated Skull Mascot -->
-                    <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-red-900/40 to-black border-2 border-red-500/60 flex items-center justify-center shadow-crimson-strong mb-5 skull-float">
-                        <svg viewBox="0 0 120 120" class="w-20 h-20 sm:w-24 sm:h-24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <radialGradient id="heroSkullAura" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0%" stop-color="#ff2a55" stop-opacity="0.55" />
-                                    <stop offset="100%" stop-color="#070304" stop-opacity="0" />
-                                </radialGradient>
-                            </defs>
-                            <circle cx="60" cy="60" r="56" fill="url(#heroSkullAura)" />
-                            <!-- Crossbones behind skull -->
-                            <path d="M24 30L96 90M96 30L24 90" stroke="#991b1b" stroke-width="6" stroke-linecap="round" opacity="0.65" />
-                            <!-- Skull Head -->
-                            <path d="M28 53C28 32 42 19 60 19C78 19 92 32 92 53C92 64 87 71.5 81 77L78 91C77.5 94 75 96 72 96H48C45 96 42.5 94 42 91L39 77C33 71.5 28 64 28 53Z" fill="#fafafa" stroke="#ef4444" stroke-width="3.5" />
-                            <!-- Forehead Emblem -->
-                            <path d="M60 24L65 31L60 38L55 31L60 24Z" fill="#dc2626" />
-                            <!-- Eyes -->
-                            <ellipse cx="46" cy="55" rx="8.5" ry="9.5" fill="#120305" />
-                            <ellipse cx="74" cy="55" rx="8.5" ry="9.5" fill="#120305" />
-                            <circle cx="46" cy="55" r="4.6" fill="#ff2a55" class="skull-eye-glow" />
-                            <circle cx="74" cy="55" r="4.6" fill="#ff2a55" class="skull-eye-glow" />
-                            <!-- Nose -->
-                            <path d="M60 65L55.5 73.5H64.5L60 65Z" fill="#120305" />
-                            <!-- Jaw Teeth -->
-                            <line x1="50" y1="84" x2="50" y2="95" stroke="#120305" stroke-width="3" stroke-linecap="round" />
-                            <line x1="60" y1="84" x2="60" y2="95" stroke="#120305" stroke-width="3" stroke-linecap="round" />
-                            <line x1="70" y1="84" x2="70" y2="95" stroke="#120305" stroke-width="3" stroke-linecap="round" />
-                        </svg>
-                    </div>
-
-                    <span class="px-3.5 py-1 rounded-full bg-red-950/90 border border-red-500/40 text-red-300 text-[11px] font-extrabold uppercase tracking-wider mb-3">
-                        <i class="fa-solid fa-bolt text-red-500 mr-1"></i> Sleath Official Web Development
-                    </span>
-
-                    <!-- Main Requested Title & Subtitle -->
-                    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
-                        Jasa bikin Website <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-500 to-red-400">By sleath</span>
-                    </h1>
-                    <p class="text-sm sm:text-base text-zinc-300 mt-3 font-medium">
-                        Buat website mu jadi lebih menarik dengan <span class="text-red-400 font-bold">Sleath.website</span>
-                    </p>
-
-                    <!-- Social & Contact Buttons (Discord, TikTok, Contact Admin WA) -->
-                    <div class="mt-6 flex flex-wrap items-center justify-center gap-3 w-full">
-                        <a href="https://discord.gg/Uz2QYYsJMr" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-[#5865F2]/20 hover:bg-[#5865F2]/35 border border-[#5865F2]/60 text-indigo-200 hover:text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-lg">
-                            <i class="fa-brands fa-discord text-base text-indigo-400"></i>
-                            <span>Join Discord</span>
-                        </a>
-
-                        <a href="https://www.tiktok.com/@sleath.id?_r=1&_t=ZS-9Bz7wVOMZ76" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-zinc-900/90 hover:bg-red-950/70 border border-red-500/50 text-zinc-100 hover:text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-lg">
-                            <i class="fa-brands fa-tiktok text-base text-rose-400"></i>
-                            <span>TikTok Sleath</span>
-                        </a>
-
-                        <a href="https://wa.me/6283893895704" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-2xl bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-500/50 text-emerald-200 hover:text-white text-xs sm:text-sm font-extrabold transition flex items-center gap-2 shadow-lg">
-                            <i class="fa-brands fa-whatsapp text-base text-emerald-400"></i>
-                            <span>Contact Admin</span>
-                        </a>
-                    </div>
-
-                    <!-- Quick Action Buttons for Topup & Rating -->
-                    <div class="mt-5 pt-5 border-t border-red-900/40 flex flex-wrap items-center justify-center gap-3 w-full">
-                        <button type="button" onclick="openTopupModal()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-red-700 to-red-600 hover:from-red-600 hover:to-rose-500 text-white text-xs font-extrabold shadow-crimson-glow transition flex items-center gap-2">
-                            <i class="fa-solid fa-qrcode"></i>
-                            <span>Topup Saldo QRIS (Min. Rp30.000)</span>
-                        </button>
-
-                        <button type="button" onclick="openRatingModal()" class="px-5 py-2.5 rounded-2xl bg-zinc-950 hover:bg-amber-950/50 border border-amber-500/40 text-amber-300 text-xs font-extrabold transition flex items-center gap-2">
-                            <i class="fa-solid fa-star text-amber-400"></i>
-                            <span>Beri Rating & Ulasan</span>
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- PRICE LIST JASA WEBSITE SECTION -->
-            <section id="pricelistSection" class="space-y-6">
-                <div class="text-center max-w-xl mx-auto">
-                    <span class="text-xs font-extrabold uppercase tracking-widest text-red-400">Katalog Paket Website</span>
-                    <h2 class="text-2xl sm:text-3xl font-black text-white mt-1">Pilih Paket Website Impianmu</h2>
-                    <p class="text-xs sm:text-sm text-zinc-400 mt-1.5">
-                        Gunakan saldo akunmu untuk memesan. Klik <span class="text-red-400 font-semibold">Pesan Sekarang</span> untuk mengisi format order.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-                    <!-- PAKET 1: STARTER / LINK BIO (Rp30.000) -->
-                    <div class="rounded-3xl bg-[#110608]/95 border border-red-800/50 hover:border-red-500/80 p-6 sm:p-7 flex flex-col justify-between transition shadow-xl">
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-black text-white">Paket Starter / Link Bio</h3>
-                            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
-                                Cocok untuk personal branding, link sosmed, atau promo simpel.
-                            </p>
-
-                            <div class="mt-5 pb-5 border-b border-red-900/40 flex items-baseline gap-1.5">
-                                <span class="text-3xl sm:text-4xl font-black text-white">Rp30.000</span>
-                                <span class="text-xs text-zinc-400">/ project</span>
-                            </div>
-
-                            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-200">
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>1 Halaman Website Responsif (HP &amp; Laptop)</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Desain clean &amp; modern sesuai tema</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Tombol kontak / WhatsApp &amp; link media sosial</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Gratis revisi ringan 1x</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>File source code (HTML/CSS) siap pakai</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <button type="button" onclick="openOrderModal('STARTER')" class="mt-7 w-full py-3.5 px-5 rounded-2xl bg-zinc-950 hover:bg-red-700 border border-red-600/70 text-white font-extrabold text-sm transition">
-                            Pesan Sekarang
-                        </button>
-                    </div>
-
-                    <!-- PAKET 2: PRO / KATALOG & STORE (Rp50.000 - PALING LARIS) -->
-                    <div class="rounded-3xl bg-gradient-to-b from-[#1d080c] to-[#110608] border-2 border-red-500 p-6 sm:p-7 flex flex-col justify-between relative shadow-crimson-glow">
-                        <div class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-gradient-to-r from-red-600 to-rose-500 text-white text-[11px] font-black tracking-wider uppercase shadow-lg">
-                            PALING LARIS
-                        </div>
-
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-black text-white">Paket Pro / Katalog &amp; Store</h3>
-                            <p class="text-xs text-zinc-300 mt-2 leading-relaxed">
-                                Cocok untuk toko online, web JB, topup, layanan, atau berita.
-                            </p>
-
-                            <div class="mt-5 pb-5 border-b border-red-800/50 flex items-baseline gap-1.5">
-                                <span class="text-3xl sm:text-4xl font-black text-red-400">Rp50.000</span>
-                                <span class="text-xs text-zinc-400">/ project</span>
-                            </div>
-
-                            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-100">
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-400 mt-1"></i>
-                                    <span>Semua fitur Paket Rp30.000</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-400 mt-1"></i>
-                                    <span>Struktur lebih lengkap (Hero, List Layanan/Produk, FAQ)</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-400 mt-1"></i>
-                                    <span>Integrasi form/tombol order otomatis ke WhatsApp</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-400 mt-1"></i>
-                                    <span>Animasi interaktif &amp; tampilan lebih rapi</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-400 mt-1"></i>
-                                    <span>Gratis revisi hingga 2x</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <button type="button" onclick="openOrderModal('PRO')" class="mt-7 w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-sm shadow-crimson-glow transition">
-                            Pesan Sekarang
-                        </button>
-                    </div>
-
-                    <!-- PAKET 3: CUSTOM / FULL FITUR (Rp100.000) -->
-                    <div class="rounded-3xl bg-[#110608]/95 border border-red-800/50 hover:border-red-500/80 p-6 sm:p-7 flex flex-col justify-between transition shadow-xl">
-                        <div>
-                            <h3 class="text-lg sm:text-xl font-black text-white">Paket Custom / Full Fitur</h3>
-                            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">
-                                Cocok untuk brand/komunitas yang butuh custom layout &amp; fitur ekstra.
-                            </p>
-
-                            <div class="mt-5 pb-5 border-b border-red-900/40 flex items-baseline gap-1.5">
-                                <span class="text-3xl sm:text-4xl font-black text-white">Rp100.000</span>
-                                <span class="text-xs text-zinc-400">/ project</span>
-                            </div>
-
-                            <ul class="mt-5 space-y-3 text-xs sm:text-sm text-zinc-200">
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Semua fitur Paket Rp50.000</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Custom desain &amp; tata letak sesuai request</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Multi-section / modal interaktif / kalkulator atau katalog detail</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Bantuan panduan upload ke GitHub Pages</span>
-                                </li>
-                                <li class="flex items-start gap-2.5">
-                                    <i class="fa-solid fa-check text-red-500 mt-1"></i>
-                                    <span>Prioritas pengerjaan &amp; revisi hingga 3x</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <button type="button" onclick="openOrderModal('CUSTOM')" class="mt-7 w-full py-3.5 px-5 rounded-2xl bg-zinc-950 hover:bg-red-700 border border-red-600/70 text-white font-extrabold text-sm transition">
-                            Pesan Sekarang
-                        </button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- LIVE LIST BUYER YANG SUDAH BELI (BOTTOM SECTION) -->
-            <section class="rounded-3xl bg-[#110608]/95 border border-red-700/45 p-6 sm:p-8 shadow-xl">
-                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-red-900/40">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="relative flex h-3 w-3">
-                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                                <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                            </span>
-                            <h2 class="text-lg sm:text-xl font-black text-white">Live List Buyer Website</h2>
-                        </div>
-                        <p class="text-xs text-zinc-400 mt-1">
-                            Daftar buyer yang baru saja memesan &amp; menyelesaikan pembuatan website di <span class="text-red-400 font-semibold">Sleath.website</span>.
-                        </p>
-                    </div>
-
-                    <div class="px-3.5 py-1.5 rounded-xl bg-red-950/80 border border-red-600/40 text-xs font-extrabold text-red-300">
-                        Total Order: <span id="liveBuyerCount" class="text-white">0</span> Website
-                    </div>
-                </div>
-
-                <!-- Live Cards Container -->
-                <div id="liveBuyersListContainer" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            </section>
-
-        </main>
-
-        <!-- Footer -->
-        <footer class="border-t border-red-950/70 bg-[#070203]/95 py-6 px-4">
-            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-skull text-red-500"></i>
-                    <span>&copy; 2026 <strong class="text-white">Sleath.website</strong> &mdash; Jasa bikin Website By sleath.</span>
-                </div>
-                <div class="flex flex-wrap items-center gap-4">
-                    <button type="button" onclick="openTopupModal()" class="text-zinc-300 hover:text-red-400 font-semibold transition">Topup Saldo</button>
-                    <button type="button" onclick="openRatingModal()" class="text-zinc-300 hover:text-amber-400 font-semibold transition">Beri Rating</button>
-                    <button type="button" onclick="openOwnerModal()" class="text-red-400 hover:text-red-300 font-bold transition">
-                        <i class="fa-solid fa-crown text-amber-400 mr-1"></i>Owner Login
-                    </button>
-                    <button type="button" onclick="logoutBuyer()" class="text-zinc-400 hover:text-white font-bold transition">
-                        <i class="fa-solid fa-rotate-left mr-1"></i>Kembali ke Login
-                    </button>
-                </div>
+          <!-- PAKET 2: PRO / KATALOG & STORE (PALING LARIS) -->
+          <div class="sleath-card-popular rounded-3xl p-6 flex flex-col justify-between relative">
+            <div class="absolute -top-3.5 right-5 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider btn-crimson">
+              PALING LARIS
             </div>
-        </footer>
+
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Paket Pro / Katalog & Store</h3>
+              <p class="text-xs text-rose-200/80 mt-1.5 leading-relaxed">
+                Cocok untuk toko online, web JB, topup, layanan, atau berita.
+              </p>
+
+              <div class="my-5 pb-5 border-b border-rose-500/35 flex items-baseline gap-1.5">
+                <span class="text-3xl sm:text-4xl font-black text-white">Rp50.000</span>
+                <span class="text-xs text-rose-300/80">/ project</span>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-rose-100">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Semua fitur Paket Rp30.000</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Struktur lebih lengkap (Hero, List Layanan/Produk, FAQ)</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Integrasi form/tombol order otomatis ke WhatsApp / Webhook</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Animasi interaktif & tampilan lebih rapi</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Gratis revisi hingga 2x</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)"
+              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-crimson">
+              Pesan Sekarang
+            </button>
+          </div>
+
+          <!-- PAKET 3: CUSTOM / FULL FITUR -->
+          <div class="sleath-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xl font-extrabold text-white">Paket Custom / Full Fitur</h3>
+              <p class="text-xs text-rose-200/75 mt-1.5 leading-relaxed">
+                Cocok untuk brand/komunitas yang butuh custom layout & fitur ekstra.
+              </p>
+
+              <div class="my-5 pb-5 border-b border-rose-500/25 flex items-baseline gap-1.5">
+                <span class="text-3xl sm:text-4xl font-black text-white">Rp100.000</span>
+                <span class="text-xs text-rose-300/75">/ project</span>
+              </div>
+
+              <ul class="space-y-3 text-xs sm:text-sm text-rose-100/90">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Semua fitur Paket Rp50.000</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Custom desain & tata letak sesuai request</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Multi-section / modal interaktif / kalkulator atau katalog detail</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Bantuan panduan upload ke GitHub Pages</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-rose-400 font-bold">✓</span>
+                  <span>Prioritas pengerjaan & revisi hingga 3x</span>
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" onclick="openOrderModal('Paket Custom / Full Fitur', 100000)"
+              class="mt-7 w-full py-3.5 rounded-2xl text-sm font-bold btn-outline-crimson hover:btn-crimson">
+              Pesan Sekarang
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           LIVE LIST USERNAME BUYER YANG SUDAH MEMBELI WEBSITE
+      ========================================================== -->
+      <section class="sleath-card rounded-3xl p-6 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-rose-500/25">
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-rose-500"></span>
+            </span>
+            <div>
+              <h2 class="text-lg sm:text-xl font-skull font-bold text-white">Live List Buyer Website</h2>
+              <p class="text-xs text-rose-200/70">Daftar buyer yang baru saja memesan & menyelesaikan pembuatan website di Sleath.website</p>
+            </div>
+          </div>
+          <span id="liveBuyerCountBadge" class="px-3 py-1 rounded-full text-xs font-tech font-bold bg-rose-950 border border-rose-500/40 text-rose-300">
+            0 BUYER
+          </span>
+        </div>
+
+        <div id="liveBuyersListContainer" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-rose-500/20 bg-black/70 py-5 px-4 text-center text-xs text-rose-200/60">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>© 2026 <strong class="text-white">Sleath.website</strong> — Jasa bikin Website By sleath</span>
+        <div class="flex items-center gap-4">
+          <button type="button" onclick="openOwnerLoginModal()" class="text-rose-400 hover:underline">Owner Panel</button>
+          <button type="button" onclick="logoutBuyer()" class="text-rose-300/70 hover:text-white">Ganti Akun</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================================================
+       MODAL 1: TOPUP SALDO QRIS (HANYA MUNCUL SAAT KLIK TOPUP)
+  ========================================================== -->
+  <div id="topupModal" class="modal-backdrop">
+    <div class="w-full max-w-lg sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+        <div>
+          <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">DEPOSIT SALDO AKUN</span>
+          <h3 class="text-xl font-skull font-bold text-white">Top-Up Saldo via QRIS</h3>
+        </div>
+        <button type="button" onclick="closeModal('topupModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+      </div>
+
+      <form id="topupForm" onsubmit="handleTopupSubmit(event)" class="mt-5 space-y-4">
+        <!-- QRIS IMAGE CARD -->
+        <div class="bg-white rounded-2xl p-4 text-center shadow-lg border-2 border-rose-500">
+          <img src="1000237997.jpg" alt="QRIS Sleath, Service"
+            onerror="this.style.display='none'; document.getElementById('qrisFallbackBox').classList.remove('hidden');"
+            class="w-full max-w-[270px] mx-auto rounded-xl object-contain" />
+          <div id="qrisFallbackBox" class="hidden py-6 px-4 text-slate-900">
+            <div class="font-black text-lg text-rose-700">QRIS — Sleath, Service</div>
+            <div class="text-xs font-mono text-slate-600 mt-1">NMID : ID1026511142790</div>
+            <p class="text-xs text-slate-500 mt-2">Pastikan file gambar <b>1000237997.jpg</b> berada satu folder dengan index.html</p>
+          </div>
+          <div class="mt-2 text-[11px] font-bold text-slate-800">QRIS: Sleath, Service • Minimal Topup Rp30.000</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Nominal Top-Up (Minimal Rp30.000)</label>
+          <input type="number" id="topupAmountInput" min="30000" step="1000" value="30000" required
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm font-bold text-white focus:outline-none focus:border-rose-500" />
+          <div class="flex flex-wrap gap-2 mt-2">
+            <button type="button" onclick="setTopupAmount(30000)" class="px-3 py-1 rounded-lg text-xs font-bold btn-outline-crimson">Rp30.000</button>
+            <button type="button" onclick="setTopupAmount(50000)" class="px-3 py-1 rounded-lg text-xs font-bold btn-outline-crimson">Rp50.000</button>
+            <button type="button" onclick="setTopupAmount(100000)" class="px-3 py-1 rounded-lg text-xs font-bold btn-outline-crimson">Rp100.000</button>
+            <button type="button" onclick="setTopupAmount(150000)" class="px-3 py-1 rounded-lg text-xs font-bold btn-outline-crimson">Rp150.000</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Upload Bukti Transfer QRIS</label>
+          <input type="file" id="topupProofInput" accept="image/*" required
+            class="w-full text-xs text-rose-200 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-rose-600 file:text-white hover:file:bg-rose-500 bg-black/75 border border-rose-500/35 rounded-xl p-1.5" />
+          <p class="text-[11px] text-rose-300/75 mt-1.5">
+            * Saldo akan masuk ke akun Anda setelah dikonfirmasi oleh Owner Admin.
+          </p>
+        </div>
+
+        <button type="submit" id="topupSubmitBtn" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
+          Kirim Bukti Top-Up Sekarang
+        </button>
+      </form>
     </div>
+  </div>
 
-    <!-- ==================== MODAL 1: TOP-UP QRIS (ONLY OPENS WHEN TOPUP BUTTON CLICKED) ==================== -->
-    <div id="topupModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 overflow-y-auto flex items-center justify-center">
-        <div class="max-w-lg w-full rounded-3xl bg-[#120608] border border-red-600/50 p-6 sm:p-7 shadow-crimson-strong my-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-red-900/40">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-red-950 border border-red-500/50 flex items-center justify-center text-red-400">
-                        <i class="fa-solid fa-qrcode"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">Top-Up Saldo QRIS</h3>
-                        <p class="text-[11px] text-zinc-400">Minimal top-up Rp30.000 &bull; Konfirmasi oleh Owner</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeTopupModal()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-950 text-zinc-300 hover:text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="mt-5 space-y-4">
-                <!-- QRIS Card Display -->
-                <div class="rounded-2xl bg-white p-4 text-center text-zinc-900 shadow-lg">
-                    <div class="text-xs font-black tracking-wide uppercase text-red-700">QRIS STANDAR PEMBAYARAN NASIONAL</div>
-                    <div class="text-sm font-extrabold text-zinc-900 mt-0.5">Sleath, Service</div>
-                    <div class="text-[11px] font-semibold text-zinc-600">NMID : ID1026511142790 &bull; A01</div>
-
-                    <div class="my-3 flex justify-center">
-                        <!-- Image with automatic crisp SVG QR fallback if local file is absent -->
-                        <img id="qrisImageElement" src="1000237997_2.jpg" alt="QRIS Sleath, Service" class="w-48 h-48 object-contain rounded-xl border border-zinc-200" onerror="this.style.display='none'; document.getElementById('qrisSvgFallback').classList.remove('hidden');" />
-                        <div id="qrisSvgFallback" class="hidden w-48 h-48 p-2.5 rounded-xl border-2 border-red-600 bg-white flex flex-col items-center justify-center">
-                            <svg viewBox="0 0 100 100" class="w-36 h-36" fill="#09090b">
-                                <rect x="6" y="6" width="26" height="26" fill="none" stroke="#09090b" stroke-width="5"/>
-                                <rect x="13" y="13" width="12" height="12"/>
-                                <rect x="68" y="6" width="26" height="26" fill="none" stroke="#09090b" stroke-width="5"/>
-                                <rect x="75" y="13" width="12" height="12"/>
-                                <rect x="6" y="68" width="26" height="26" fill="none" stroke="#09090b" stroke-width="5"/>
-                                <rect x="13" y="75" width="12" height="12"/>
-                                <rect x="40" y="10" width="8" height="8"/><rect x="52" y="16" width="8" height="14"/>
-                                <rect x="10" y="42" width="14" height="8"/><rect x="32" y="40" width="12" height="12" fill="#dc2626"/>
-                                <rect x="52" y="44" width="16" height="8"/><rect x="76" y="40" width="14" height="12"/>
-                                <rect x="40" y="62" width="10" height="14"/><rect x="58" y="60" width="12" height="10"/>
-                                <rect x="74" y="72" width="18" height="18"/><rect x="44" y="82" width="22" height="10"/>
-                            </svg>
-                            <span class="text-[9px] font-black text-red-700 mt-1">SCAN QRIS SLEATH, SERVICE</span>
-                        </div>
-                    </div>
-                    <div class="text-[11px] font-bold text-zinc-700">SATU QRIS UNTUK SEMUA E-WALLET &amp; M-BANKING</div>
-                </div>
-
-                <!-- Topup Form -->
-                <form id="topupRequestForm" onsubmit="handleTopupSubmit(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Nominal Top-Up (Minimal Rp30.000)</label>
-                        <div class="grid grid-cols-3 gap-2 mb-2">
-                            <button type="button" onclick="setTopupAmount(30000)" class="py-2 rounded-xl bg-zinc-950 hover:bg-red-950/70 border border-red-800/60 text-xs font-bold text-zinc-200">Rp30.000</button>
-                            <button type="button" onclick="setTopupAmount(50000)" class="py-2 rounded-xl bg-zinc-950 hover:bg-red-950/70 border border-red-800/60 text-xs font-bold text-zinc-200">Rp50.000</button>
-                            <button type="button" onclick="setTopupAmount(100000)" class="py-2 rounded-xl bg-zinc-950 hover:bg-red-950/70 border border-red-800/60 text-xs font-bold text-zinc-200">Rp100.000</button>
-                        </div>
-                        <input id="topupAmountInput" type="number" min="30000" step="1000" required value="30000" placeholder="Masukkan nominal minimal 30000" class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm font-bold text-white" />
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-zinc-300 mb-1.5">Upload Bukti Transfer QRIS (Wajib Gambar)</label>
-                        <input id="topupProofFile" type="file" accept="image/*" required onchange="previewUploadedImage(this, 'topupProofPreview')" class="w-full text-xs text-zinc-300 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-red-700 file:text-white hover:file:bg-red-600 bg-black/80 border border-red-900/60 rounded-2xl p-1.5" />
-                        <img id="topupProofPreview" alt="Preview Bukti TF" class="hidden mt-2.5 max-h-40 rounded-xl border border-red-700/50 object-contain mx-auto" />
-                    </div>
-
-                    <div class="p-3 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-[11px] text-amber-200 leading-relaxed">
-                        <i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i>
-                        Saldo <strong>belum masuk otomatis</strong> setelah kirim bukti TF. Bukti akan dikirim ke Webhook Admin dan menunggu konfirmasi dari <strong>Owner</strong>.
-                    </div>
-
-                    <button type="submit" id="submitTopupBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-sm shadow-crimson-glow transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-paper-plane"></i>
-                        <span>Kirim Bukti Top-Up ke Admin</span>
-                    </button>
-                </form>
-
-                <!-- Buyer's Own Topup History inside Modal -->
-                <div class="pt-3 border-t border-red-900/40">
-                    <h4 class="text-xs font-extrabold text-zinc-300 mb-2">Riwayat Pengajuan Top-Up Kamu</h4>
-                    <div id="buyerTopupHistoryList" class="space-y-2 max-h-36 overflow-y-auto text-xs"></div>
-                </div>
-            </div>
+  <!-- =========================================================
+       MODAL 2: FORMAT ORDER WEBSITE (HANYA MUNCUL SAAT KLIK PESAN)
+  ========================================================== -->
+  <div id="orderModal" class="modal-backdrop">
+    <div class="w-full max-w-lg sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+        <div>
+          <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">CHECKOUT DENGAN SALDO</span>
+          <h3 class="text-xl font-skull font-bold text-white">Format Order Website</h3>
         </div>
-    </div>
+        <button type="button" onclick="closeModal('orderModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+      </div>
 
-    <!-- ==================== MODAL 2: FORMAT ORDER WEBSITE (ONLY OPENS WHEN PESAN CLICKED) ==================== -->
-    <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 overflow-y-auto flex items-center justify-center">
-        <div class="max-w-xl w-full rounded-3xl bg-[#120608] border border-red-600/50 p-6 sm:p-7 shadow-crimson-strong my-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-red-900/40">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-red-950 border border-red-500/50 flex items-center justify-center text-red-400">
-                        <i class="fa-solid fa-cart-shopping"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">Format Order Website</h3>
-                        <p class="text-[11px] text-zinc-400">Pembayaran langsung menggunakan saldo akun web</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeOrderModal()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-950 text-zinc-300 hover:text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="websiteOrderForm" onsubmit="handleWebsiteOrderSubmit(event)" class="mt-5 space-y-4">
-                <!-- Selected Package & Saldo Summary -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div class="p-3.5 rounded-2xl bg-black/80 border border-red-800/50">
-                        <div class="text-[11px] text-zinc-400">Paket Dipilih</div>
-                        <select id="orderPackageSelect" onchange="updateOrderModalPackageInfo()" class="mt-1 w-full bg-transparent text-xs sm:text-sm font-extrabold text-red-400 focus:outline-none">
-                            <option value="STARTER" class="bg-zinc-950 text-white">Paket Starter / Link Bio — Rp30.000</option>
-                            <option value="PRO" class="bg-zinc-950 text-white">Paket Pro / Katalog &amp; Store — Rp50.000</option>
-                            <option value="CUSTOM" class="bg-zinc-950 text-white">Paket Custom / Full Fitur — Rp100.000</option>
-                        </select>
-                    </div>
-
-                    <div class="p-3.5 rounded-2xl bg-black/80 border border-red-800/50 flex items-center justify-between">
-                        <div>
-                            <div class="text-[11px] text-zinc-400">Saldo Kamu Saat Ini</div>
-                            <div id="orderModalSaldoText" class="text-sm font-black text-white mt-0.5">Rp 0</div>
-                        </div>
-                        <button type="button" onclick="closeOrderModal(); openTopupModal();" class="px-2.5 py-1.5 rounded-xl bg-red-900/70 hover:bg-red-700 text-[11px] font-bold text-white">
-                            + Topup
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Username Discord -->
-                <div>
-                    <label for="orderDiscordUsername" class="block text-xs font-bold text-zinc-300 mb-1.5">Username Discord Kamu</label>
-                    <input id="orderDiscordUsername" type="text" required placeholder="Contoh: sleathbuyer#0001 atau @sleathbuyer" class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm text-white placeholder-zinc-500" />
-                </div>
-
-                <!-- Pilihan Tema Web -->
-                <div>
-                    <label for="orderWebTheme" class="block text-xs font-bold text-zinc-300 mb-1.5">Pilihan Tema Warna Website</label>
-                    <select id="orderWebTheme" required class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm text-white">
-                        <option value="Merah Tengkorak (Dark Crimson)">Merah Tengkorak (Dark Crimson)</option>
-                        <option value="Dark Neon Cyber (Hitam & Merah/Cyan)">Dark Neon Cyber (Hitam &amp; Merah/Cyan)</option>
-                        <option value="Ungu Gaming / Royal Dark">Ungu Gaming / Royal Dark</option>
-                        <option value="Hitam Emas Mewah (Luxury Gold)">Hitam Emas Mewah (Luxury Gold)</option>
-                        <option value="Biru Ocean / Anime Aesthetic">Biru Ocean / Anime Aesthetic</option>
-                        <option value="Clean Minimalist (Light / Dark Mode)">Clean Minimalist (Light / Dark Mode)</option>
-                        <option value="Custom Tema Sesuai Catatan">Custom Tema Sesuai Catatan</option>
-                    </select>
-                </div>
-
-                <!-- Daftar Semua Jenis Konsep Web -->
-                <div>
-                    <label for="orderWebConcept" class="block text-xs font-bold text-zinc-300 mb-1.5">Pilih Jenis Konsep Website (Semua Konsep)</label>
-                    <select id="orderWebConcept" required class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm text-white">
-                        <option value="Toko Online / E-Commerce">Toko Online / E-Commerce</option>
-                        <option value="Web GTPS (Growtopia Private Server)">Web GTPS (Growtopia Private Server)</option>
-                        <option value="Web Topup Game & PPOB Otomatis">Web Topup Game &amp; PPOB Otomatis</option>
-                        <option value="Web Jual Beli (JB) / Rekber / Store Akun">Web Jual Beli (JB) / Rekber / Store Akun</option>
-                        <option value="Link Bio / Personal Branding / Sosmed">Link Bio / Personal Branding / Sosmed</option>
-                        <option value="Web Komunitas / Server Discord / Guild">Web Komunitas / Server Discord / Guild</option>
-                        <option value="Company Profile / Bisnis / Agency">Company Profile / Bisnis / Agency</option>
-                        <option value="Portofolio Kreator / Developer / Designer">Portofolio Kreator / Developer / Designer</option>
-                        <option value="Portal Berita / Blog / Artikel">Portal Berita / Blog / Artikel</option>
-                        <option value="Web Undangan Digital / Event / Turnamen">Web Undangan Digital / Event / Turnamen</option>
-                        <option value="Landing Page Produk / Jasa / Promosi">Landing Page Produk / Jasa / Promosi</option>
-                        <option value="Web Dashboard / Panel / Sistem Custom">Web Dashboard / Panel / Sistem Custom</option>
-                    </select>
-                </div>
-
-                <!-- Catatan Detail Request -->
-                <div>
-                    <label for="orderNotes" class="block text-xs font-bold text-zinc-300 mb-1.5">Detail Request / Nama Web / Catatan Tambahan</label>
-                    <textarea id="orderNotes" rows="3" required placeholder="Tulis nama website, fitur yang diinginkan, link sosmed, dll..." class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-900/60 focus:border-red-500 focus:outline-none text-sm text-white placeholder-zinc-500"></textarea>
-                </div>
-
-                <button type="submit" id="submitOrderBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-700 via-red-600 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-sm shadow-crimson-glow transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-bag-shopping"></i>
-                    <span>Bayar Pakai Saldo &amp; Buat Order</span>
-                </button>
-            </form>
-
-            <!-- GENERATED "ORDER BERHASIL ✅" IMAGE RESULT BELOW ORDER FORM -->
-            <div id="orderSuccessImageContainer" class="hidden mt-6 pt-5 border-t border-emerald-600/40 text-center space-y-3">
-                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-950/90 border border-emerald-500/60 text-emerald-300 text-xs font-extrabold">
-                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
-                    <span>Order Berhasil ✅ &amp; Terkirim ke Discord Webhook!</span>
-                </div>
-                <img id="orderSuccessGeneratedImg" alt="Gambar Order Berhasil" class="w-full rounded-2xl border-2 border-emerald-500/60 shadow-2xl mx-auto" />
-                <p class="text-[11px] text-zinc-400">
-                    Username kamu sudah otomatis masuk ke <strong class="text-red-400">Live List Buyer Website</strong> di bagian bawah halaman utama!
-                </p>
-            </div>
+      <form id="orderWebsiteForm" onsubmit="handleOrderSubmit(event)" class="mt-5 space-y-4">
+        <!-- Info Paket & Saldo -->
+        <div class="p-3.5 rounded-2xl bg-black/75 border border-rose-500/35 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-rose-300/75">Paket Dipilih</div>
+            <div id="orderPackageLabel" class="text-sm font-extrabold text-white">Paket Pro / Katalog & Store</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-rose-300/75">Harga Paket</div>
+            <div id="orderPriceLabel" class="font-tech text-sm font-bold text-rose-400">Rp50.000</div>
+          </div>
         </div>
-    </div>
 
-    <!-- ==================== MODAL 3: RATING & ULASAN (ONLY OPENS WHEN RATING BUTTON CLICKED) ==================== -->
-    <div id="ratingModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md p-4 overflow-y-auto flex items-center justify-center">
-        <div class="max-w-md w-full rounded-3xl bg-[#120608] border border-amber-500/40 p-6 sm:p-7 shadow-2xl my-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-red-900/40">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-amber-950/80 border border-amber-500/50 flex items-center justify-center text-amber-400">
-                        <i class="fa-solid fa-star"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">Rating &amp; Ulasan Buyer</h3>
-                        <p class="text-[11px] text-zinc-400">Penilaian langsung terkirim ke Discord Sleath.website</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeRatingModal()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-950 text-zinc-300 hover:text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="ratingSubmitForm" onsubmit="handleRatingSubmit(event)" class="mt-5 space-y-4">
-                <div class="text-center">
-                    <div class="text-xs font-bold text-zinc-300 mb-2">Pilih Bintang Kepuasan (1 - 5)</div>
-                    <div id="ratingStarsRow" class="flex items-center justify-center gap-2 text-2xl sm:text-3xl">
-                        <button type="button" onclick="selectStarRating(1)" data-star="1" class="star-btn text-amber-400 hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" onclick="selectStarRating(2)" data-star="2" class="star-btn text-amber-400 hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" onclick="selectStarRating(3)" data-star="3" class="star-btn text-amber-400 hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" onclick="selectStarRating(4)" data-star="4" class="star-btn text-amber-400 hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
-                        <button type="button" onclick="selectStarRating(5)" data-star="5" class="star-btn text-amber-400 hover:scale-110 transition"><i class="fa-solid fa-star"></i></button>
-                    </div>
-                    <div id="selectedStarLabel" class="text-xs font-extrabold text-amber-300 mt-1.5">5 / 5 Bintang — Sangat Memuaskan!</div>
-                </div>
-
-                <div>
-                    <label for="ratingReviewText" class="block text-xs font-bold text-zinc-300 mb-1.5">Tulis Ulasan Kamu</label>
-                    <textarea id="ratingReviewText" rows="3" required placeholder="Ceritakan pengalaman kamu memesan website di Sleath.website..." class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-900/60 focus:border-amber-500 focus:outline-none text-sm text-white placeholder-zinc-500"></textarea>
-                </div>
-
-                <button type="submit" id="submitRatingBtn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-600 to-red-600 hover:from-amber-500 hover:to-red-500 text-white font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-paper-plane"></i>
-                    <span>Kirim Rating &amp; Ulasan</span>
-                </button>
-            </form>
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Pilih Paket Website</label>
+          <select id="orderPackageSelect" onchange="onOrderPackageChange()"
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white focus:outline-none focus:border-rose-500">
+            <option value="Paket Starter / Link Bio|30000">Paket Starter / Link Bio — Rp30.000</option>
+            <option value="Paket Pro / Katalog & Store|50000" selected>Paket Pro / Katalog & Store — Rp50.000</option>
+            <option value="Paket Custom / Full Fitur|100000">Paket Custom / Full Fitur — Rp100.000</option>
+          </select>
         </div>
-    </div>
 
-    <!-- ==================== MODAL 4: OWNER ADMIN PANEL (LOCKED WITH Sleath.WebOWN) ==================== -->
-    <div id="ownerModal" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-md p-4 overflow-y-auto flex items-center justify-center">
-        <div class="max-w-3xl w-full rounded-3xl bg-[#120608] border border-red-500/60 p-6 sm:p-7 shadow-crimson-strong my-auto">
-            <div class="flex items-center justify-between pb-4 border-b border-red-900/50">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-red-950 border border-amber-500/50 flex items-center justify-center text-amber-400">
-                        <i class="fa-solid fa-crown"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base sm:text-lg font-black text-white">Sleath Owner Control Panel</h3>
-                        <p class="text-[11px] text-zinc-400">Konfirmasi Top-Up QRIS &amp; Manajemen Saldo Buyer</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeOwnerModal()" class="w-9 h-9 rounded-xl bg-zinc-900 hover:bg-red-950 text-zinc-300 hover:text-white transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Owner Password Login View -->
-            <div id="ownerLoginStep" class="mt-6 max-w-md mx-auto">
-                <form onsubmit="handleOwnerLoginSubmit(event)" class="space-y-4">
-                    <div class="p-4 rounded-2xl bg-red-950/40 border border-red-600/40 text-xs text-red-200">
-                        <i class="fa-solid fa-lock text-red-400 mr-1.5"></i>
-                        Area khusus <strong>Owner Sleath.website</strong>. Masukkan password master untuk memvalidasi bukti top-up buyer.
-                    </div>
-                    <div>
-                        <label for="ownerPasswordInput" class="block text-xs font-bold text-zinc-300 mb-1.5">Password Owner</label>
-                        <input id="ownerPasswordInput" type="password" required placeholder="Masukkan password owner..." class="w-full px-4 py-3 rounded-2xl bg-black/90 border border-red-800/70 focus:border-red-500 focus:outline-none text-sm text-white" />
-                    </div>
-                    <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-red-700 to-rose-600 hover:from-red-600 hover:to-rose-500 text-white font-extrabold text-sm shadow-crimson-glow transition">
-                        Masuk Sebagai Owner
-                    </button>
-                </form>
-            </div>
-
-            <!-- Owner Authenticated Dashboard View -->
-            <div id="ownerDashboardStep" class="hidden mt-5 space-y-6">
-                <div class="flex flex-wrap items-center justify-between gap-2 bg-black/70 p-3 rounded-2xl border border-red-900/50">
-                    <span class="text-xs font-bold text-emerald-400">
-                        <i class="fa-solid fa-circle-check mr-1"></i>Login Owner Aktif (Sleath.WebOWN)
-                    </span>
-                    <button type="button" onclick="logoutOwner()" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-red-950 text-xs font-bold text-zinc-300">
-                        Kunci Panel Owner
-                    </button>
-                </div>
-
-                <!-- Pending Topup Requests List -->
-                <div>
-                    <h4 class="text-sm font-black text-white mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-clock-rotate-left text-amber-400"></i>
-                        <span>Daftar Pengajuan Top-Up QRIS Buyer</span>
-                    </h4>
-                    <div id="ownerTopupListContainer" class="space-y-3 max-h-80 overflow-y-auto pr-1"></div>
-                </div>
-
-                <!-- Manual Buyer Balance Adjustment -->
-                <div class="pt-4 border-t border-red-900/50">
-                    <h4 class="text-sm font-black text-white mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-coins text-red-400"></i>
-                        <span>Kelola Saldo Akun Buyer (Manual)</span>
-                    </h4>
-                    <div id="ownerBuyersManageList" class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-52 overflow-y-auto pr-1"></div>
-                </div>
-            </div>
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Username Discord (DC)</label>
+          <input type="text" id="orderDiscordInput" required placeholder="Contoh: sleath.dev atau user#0001"
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
         </div>
-    </div>
 
-    <!-- ==================== COMPLETE JAVASCRIPT LOGIC ==================== -->
-    <script>
-        // ==========================================
-        // 0. GLOBAL ERROR GUARD (ANTI BLANK SCREEN)
-        // ==========================================
-        function showFatalErrorFallback(message) {
-            try {
-                let banner = document.getElementById('globalErrorFallbackBanner');
-                if (!banner) {
-                    banner = document.createElement('div');
-                    banner.id = 'globalErrorFallbackBanner';
-                    banner.className = 'fixed top-4 left-1/2 -translate-x-1/2 z-[9999] max-w-lg w-[92%] p-4 rounded-2xl bg-red-950/95 border border-red-500 text-white text-xs shadow-2xl flex items-start justify-between gap-3';
-                    document.body.appendChild(banner);
-                }
-                banner.innerHTML = `
-                    <div class="space-y-1">
-                        <div class="font-bold text-red-200"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Pemberitahuan Sistem Sleath.website</div>
-                        <div class="text-red-100/90">${escapeHtml(message)}</div>
-                    </div>
-                    <button type="button" onclick="this.parentElement.remove()" class="px-2.5 py-1 rounded-lg bg-red-800 hover:bg-red-700 text-white font-bold shrink-0">Tutup</button>
-                `;
-            } catch (_) {}
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Tema & Warna Website yang Diinginkan</label>
+          <input type="text" id="orderThemeInput" required placeholder="Contoh: Merah Tengkorak Dark, Neon Ungu, Cyber Blue..."
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Konsep Website (Pilih Jenis Web)</label>
+          <select id="orderConceptSelect" required
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white focus:outline-none focus:border-rose-500">
+            <option value="Toko Online / E-Commerce">Toko Online / E-Commerce</option>
+            <option value="Web GTPS (Growtopia Private Server)">Web GTPS (Growtopia Private Server)</option>
+            <option value="Web Topup Game & PPOB">Web Topup Game & PPOB</option>
+            <option value="Web Jual Beli (JB) / Rekber">Web Jual Beli (JB) / Rekber</option>
+            <option value="Web Hosting & Pterodactyl Panel">Web Hosting & Pterodactyl Panel</option>
+            <option value="Web Server Minecraft / FiveM / SA-MP">Web Server Minecraft / FiveM / SA-MP</option>
+            <option value="Web Link Bio / Personal Branding">Web Link Bio / Personal Branding</option>
+            <option value="Web Portofolio / CV Kreatif">Web Portofolio / CV Kreatif</option>
+            <option value="Web Company Profile / Bisnis / UMKM">Web Company Profile / Bisnis / UMKM</option>
+            <option value="Web Komunitas Discord / Clan / Guild">Web Komunitas Discord / Clan / Guild</option>
+            <option value="Web Berita / Blog / Artikel">Web Berita / Blog / Artikel</option>
+            <option value="Web Undangan Digital / Event / Turnamen">Web Undangan Digital / Event / Turnamen</option>
+            <option value="Web Kasir / Dashboard Admin / Katalog Custom">Web Kasir / Dashboard Admin / Katalog Custom</option>
+            <option value="Custom Konsep Bebas (Request Khusus)">Custom Konsep Bebas (Request Khusus)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Catatan Tambahan / Detail Request (Opsional)</label>
+          <textarea id="orderNotesInput" rows="2" placeholder="Tulis fitur tambahan, nama brand/server, atau link sosmed..."
+            class="w-full px-4 py-2.5 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500"></textarea>
+        </div>
+
+        <button type="submit" id="orderSubmitBtn" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
+          Bayar dengan Saldo & Kirim Order
+        </button>
+      </form>
+
+      <!-- GAMBAR ORDER BERHASIL ✅ (OTOMATIS MUNCUL DI BAWAH FORMAT ORDER SAAT DIBELI) -->
+      <div id="orderSuccessReceiptBox" class="hidden mt-5 pt-5 border-t border-rose-500/30 space-y-3 text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/50 text-xs font-bold text-emerald-300">
+          ✅ Order Berhasil Terkirim ke Sleath!
+        </div>
+        <div class="rounded-2xl overflow-hidden border-2 border-rose-500/70 shadow-xl bg-black">
+          <img id="orderReceiptImagePreview" alt="Order Berhasil" class="w-full h-auto block" />
+        </div>
+        <p class="text-xs text-rose-200/80">Struk gambar <b>Order Berhasil ✅</b> dan format pesanan Anda telah dikirim otomatis ke Discord Webhook Sleath.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: RATING & ULASAN (HANYA MUNCUL SAAT KLIK RATING)
+  ========================================================== -->
+  <div id="ratingModal" class="modal-backdrop">
+    <div class="w-full max-w-md sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+        <div>
+          <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">TESTIMONI BUYER</span>
+          <h3 class="text-xl font-skull font-bold text-white">Beri Rating Sleath.website</h3>
+        </div>
+        <button type="button" onclick="closeModal('ratingModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+      </div>
+
+      <form id="ratingForm" onsubmit="handleRatingSubmit(event)" class="mt-5 space-y-4">
+        <div class="text-center">
+          <div class="text-xs text-rose-200/80 mb-2">Pilih Jumlah Bintang (1 - 5)</div>
+          <div id="starSelectorRow" class="flex items-center justify-center gap-2 text-3xl">
+            <button type="button" onclick="selectRatingStar(1)" data-star="1" class="star-btn text-amber-400 transition transform hover:scale-110">★</button>
+            <button type="button" onclick="selectRatingStar(2)" data-star="2" class="star-btn text-amber-400 transition transform hover:scale-110">★</button>
+            <button type="button" onclick="selectRatingStar(3)" data-star="3" class="star-btn text-amber-400 transition transform hover:scale-110">★</button>
+            <button type="button" onclick="selectRatingStar(4)" data-star="4" class="star-btn text-amber-400 transition transform hover:scale-110">★</button>
+            <button type="button" onclick="selectRatingStar(5)" data-star="5" class="star-btn text-amber-400 transition transform hover:scale-110">★</button>
+          </div>
+          <div id="starLabelText" class="text-xs font-bold text-amber-300 mt-1">5 / 5 Bintang — Sangat Puas!</div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-rose-200 mb-1.5">Tulis Ulasan Anda</label>
+          <textarea id="ratingReviewInput" rows="3" required placeholder="Ceritakan pengalaman order website di Sleath.website..."
+            class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white placeholder-rose-300/35 focus:outline-none focus:border-rose-500"></textarea>
+        </div>
+
+        <button type="submit" id="ratingSubmitBtn" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
+          Kirim Rating & Ulasan
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 4: OWNER LOGIN & PANEL KONFIRMASI SALDO
+  ========================================================== -->
+  <div id="ownerModal" class="modal-backdrop">
+    <div class="w-full max-w-2xl sleath-card rounded-3xl p-6 sm:p-7 relative my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-500/25">
+        <div>
+          <span class="text-[10px] font-tech uppercase tracking-widest text-rose-400">RESTRICTED ADMIN ACCESS</span>
+          <h3 class="text-xl font-skull font-bold text-white">Sleath Owner Control Panel</h3>
+        </div>
+        <button type="button" onclick="closeModal('ownerModal')" class="w-9 h-9 rounded-xl bg-rose-950/80 border border-rose-500/35 text-rose-200 hover:text-white font-bold">✕</button>
+      </div>
+
+      <!-- FORM LOGIN OWNER -->
+      <div id="ownerLoginStep" class="mt-5 space-y-4">
+        <p class="text-xs text-rose-200/80">Masukkan password khusus Owner untuk memvalidasi bukti transfer QRIS dan mengonfirmasi saldo buyer.</p>
+        <form onsubmit="handleOwnerLoginSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-rose-200 mb-1.5">Password Owner</label>
+            <input type="password" id="ownerPasswordInput" required placeholder="Masukkan password owner..."
+              class="w-full px-4 py-3 rounded-xl bg-black/80 border border-rose-500/40 text-sm text-white focus:outline-none focus:border-rose-500" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider btn-crimson">
+            Masuk Sebagai Owner
+          </button>
+        </form>
+      </div>
+
+      <!-- DASHBOARD KONFIRMASI SALDO OWNER -->
+      <div id="ownerDashboardStep" class="hidden mt-5 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-rose-950/60 border border-rose-500/35 rounded-2xl p-3.5">
+          <div class="text-xs text-rose-100">
+            Status: <span class="font-bold text-emerald-400">Terautentikasi sebagai Owner</span>
+          </div>
+          <button type="button" onclick="lockOwnerPanel()" class="px-3 py-1.5 rounded-lg text-xs font-bold btn-outline-crimson">
+            Kunci Panel
+          </button>
+        </div>
+
+        <!-- Daftar Request Top-Up Menunggu Konfirmasi -->
+        <div>
+          <h4 class="text-sm font-bold text-white mb-2.5">Permintaan Top-Up QRIS Buyer</h4>
+          <div id="ownerTopupRequestsList" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- Tambah Saldo Manual ke Akun Buyer -->
+        <div class="pt-4 border-t border-rose-500/25">
+          <h4 class="text-sm font-bold text-white mb-2.5">Tambah Saldo Buyer Secara Manual</h4>
+          <form onsubmit="handleOwnerManualBalance(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input type="text" id="manualBuyerUsername" required placeholder="Username Buyer"
+              class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-rose-500/40 text-xs text-white focus:outline-none focus:border-rose-500" />
+            <input type="number" id="manualBuyerAmount" required min="1000" step="1000" placeholder="Nominal (Rp)"
+              class="px-3.5 py-2.5 rounded-xl bg-black/80 border border-rose-500/40 text-xs text-white focus:outline-none focus:border-rose-500" />
+            <button type="submit" class="py-2.5 px-4 rounded-xl text-xs font-bold uppercase btn-crimson">
+              Tambah Saldo
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC (STORAGE SAFE, WEBHOOKS, CANVAS, RECEIPT)
+  ========================================================== -->
+  <script>
+    // ==========================================
+    // KONFIGURASI WEBHOOK & KONSTANTA
+    // ==========================================
+    const OWNER_PASSWORD = 'Sleath.WebOWN';
+
+    const WEBHOOK_TOPUP_REQUEST = 'https://discord.com/api/webhooks/1578900738103312516/YhQxCi77nvT1S3q__kORD7QmVhvK1sFTI5pYKCu3t8_0HVHnluEXdaNiSUR9DCTx03Vl';
+    const WEBHOOK_TOPUP_CONFIRMED = 'https://discord.com/api/webhooks/1578901793755242639/89KDWGs2JvZQmx6Tj35dja1KXhLukU2YWuayfJAYQ_rRNA9DgCDGmMe9E82weOU8Ls2O';
+    const WEBHOOK_ORDER_WEBSITE = 'https://discord.com/api/webhooks/1578500213243383850/jqtkQlOsDZVNzKRYAVK5dMFPnybg3icw2W68A_LaCpUqH8IWpRr3Ny96Z-XhjIuWWzc9';
+    const WEBHOOK_RATING = 'https://discord.com/api/webhooks/1578538250518274060/pVriDoD0jn3sTGt57MWlv-PKjiHLT4pMstTBLW8_Omts7bGyYsGNi4kUyw59-jmYxSIn';
+
+    const STORAGE_KEYS = {
+      BUYERS: 'sleath_web_buyers_v1',
+      SESSION: 'sleath_web_session_v1',
+      TOPUPS: 'sleath_web_topups_v1',
+      ORDERS: 'sleath_web_orders_v1'
+    };
+
+    // Fallback memori jika localStorage diblokir browser/webview
+    const memoryFallback = {};
+
+    function safeGetItem(key, defaultValue) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : defaultValue;
+      } catch (e) {
+        return memoryFallback[key] !== undefined ? memoryFallback[key] : defaultValue;
+      }
+    }
+
+    function safeSetItem(key, value) {
+      memoryFallback[key] = value;
+      try {
+        window.localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Tetap aman menggunakan memoryFallback
+      }
+    }
+
+    // Global error shield agar tidak pernah blank screen
+    window.onerror = function (msg) {
+      console.warn('Sleath Guard:', msg);
+      return true;
+    };
+    window.onunhandledrejection = function (event) {
+      event.preventDefault();
+    };
+
+    // ==========================================
+    // DATA HELPERS (BUYERS, TOPUPS, LIVE ORDERS)
+    // ==========================================
+    function getBuyers() {
+      return safeGetItem(STORAGE_KEYS.BUYERS, {});
+    }
+
+    function saveBuyers(buyers) {
+      safeSetItem(STORAGE_KEYS.BUYERS, buyers);
+    }
+
+    function getSessionUsername() {
+      return safeGetItem(STORAGE_KEYS.SESSION, '');
+    }
+
+    function setSessionUsername(username) {
+      safeSetItem(STORAGE_KEYS.SESSION, username);
+    }
+
+    function getActiveBuyer() {
+      const uname = getSessionUsername();
+      if (!uname) return null;
+      const buyers = getBuyers();
+      return buyers[uname.toLowerCase()] || null;
+    }
+
+    function getTopupRequests() {
+      return safeGetItem(STORAGE_KEYS.TOPUPS, []);
+    }
+
+    function saveTopupRequests(list) {
+      safeSetItem(STORAGE_KEYS.TOPUPS, list);
+    }
+
+    function getLiveOrders() {
+      const defaultOrders = [
+        { username: 'RakaGTPS', packageName: 'Paket Pro / Katalog & Store', concept: 'Web GTPS', time: 'Baru saja' },
+        { username: 'VinzStore', packageName: 'Paket Custom / Full Fitur', concept: 'Toko Online', time: '5 menit lalu' },
+        { username: 'ZexxDev', packageName: 'Paket Starter / Link Bio', concept: 'Link Bio', time: '12 menit lalu' }
+      ];
+      return safeGetItem(STORAGE_KEYS.ORDERS, defaultOrders);
+    }
+
+    function saveLiveOrders(list) {
+      safeSetItem(STORAGE_KEYS.ORDERS, list);
+    }
+
+    function formatRupiah(num) {
+      return 'Rp' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(message, type = 'info') {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const item = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500 text-emerald-100',
+        error: 'bg-rose-950/95 border-rose-500 text-rose-100',
+        info: 'bg-[#1a050a]/95 border-rose-500/70 text-white'
+      };
+      item.className = `pointer-events-auto px-4 py-3 rounded-2xl border text-xs font-semibold shadow-2xl transition-all duration-300 ${colors[type] || colors.info}`;
+      item.textContent = message;
+      box.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(-8px)';
+        setTimeout(() => item.remove(), 300);
+      }, 3600);
+    }
+
+    // ==========================================
+    // REGISTER & LOGIN BUYER GATE
+    // ==========================================
+    let currentAuthMode = 'register';
+
+    function switchAuthTab(mode) {
+      currentAuthMode = mode;
+      const regBtn = document.getElementById('tabRegisterBtn');
+      const logBtn = document.getElementById('tabLoginBtn');
+      const submitBtn = document.getElementById('authSubmitBtn');
+      const errBox = document.getElementById('authErrorMsg');
+
+      if (errBox) errBox.classList.add('hidden');
+
+      if (mode === 'register') {
+        regBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider btn-crimson';
+        logBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/70 hover:text-white transition';
+        submitBtn.textContent = 'Daftar & Masuk Web';
+      } else {
+        logBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider btn-crimson';
+        regBtn.className = 'py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider text-rose-200/70 hover:text-white transition';
+        submitBtn.textContent = 'Login Ke Akun Buyer';
+      }
+    }
+
+    function handleGateAuthSubmit(e) {
+      e.preventDefault();
+      const rawUsername = document.getElementById('authUsernameInput').value.trim();
+      const password = document.getElementById('authPasswordInput').value;
+      const errBox = document.getElementById('authErrorMsg');
+
+      if (!rawUsername || rawUsername.length < 3) {
+        errBox.textContent = 'Username minimal 3 karakter.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!password || password.length < 4) {
+        errBox.textContent = 'Password minimal 4 karakter.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const key = rawUsername.toLowerCase();
+      const buyers = getBuyers();
+
+      if (currentAuthMode === 'register') {
+        if (buyers[key]) {
+          errBox.textContent = 'Username sudah terdaftar! Silakan pilih tab Login Buyer atau gunakan username lain.';
+          errBox.classList.remove('hidden');
+          return;
         }
-
-        window.onerror = function (msg, url, lineNo, columnNo, error) {
-            const detail = (error && error.message) ? error.message : String(msg || 'Terjadi kendala tampilan.');
-            try {
-                const authGate = document.getElementById('authGateView');
-                const mainApp = document.getElementById('mainAppView');
-                if (mainApp && !mainApp.classList.contains('hidden')) {
-                    mainApp.style.display = 'block';
-                }
-                if (authGate && mainApp && authGate.classList.contains('hidden') && mainApp.classList.contains('hidden')) {
-                    authGate.classList.remove('hidden');
-                    authGate.style.display = 'flex';
-                }
-            } catch (_) {}
-            showFatalErrorFallback(`Pemulihan otomatis aktif: ${detail}`);
-            return false;
+        buyers[key] = {
+          username: rawUsername,
+          password: password,
+          balance: 0,
+          createdAt: new Date().toISOString()
         };
+        saveBuyers(buyers);
+        setSessionUsername(rawUsername);
+        showToast(`Selamat datang, ${rawUsername}! Akun berhasil dibuat.`, 'success');
+        showMainAppScreen();
+      } else {
+        const existing = buyers[key];
+        if (!existing) {
+          errBox.textContent = 'Akun belum terdaftar. Silakan klik Register Buyer terlebih dahulu.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (existing.password !== password) {
+          errBox.textContent = 'Password salah! Periksa kembali password akun Anda.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        setSessionUsername(existing.username);
+        showToast(`Berhasil login sebagai ${existing.username}!`, 'success');
+        showMainAppScreen();
+      }
+    }
 
-        window.addEventListener('unhandledrejection', function (event) {
-            const reasonMsg = event && event.reason ? (event.reason.message || String(event.reason)) : 'Proses latar belakang gagal.';
-            showFatalErrorFallback(`Pemulihan otomatis: ${reasonMsg}`);
+    function showMainAppScreen() {
+      const buyer = getActiveBuyer();
+      if (!buyer) {
+        document.getElementById('authGateScreen').classList.remove('hidden');
+        document.getElementById('mainWebsiteScreen').classList.add('hidden');
+        return;
+      }
+      document.getElementById('authGateScreen').classList.add('hidden');
+      document.getElementById('mainWebsiteScreen').classList.remove('hidden');
+      refreshMainDashboardUI();
+    }
+
+    function refreshMainDashboardUI() {
+      const buyer = getActiveBuyer();
+      if (!buyer) return;
+      document.getElementById('navBuyerUsername').textContent = buyer.username;
+      document.getElementById('navBuyerBalance').textContent = formatRupiah(buyer.balance);
+      renderLiveBuyersFeed();
+    }
+
+    function logoutBuyer() {
+      setSessionUsername('');
+      document.getElementById('authPasswordInput').value = '';
+      document.getElementById('mainWebsiteScreen').classList.add('hidden');
+      document.getElementById('authGateScreen').classList.remove('hidden');
+      showToast('Anda telah keluar dari akun.', 'info');
+    }
+
+    // ==========================================
+    // MODAL CONTROLS
+    // ==========================================
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add('active');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('active');
+    }
+
+    function openTopupModal() {
+      openModal('topupModal');
+    }
+
+    function setTopupAmount(val) {
+      document.getElementById('topupAmountInput').value = val;
+    }
+
+    function openOrderModal(packageName, price) {
+      const select = document.getElementById('orderPackageSelect');
+      const targetVal = `${packageName}|${price}`;
+      if (select) {
+        for (let i = 0; i < select.options.length; i++) {
+          if (select.options[i].value === targetVal) {
+            select.selectedIndex = i;
+            break;
+          }
+        }
+      }
+      document.getElementById('orderPackageLabel').textContent = packageName;
+      document.getElementById('orderPriceLabel').textContent = formatRupiah(price);
+      document.getElementById('orderSuccessReceiptBox').classList.add('hidden');
+      openModal('orderModal');
+    }
+
+    function onOrderPackageChange() {
+      const val = document.getElementById('orderPackageSelect').value;
+      const [pkgName, priceStr] = val.split('|');
+      document.getElementById('orderPackageLabel').textContent = pkgName;
+      document.getElementById('orderPriceLabel').textContent = formatRupiah(Number(priceStr));
+    }
+
+    function openRatingModal() {
+      selectRatingStar(5);
+      openModal('ratingModal');
+    }
+
+    // ==========================================
+    // DISCORD WEBHOOK SENDER HELPERS
+    // ==========================================
+    async function sendDiscordWebhookJSON(webhookUrl, payload) {
+      try {
+        await fetch(webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
         });
+      } catch (err) {
+        console.warn('Webhook JSON error:', err);
+      }
+    }
 
-        // ==========================================
-        // 1. KONFIGURASI WEBHOOK & CONSTANTS
-        // ==========================================
-        const OWNER_PASSWORD = 'Sleath.WebOWN';
+    async function sendDiscordWebhookWithFile(webhookUrl, payloadObj, fileBlob, filename) {
+      try {
+        const formData = new FormData();
+        formData.append('payload_json', JSON.stringify(payloadObj));
+        if (fileBlob) {
+          formData.append('files[0]', fileBlob, filename || 'bukti.png');
+        }
+        await fetch(webhookUrl, {
+          method: 'POST',
+          body: formData
+        });
+      } catch (err) {
+        console.warn('Webhook File error:', err);
+      }
+    }
 
-        const WEBHOOK_TOPUP_PENDING = 'https://discord.com/api/webhooks/1578900738103312516/YhQxCi77nvT1S3q__kORD7QmVhvK1sFTI5pYKCu3t8_0HVHnluEXdaNiSUR9DCTx03Vl';
-        const WEBHOOK_TOPUP_CONFIRMED = 'https://discord.com/api/webhooks/1578901793755242639/89KDWGs2JvZQmx6Tj35dja1KXhLukU2YWuayfJAYQ_rRNA9DgCDGmMe9E82weOU8Ls2O';
-        const WEBHOOK_ORDER_SUCCESS = 'https://discord.com/api/webhooks/1578500213243383850/jqtkQlOsDZVNzKRYAVK5dMFPnybg3icw2W68A_LaCpUqH8IWpRr3Ny96Z-XhjIuWWzc9';
-        const WEBHOOK_RATING_REVIEW = 'https://discord.com/api/webhooks/1578538250518274060/pVriDoD0jn3sTGt57MWlv-PKjiHLT4pMstTBLW8_Omts7bGyYsGNi4kUyw59-jmYxSIn';
+    function fileToDataURL(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve('');
+        reader.readAsDataURL(file);
+      });
+    }
 
-        const STORAGE_KEYS = {
-            BUYERS: 'sleath_web_buyers_v2',
-            SESSION_BUYER: 'sleath_web_session_buyer_v2',
-            TOPUPS: 'sleath_web_topups_v2',
-            ORDERS: 'sleath_web_orders_v2',
-            REVIEWS: 'sleath_web_reviews_v2'
-        };
+    function dataURLToBlob(dataUrl) {
+      try {
+        const arr = dataUrl.split(',');
+        const mime = arr[0].match(/:(.*?);/)[1];
+        const bstr = atob(arr[1]);
+        let n = bstr.length;
+        const u8arr = new Uint8Array(n);
+        while (n--) {
+          u8arr[n] = bstr.charCodeAt(n);
+        }
+        return new Blob([u8arr], { type: mime });
+      } catch (e) {
+        return null;
+      }
+    }
 
-        const PACKAGES = {
-            STARTER: { key: 'STARTER', name: 'Paket Starter / Link Bio', price: 30000 },
-            PRO: { key: 'PRO', name: 'Paket Pro / Katalog & Store', price: 50000 },
-            CUSTOM: { key: 'CUSTOM', name: 'Paket Custom / Full Fitur', price: 100000 }
-        };
+    // ==========================================
+    // 1. TOPUP QRIS & KIRIM WEBHOOK KONFIRMASI ADMIN
+    // ==========================================
+    async function handleTopupSubmit(e) {
+      e.preventDefault();
+      const buyer = getActiveBuyer();
+      if (!buyer) return;
 
-        let currentAuthMode = 'register';
-        let isOwnerLoggedIn = false;
-        let selectedRatingStars = 5;
-        let latestNewOrderId = '';
+      const amount = Number(document.getElementById('topupAmountInput').value);
+      const fileInput = document.getElementById('topupProofInput');
+      const file = fileInput.files && fileInput.files[0];
 
-        // In-memory storage fallback
-        const memoryStorageFallback = {};
+      if (amount < 30000) {
+        showToast('Minimal top-up adalah Rp30.000!', 'error');
+        return;
+      }
+      if (!file) {
+        showToast('Harap upload bukti transfer QRIS!', 'error');
+        return;
+      }
 
-        function safeGetItem(key) {
-            try {
-                if (window.localStorage) {
-                    return window.localStorage.getItem(key);
-                }
-            } catch (_) {}
-            return Object.prototype.hasOwnProperty.call(memoryStorageFallback, key) ? memoryStorageFallback[key] : null;
+      const btn = document.getElementById('topupSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim Bukti Top-Up...';
+
+      const proofDataUrl = await fileToDataURL(file);
+      const topupId = 'TOP-' + Date.now().toString().slice(-6);
+      const currentSiteUrl = window.location.href;
+
+      const newReq = {
+        id: topupId,
+        username: buyer.username,
+        amount: amount,
+        status: 'PENDING',
+        proofDataUrl: proofDataUrl,
+        proofName: file.name || 'bukti-qris.png',
+        createdAt: new Date().toLocaleString('id-ID')
+      };
+
+      const requests = getTopupRequests();
+      requests.unshift(newReq);
+      saveTopupRequests(requests);
+
+      // Kirim notifikasi ke Webhook Admin untuk dikonfirmasi via web
+      const embedPayload = {
+        username: 'Sleath.website Topup',
+        content: `🔔 **PERMINTAAN TOP-UP BARU (${topupId})**\nKlik link website berikut untuk login Owner & konfirmasi saldo buyer:\n${currentSiteUrl}`,
+        embeds: [{
+          title: '💳 Request Top-Up Saldo QRIS',
+          color: 14753096,
+          fields: [
+            { name: 'ID Top-Up', value: topupId, inline: true },
+            { name: 'Username Buyer', value: buyer.username, inline: true },
+            { name: 'Nominal Top-Up', value: formatRupiah(amount), inline: true },
+            { name: 'Link Konfirmasi Owner', value: `[Buka Sleath.website Owner Panel](${currentSiteUrl})`, inline: false }
+          ],
+          footer: { text: 'Gunakan Password Owner di website untuk ACC saldo' },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      await sendDiscordWebhookWithFile(WEBHOOK_TOPUP_REQUEST, embedPayload, file, file.name || 'bukti-qris.png');
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim Bukti Top-Up Sekarang';
+      document.getElementById('topupForm').reset();
+      document.getElementById('topupAmountInput').value = 30000;
+      closeModal('topupModal');
+      showToast('Bukti top-up terkirim! Menunggu konfirmasi Owner Admin.', 'success');
+    }
+
+    // ==========================================
+    // 2. OWNER LOGIN & KONFIRMASI SALDO (Sleath.WebOWN)
+    // ==========================================
+    let isOwnerUnlocked = false;
+
+    function openOwnerLoginModal() {
+      if (isOwnerUnlocked) {
+        document.getElementById('ownerLoginStep').classList.add('hidden');
+        document.getElementById('ownerDashboardStep').classList.remove('hidden');
+        renderOwnerTopupRequests();
+      } else {
+        document.getElementById('ownerLoginStep').classList.remove('hidden');
+        document.getElementById('ownerDashboardStep').classList.add('hidden');
+      }
+      openModal('ownerModal');
+    }
+
+    function handleOwnerLoginSubmit(e) {
+      e.preventDefault();
+      const inputPass = document.getElementById('ownerPasswordInput').value;
+      if (inputPass !== OWNER_PASSWORD) {
+        showToast('Password Owner salah! Akses ditolak.', 'error');
+        return;
+      }
+      isOwnerUnlocked = true;
+      document.getElementById('ownerPasswordInput').value = '';
+      document.getElementById('ownerLoginStep').classList.add('hidden');
+      document.getElementById('ownerDashboardStep').classList.remove('hidden');
+      renderOwnerTopupRequests();
+      showToast('Berhasil masuk ke Sleath Owner Panel!', 'success');
+    }
+
+    function lockOwnerPanel() {
+      isOwnerUnlocked = false;
+      document.getElementById('ownerDashboardStep').classList.add('hidden');
+      document.getElementById('ownerLoginStep').classList.remove('hidden');
+      showToast('Panel Owner dikunci.', 'info');
+    }
+
+    function renderOwnerTopupRequests() {
+      const container = document.getElementById('ownerTopupRequestsList');
+      if (!container) return;
+      const list = getTopupRequests();
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-2xl bg-black/70 border border-rose-500/20 text-xs text-rose-200/60 text-center">Belum ada permintaan top-up masuk.</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const isPending = item.status === 'PENDING';
+        const statusBadge = isPending
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-950 text-amber-300 border border-amber-500/40">PENDING</span>`
+          : item.status === 'CONFIRMED'
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-500/40">CONFIRMED</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-rose-950 text-rose-300 border border-rose-500/40">DITOLAK</span>`;
+
+        return `
+          <div class="p-3.5 rounded-2xl bg-black/80 border border-rose-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              ${item.proofDataUrl ? `<img src="${item.proofDataUrl}" alt="Bukti" class="w-14 h-14 rounded-xl object-cover border border-rose-500/40 shrink-0" />` : ''}
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-extrabold text-white">${item.username}</span>
+                  ${statusBadge}
+                </div>
+                <div class="font-tech text-sm font-bold text-rose-400 mt-0.5">${formatRupiah(item.amount)}</div>
+                <div class="text-[10px] text-rose-200/60">${item.id} • ${item.createdAt}</div>
+              </div>
+            </div>
+            ${isPending ? `
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="confirmTopupByOwner('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold btn-crimson">
+                  ✓ Confirm Saldo
+                </button>
+                <button type="button" onclick="rejectTopupByOwner('${item.id}')" class="px-3 py-2 rounded-xl text-xs font-bold btn-outline-crimson">
+                  Tolak
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function confirmTopupByOwner(topupId) {
+      if (!isOwnerUnlocked) return;
+      const list = getTopupRequests();
+      const idx = list.findIndex((x) => x.id === topupId);
+      if (idx === -1 || list[idx].status !== 'PENDING') return;
+
+      const req = list[idx];
+      req.status = 'CONFIRMED';
+      saveTopupRequests(list);
+
+      // Tambahkan saldo ke akun buyer
+      const buyers = getBuyers();
+      const key = req.username.toLowerCase();
+      if (buyers[key]) {
+        buyers[key].balance = Number(buyers[key].balance || 0) + Number(req.amount);
+        saveBuyers(buyers);
+      }
+
+      refreshMainDashboardUI();
+      renderOwnerTopupRequests();
+      showToast(`Saldo ${formatRupiah(req.amount)} berhasil masuk ke akun ${req.username}!`, 'success');
+
+      // Kirim bukti topup yang sudah dikonfirmasi ke Webhook kedua
+      const proofBlob = req.proofDataUrl ? dataURLToBlob(req.proofDataUrl) : null;
+      const confirmPayload = {
+        username: 'Sleath.website Finance',
+        embeds: [{
+          title: '✅ TOP-UP SALDO DIKONFIRMASI OWNER',
+          color: 1096065,
+          fields: [
+            { name: 'ID Transaksi', value: req.id, inline: true },
+            { name: 'Username Buyer', value: req.username, inline: true },
+            { name: 'Saldo Masuk', value: formatRupiah(req.amount), inline: true },
+            { name: 'Status', value: 'TERKONFIRMASI & MASUK KE AKUN WEB', inline: false }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      await sendDiscordWebhookWithFile(WEBHOOK_TOPUP_CONFIRMED, confirmPayload, proofBlob, req.proofName || 'confirmed-topup.png');
+    }
+
+    function rejectTopupByOwner(topupId) {
+      if (!isOwnerUnlocked) return;
+      const list = getTopupRequests();
+      const idx = list.findIndex((x) => x.id === topupId);
+      if (idx === -1) return;
+      list[idx].status = 'REJECTED';
+      saveTopupRequests(list);
+      renderOwnerTopupRequests();
+      showToast(`Permintaan top-up ${topupId} ditolak.`, 'info');
+    }
+
+    function handleOwnerManualBalance(e) {
+      e.preventDefault();
+      if (!isOwnerUnlocked) return;
+      const uname = document.getElementById('manualBuyerUsername').value.trim();
+      const amount = Number(document.getElementById('manualBuyerAmount').value);
+      const buyers = getBuyers();
+      const key = uname.toLowerCase();
+
+      if (!buyers[key]) {
+        showToast(`Username buyer "${uname}" tidak ditemukan!`, 'error');
+        return;
+      }
+      buyers[key].balance = Number(buyers[key].balance || 0) + amount;
+      saveBuyers(buyers);
+      refreshMainDashboardUI();
+      document.getElementById('manualBuyerUsername').value = '';
+      document.getElementById('manualBuyerAmount').value = '';
+      showToast(`Saldo ${formatRupiah(amount)} ditambahkan ke ${buyers[key].username}!`, 'success');
+    }
+
+    // ==========================================
+    // 3. ORDER WEBSITE & GAMBAR ORDER BERHASIL ✅
+    // ==========================================
+    function generateOrderSuccessCanvasImage(orderData) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 760;
+      canvas.height = 440;
+      const ctx = canvas.getContext('2d');
+
+      // Background Dark Crimson Gradient
+      const grad = ctx.createLinearGradient(0, 0, 760, 440);
+      grad.addColorStop(0, '#180408');
+      grad.addColorStop(0.5, '#090204');
+      grad.addColorStop(1, '#26060e');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 760, 440);
+
+      // Border Neon Crimson
+      ctx.strokeStyle = '#ff2a55';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(14, 14, 732, 412);
+
+      // Header Banner
+      ctx.fillStyle = '#e11d48';
+      ctx.fillRect(14, 14, 732, 74);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('ORDER BERHASIL ✅', 38, 60);
+
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText('SLEATH.WEBSITE', 575, 58);
+
+      // Detail Order
+      const rows = [
+        ['ID Order', orderData.orderId],
+        ['Buyer Web', orderData.buyerUsername],
+        ['Username Discord', orderData.discordUsername],
+        ['Paket Website', `${orderData.packageName} (${formatRupiah(orderData.price)})`],
+        ['Tema Website', orderData.theme],
+        ['Konsep Website', orderData.concept],
+        ['Status Pembayaran', 'LUNAS VIA SALDO SLEATH.WEBSITE']
+      ];
+
+      let y = 132;
+      rows.forEach(([label, val]) => {
+        ctx.fillStyle = '#fda4af';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(label, 40, y);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 16px sans-serif';
+        ctx.fillText(':  ' + String(val).slice(0, 46), 220, y);
+        y += 40;
+      });
+
+      ctx.fillStyle = '#fb7185';
+      ctx.font = '13px sans-serif';
+      ctx.fillText('Terima kasih telah memesan jasa pembuatan website di Sleath.website!', 40, 406);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      const buyer = getActiveBuyer();
+      if (!buyer) return;
+
+      const pkgRaw = document.getElementById('orderPackageSelect').value;
+      const [packageName, priceStr] = pkgRaw.split('|');
+      const price = Number(priceStr);
+
+      if (Number(buyer.balance || 0) < price) {
+        showToast(`Saldo tidak cukup! Dibutuhkan ${formatRupiah(price)}, saldo Anda ${formatRupiah(buyer.balance)}. Silakan Top-Up dulu.`, 'error');
+        return;
+      }
+
+      const discordUsername = document.getElementById('orderDiscordInput').value.trim();
+      const theme = document.getElementById('orderThemeInput').value.trim();
+      const concept = document.getElementById('orderConceptSelect').value;
+      const notes = document.getElementById('orderNotesInput').value.trim() || '-';
+
+      const btn = document.getElementById('orderSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Memproses Pesanan...';
+
+      // Potong saldo buyer
+      const buyers = getBuyers();
+      const key = buyer.username.toLowerCase();
+      buyers[key].balance = Number(buyers[key].balance) - price;
+      saveBuyers(buyers);
+      refreshMainDashboardUI();
+
+      const orderId = 'ORD-' + Date.now().toString().slice(-6);
+      const orderData = {
+        orderId,
+        buyerUsername: buyer.username,
+        discordUsername,
+        packageName,
+        price,
+        theme,
+        concept,
+        notes
+      };
+
+      // Buat gambar Order Berhasil ✅ & tampilkan di bawah format order
+      const receiptDataUrl = generateOrderSuccessCanvasImage(orderData);
+      const receiptPreview = document.getElementById('orderReceiptImagePreview');
+      const receiptBox = document.getElementById('orderSuccessReceiptBox');
+      receiptPreview.src = receiptDataUrl;
+      receiptBox.classList.remove('hidden');
+
+      // Tambahkan langsung ke Live List Buyer di halaman utama
+      const liveOrders = getLiveOrders();
+      liveOrders.unshift({
+        username: buyer.username,
+        packageName: packageName,
+        concept: concept,
+        time: 'Baru saja'
+      });
+      saveLiveOrders(liveOrders.slice(0, 18));
+      renderLiveBuyersFeed();
+
+      // Kirim Format & Gambar Order Berhasil ke Webhook Order
+      const receiptBlob = dataURLToBlob(receiptDataUrl);
+      const orderWebhookPayload = {
+        username: 'Sleath.website Order',
+        content: `🛒 **ORDER WEBSITE BARU MASUK (${orderId}) — ORDER BERHASIL ✅**`,
+        embeds: [{
+          title: '🔥 Pesanan Jasa Pembuatan Website Baru',
+          color: 14753096,
+          fields: [
+            { name: 'ID Order', value: orderId, inline: true },
+            { name: 'Username Web Buyer', value: buyer.username, inline: true },
+            { name: 'Username Discord', value: discordUsername, inline: true },
+            { name: 'Paket Pilihan', value: `${packageName} (${formatRupiah(price)})`, inline: false },
+            { name: 'Tema Website', value: theme, inline: true },
+            { name: 'Konsep Website', value: concept, inline: true },
+            { name: 'Catatan Request', value: notes, inline: false }
+          ],
+          footer: { text: 'Sleath.website • Pembayaran Lunas via Saldo Akun' },
+          timestamp: new Date().toISOString()
+        }]
+      };
+
+      await sendDiscordWebhookWithFile(WEBHOOK_ORDER_WEBSITE, orderWebhookPayload, receiptBlob, `ORDER-BERHASIL-${orderId}.png`);
+
+      btn.disabled = false;
+      btn.textContent = 'Bayar dengan Saldo & Kirim Order';
+      showToast('Order berhasil! Struk gambar & format terkirim ke Sleath.', 'success');
+    }
+
+    // ==========================================
+    // 4. RATING BINTANG 1 - 5 & ULASAN
+    // ==========================================
+    let selectedStarValue = 5;
+
+    function selectRatingStar(val) {
+      selectedStarValue = val;
+      const labels = {
+        1: '1 / 5 Bintang — Kurang Puas',
+        2: '2 / 5 Bintang — Cukup',
+        3: '3 / 5 Bintang — Lumayan Bagus',
+        4: '4 / 5 Bintang — Bagus & Keren!',
+        5: '5 / 5 Bintang — Sangat Puas!'
+      };
+      document.getElementById('starLabelText').textContent = labels[val] || `${val} / 5 Bintang`;
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        const s = Number(btn.getAttribute('data-star'));
+        btn.className = s <= val
+          ? 'star-btn text-amber-400 transition transform hover:scale-110'
+          : 'star-btn text-rose-900 transition transform hover:scale-110';
+      });
+    }
+
+    async function handleRatingSubmit(e) {
+      e.preventDefault();
+      const buyer = getActiveBuyer();
+      const reviewText = document.getElementById('ratingReviewInput').value.trim();
+      if (!reviewText) return;
+
+      const btn = document.getElementById('ratingSubmitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Mengirim Ulasan...';
+
+      const starsVisual = '⭐'.repeat(selectedStarValue) + '☆'.repeat(5 - selectedStarValue);
+
+      await sendDiscordWebhookJSON(WEBHOOK_RATING, {
+        username: 'Sleath.website Rating',
+        embeds: [{
+          title: '⭐ Rating & Ulasan Buyer Sleath.website',
+          color: 16098851,
+          fields: [
+            { name: 'Buyer', value: buyer ? buyer.username : 'Guest Buyer', inline: true },
+            { name: 'Rating', value: `${starsVisual} (${selectedStarValue}/5)`, inline: true },
+            { name: 'Ulasan', value: reviewText, inline: false }
+          ],
+          timestamp: new Date().toISOString()
+        }]
+      });
+
+      btn.disabled = false;
+      btn.textContent = 'Kirim Rating & Ulasan';
+      document.getElementById('ratingReviewInput').value = '';
+      closeModal('ratingModal');
+      showToast('Terima kasih! Rating & ulasan Anda telah terkirim.', 'success');
+    }
+
+    // ==========================================
+    // 5. RENDER LIVE LIST BUYER WEBSITE
+    // ==========================================
+    function renderLiveBuyersFeed() {
+      const container = document.getElementById('liveBuyersListContainer');
+      const badge = document.getElementById('liveBuyerCountBadge');
+      if (!container) return;
+
+      const orders = getLiveOrders();
+      if (badge) badge.textContent = `${orders.length} BUYER`;
+
+      container.innerHTML = orders.map((item) => `
+        <div class="p-3.5 rounded-2xl bg-black/75 border border-rose-500/30 flex items-center justify-between gap-3 hover:border-rose-500/70 transition">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-rose-950 border border-rose-500/50 flex items-center justify-center text-sm shrink-0">
+              💀
+            </div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-white truncate">${item.username}</div>
+              <div class="text-[11px] text-rose-300/80 truncate">${item.concept} • ${item.packageName}</div>
+            </div>
+          </div>
+          <span class="px-2 py-1 rounded-lg text-[10px] font-bold bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 shrink-0">
+            ${item.time || 'Selesai'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    // ==========================================
+    // 6. ANIMASI TULANG & TENGKORAK BERJATUHAN (CANVAS)
+    // ==========================================
+    function initFallingBonesAnimation() {
+      const canvas = document.getElementById('boneRainCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      const particles = [];
+      const count = Math.min(34, Math.max(18, Math.floor(window.innerWidth / 42)));
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          size: 11 + Math.random() * 12,
+          speedY: 0.75 + Math.random() * 1.45,
+          speedX: (Math.random() - 0.5) * 0.45,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.025,
+          alpha: 0.16 + Math.random() * 0.24,
+          isSkull: i % 5 === 0
+        });
+      }
+
+      function drawBone(p) {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.globalAlpha = p.alpha;
+
+        if (p.isSkull) {
+          // Mini tengkorak
+          ctx.fillStyle = '#fda4af';
+          ctx.beginPath();
+          ctx.arc(0, -2, p.size * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(-p.size * 0.3, 2, p.size * 0.6, p.size * 0.35);
+          ctx.fillStyle = '#070203';
+          ctx.beginPath();
+          ctx.arc(-p.size * 0.2, -2, p.size * 0.13, 0, Math.PI * 2);
+          ctx.arc(p.size * 0.2, -2, p.size * 0.13, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Tulang kartun berjatuhan
+          const len = p.size * 1.3;
+          const r = p.size * 0.26;
+          ctx.fillStyle = '#fecdd3';
+          ctx.fillRect(-len / 2, -r * 0.65, len, r * 1.3);
+
+          ctx.beginPath();
+          ctx.arc(-len / 2, -r * 0.65, r, 0, Math.PI * 2);
+          ctx.arc(-len / 2, r * 0.65, r, 0, Math.PI * 2);
+          ctx.arc(len / 2, -r * 0.65, r, 0, Math.PI * 2);
+          ctx.arc(len / 2, r * 0.65, r, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        function safeSetItem(key, value) {
-            try {
-                if (window.localStorage) {
-                    window.localStorage.setItem(key, value);
-                    return true;
-                }
-            } catch (_) {}
-            memoryStorageFallback[key] = String(value);
-            return false;
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+
+          if (p.y > canvas.height + 30) {
+            p.y = -30;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 30) p.x = -30;
+          if (p.x < -30) p.x = canvas.width + 30;
+
+          drawBone(p);
         }
-
-        function safeRemoveItem(key) {
-            try {
-                if (window.localStorage) {
-                    window.localStorage.removeItem(key);
-                }
-            } catch (_) {}
-            delete memoryStorageFallback[key];
-        }
-
-        function formatRupiah(num) {
-            const val = Number(num || 0);
-            return 'Rp ' + val.toLocaleString('id-ID');
-        }
-
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function showToast(message, type = 'info') {
-            try {
-                const container = document.getElementById('toastContainer');
-                if (!container) return;
-                const borderColor = type === 'success'
-                    ? 'border-emerald-500/70 bg-emerald-950/95 text-emerald-100'
-                    : type === 'error'
-                        ? 'border-red-500/70 bg-red-950/95 text-red-100'
-                        : 'border-red-600/60 bg-zinc-950/95 text-zinc-100';
-                const icon = type === 'success'
-                    ? 'fa-circle-check text-emerald-400'
-                    : type === 'error'
-                        ? 'fa-circle-exclamation text-red-400'
-                        : 'fa-skull text-red-400';
-
-                const toast = document.createElement('div');
-                toast.className = `pointer-events-auto p-3.5 rounded-2xl border ${borderColor} backdrop-blur-md shadow-2xl text-xs flex items-start gap-2.5 transition-all duration-300`;
-                toast.innerHTML = `
-                    <i class="fa-solid ${icon} text-sm mt-0.5 shrink-0"></i>
-                    <div class="flex-1 leading-relaxed">${message}</div>
-                `;
-                container.appendChild(toast);
-                setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transform = 'translateY(8px)';
-                    setTimeout(() => toast.remove(), 300);
-                }, 4200);
-            } catch (_) {}
-        }
-
-        function fileToBase64(file) {
-            return new Promise((resolve) => {
-                try {
-                    const reader = new FileReader();
-                    reader.onload = () => resolve(reader.result || '');
-                    reader.onerror = () => resolve('');
-                    reader.readAsDataURL(file);
-                } catch (_) {
-                    resolve('');
-                }
-            });
-        }
-
-        function dataURLToBlob(dataURL) {
-            try {
-                const parts = String(dataURL).split(',');
-                const mimeMatch = parts[0].match(/:(.*?);/);
-                const mime = mimeMatch ? mimeMatch[1] : 'image/png';
-                const binary = atob(parts[1] || '');
-                const array = new Uint8Array(binary.length);
-                for (let i = 0; i < binary.length; i++) {
-                    array[i] = binary.charCodeAt(i);
-                }
-                return new Blob([array], { type: mime });
-            } catch (_) {
-                return null;
-            }
-        }
-
-        function previewUploadedImage(input, previewId) {
-            try {
-                const previewEl = document.getElementById(previewId);
-                if (!previewEl) return;
-                const file = input && input.files ? input.files[0] : null;
-                if (!file) {
-                    previewEl.classList.add('hidden');
-                    previewEl.removeAttribute('src');
-                    return;
-                }
-                const reader = new FileReader();
-                reader.onload = () => {
-                    previewEl.src = reader.result;
-                    previewEl.classList.remove('hidden');
-                };
-                reader.readAsDataURL(file);
-            } catch (_) {}
-        }
-
-        async function postToDiscordWebhook(webhookUrl, embedObj, fileBlob = null, fileName = 'attachment.png', contentText = '') {
-            try {
-                if (!webhookUrl || !webhookUrl.startsWith('https://discord.com/api/webhooks/')) {
-                    return false;
-                }
-                if (fileBlob) {
-                    const formData = new FormData();
-                    if (contentText) {
-                        formData.append('content', contentText);
-                    }
-                    formData.append('username', 'Sleath.website');
-                    formData.append('payload_json', JSON.stringify({
-                        username: 'Sleath.website',
-                        embeds: embedObj ? [embedObj] : []
-                    }));
-                    formData.append('file', fileBlob, fileName);
-                    const resp = await fetch(webhookUrl, { method: 'POST', body: formData });
-                    return resp.ok;
-                } else {
-                    const payload = {
-                        username: 'Sleath.website',
-                        embeds: embedObj ? [embedObj] : []
-                    };
-                    if (contentText) payload.content = contentText;
-                    const resp = await fetch(webhookUrl, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    return resp.ok;
-                }
-            } catch (err) {
-                console.warn('Webhook send warning:', err);
-                return false;
-            }
-        }
-
-        // ==========================================
-        // 2. DATA STORAGE HELPERS
-        // ==========================================
-        function getBuyers() {
-            try {
-                const raw = safeGetItem(STORAGE_KEYS.BUYERS);
-                const parsed = raw ? JSON.parse(raw) : {};
-                return parsed && typeof parsed === 'object' ? parsed : {};
-            } catch (_) {
-                return {};
-            }
-        }
-
-        function saveBuyers(buyersObj) {
-            safeSetItem(STORAGE_KEYS.BUYERS, JSON.stringify(buyersObj || {}));
-        }
-
-        function getSessionUsername() {
-            try {
-                return safeGetItem(STORAGE_KEYS.SESSION_BUYER) || '';
-            } catch (_) {
-                return '';
-            }
-        }
-
-        function setSessionUsername(username) {
-            if (username) {
-                safeSetItem(STORAGE_KEYS.SESSION_BUYER, String(username));
-            } else {
-                safeRemoveItem(STORAGE_KEYS.SESSION_BUYER);
-            }
-        }
-
-        function getActiveBuyer() {
-            const username = getSessionUsername();
-            if (!username) return null;
-            const buyers = getBuyers();
-            return buyers[username] || null;
-        }
-
-        function getTopupRequests() {
-            try {
-                const raw = safeGetItem(STORAGE_KEYS.TOPUPS);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function saveTopupRequests(list) {
-            safeSetItem(STORAGE_KEYS.TOPUPS, JSON.stringify(list || []));
-        }
-
-        function getWebOrders() {
-            try {
-                const raw = safeGetItem(STORAGE_KEYS.ORDERS);
-                if (!raw) {
-                    const initialOrders = [
-                        {
-                            id: 'WEB-882104',
-                            username: 'RakaGTPS',
-                            discord: '@rakagtps',
-                            packageKey: 'PRO',
-                            packageName: 'Paket Pro / Katalog & Store',
-                            price: 50000,
-                            theme: 'Merah Tengkorak (Dark Crimson)',
-                            concept: 'Web GTPS (Growtopia Private Server)',
-                            notes: 'Web server GTPS + fitur vote & topup',
-                            status: 'Web Selesai / Aktif',
-                            createdAt: '05/12/2026 20:15'
-                        },
-                        {
-                            id: 'WEB-882105',
-                            username: 'NadiaStore',
-                            discord: '@nadiastore',
-                            packageKey: 'CUSTOM',
-                            packageName: 'Paket Custom / Full Fitur',
-                            price: 100000,
-                            theme: 'Hitam Emas Mewah (Luxury Gold)',
-                            concept: 'Toko Online / E-Commerce',
-                            notes: 'Katalog produk lengkap & kalkulator harga',
-                            status: 'Web Selesai / Aktif',
-                            createdAt: '05/12/2026 21:40'
-                        },
-                        {
-                            id: 'WEB-882106',
-                            username: 'VexxTopup',
-                            discord: '@vexx.id',
-                            packageKey: 'STARTER',
-                            packageName: 'Paket Starter / Link Bio',
-                            price: 30000,
-                            theme: 'Dark Neon Cyber (Hitam & Merah/Cyan)',
-                            concept: 'Link Bio / Personal Branding / Sosmed',
-                            notes: 'Link bio store topup & kontak WhatsApp',
-                            status: 'Web Selesai / Aktif',
-                            createdAt: '06/12/2026 01:12'
-                        }
-                    ];
-                    saveWebOrders(initialOrders);
-                    return initialOrders;
-                }
-                const parsed = JSON.parse(raw);
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function saveWebOrders(list) {
-            safeSetItem(STORAGE_KEYS.ORDERS, JSON.stringify(list || []));
-        }
-
-        function getReviews() {
-            try {
-                const raw = safeGetItem(STORAGE_KEYS.REVIEWS);
-                const parsed = raw ? JSON.parse(raw) : [];
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (_) {
-                return [];
-            }
-        }
-
-        function saveReviews(list) {
-            safeSetItem(STORAGE_KEYS.REVIEWS, JSON.stringify(list || []));
-        }
-
-        // ==========================================
-        // 3. FALLING BONES & SKULLS BACKGROUND CANVAS
-        // ==========================================
-        function initFallingBonesAnimation() {
-            try {
-                const canvas = document.getElementById('boneRainCanvas');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                if (!ctx) return;
-
-                let width = (canvas.width = window.innerWidth || 800);
-                let height = (canvas.height = window.innerHeight || 600);
-
-                window.addEventListener('resize', () => {
-                    width = canvas.width = window.innerWidth || 800;
-                    height = canvas.height = window.innerHeight || 600;
-                });
-
-                const itemCount = Math.min(30, Math.max(14, Math.floor(width / 50)));
-                const items = Array.from({ length: itemCount }, (_, idx) => ({
-                    x: Math.random() * width,
-                    y: Math.random() * height,
-                    speedY: 0.65 + Math.random() * 1.2,
-                    speedX: (Math.random() - 0.5) * 0.45,
-                    rotation: Math.random() * Math.PI * 2,
-                    rotSpeed: (Math.random() - 0.5) * 0.025,
-                    scale: 0.55 + Math.random() * 0.65,
-                    alpha: 0.14 + Math.random() * 0.2,
-                    kind: idx % 2 === 0 ? 'bone' : 'skull'
-                }));
-
-                function drawBone(c, s) {
-                    c.strokeStyle = 'rgba(244, 244, 245, 0.8)';
-                    c.fillStyle = 'rgba(239, 68, 68, 0.78)';
-                    c.lineWidth = 4 * s;
-                    c.lineCap = 'round';
-                    c.beginPath();
-                    c.moveTo(-16 * s, 0);
-                    c.lineTo(16 * s, 0);
-                    c.stroke();
-
-                    const knobs = [
-                        [-18 * s, -4 * s], [-18 * s, 4 * s],
-                        [18 * s, -4 * s], [18 * s, 4 * s]
-                    ];
-                    knobs.forEach(([kx, ky]) => {
-                        c.beginPath();
-                        c.arc(kx, ky, 4.5 * s, 0, Math.PI * 2);
-                        c.fill();
-                    });
-                }
-
-                function drawMiniSkull(c, s) {
-                    c.fillStyle = 'rgba(127, 29, 29, 0.6)';
-                    c.strokeStyle = 'rgba(248, 113, 113, 0.85)';
-                    c.lineWidth = 2.2 * s;
-                    c.beginPath();
-                    c.arc(0, -2 * s, 11 * s, Math.PI * 0.85, Math.PI * 2.15);
-                    c.lineTo(7 * s, 10 * s);
-                    c.lineTo(-7 * s, 10 * s);
-                    c.closePath();
-                    c.fill();
-                    c.stroke();
-
-                    c.fillStyle = 'rgba(255, 42, 85, 0.95)';
-                    c.beginPath();
-                    c.arc(-4.2 * s, -2 * s, 2.8 * s, 0, Math.PI * 2);
-                    c.arc(4.2 * s, -2 * s, 2.8 * s, 0, Math.PI * 2);
-                    c.fill();
-                }
-
-                function step() {
-                    ctx.clearRect(0, 0, width, height);
-                    for (const it of items) {
-                        it.y += it.speedY;
-                        it.x += it.speedX;
-                        it.rotation += it.rotSpeed;
-
-                        if (it.y > height + 40) {
-                            it.y = -35;
-                            it.x = Math.random() * width;
-                        }
-                        if (it.x < -40) it.x = width + 30;
-                        if (it.x > width + 40) it.x = -30;
-
-                        ctx.save();
-                        ctx.globalAlpha = it.alpha;
-                        ctx.translate(it.x, it.y);
-                        ctx.rotate(it.rotation);
-                        if (it.kind === 'bone') drawBone(ctx, it.scale);
-                        else drawMiniSkull(ctx, it.scale);
-                        ctx.restore();
-                    }
-                    requestAnimationFrame(step);
-                }
-
-                requestAnimationFrame(step);
-            } catch (_) {}
-        }
-
-        // ==========================================
-        // 4. BUYER AUTH GATE (REGISTER / LOGIN -> MAIN PAGE)
-        // ==========================================
-        function switchGateAuthTab(mode) {
-            currentAuthMode = mode === 'login' ? 'login' : 'register';
-            const regBtn = document.getElementById('gateTabRegister');
-            const logBtn = document.getElementById('gateTabLogin');
-            const submitBtn = document.getElementById('gateSubmitBtn');
-
-            if (currentAuthMode === 'register') {
-                regBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-red-600 text-white shadow-crimson-glow transition';
-                logBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold text-zinc-400 hover:text-white transition';
-                if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-fire"></i> <span>Daftar &amp; Masuk Web</span>`;
-            } else {
-                logBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-gradient-to-r from-red-700 to-red-600 text-white shadow-crimson-glow transition';
-                regBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold text-zinc-400 hover:text-white transition';
-                if (submitBtn) submitBtn.innerHTML = `<i class="fa-solid fa-right-to-bracket"></i> <span>Login &amp; Masuk Web</span>`;
-            }
-        }
-
-        function showMainAppScreen() {
-            const authGate = document.getElementById('authGateView');
-            const mainApp = document.getElementById('mainAppView');
-
-            if (authGate) {
-                authGate.classList.add('hidden');
-                authGate.style.display = 'none';
-            }
-            if (mainApp) {
-                mainApp.classList.remove('hidden');
-                mainApp.style.display = 'block';
-            }
-
-            try {
-                refreshMainDashboardUI();
-            } catch (err) {
-                console.warn('UI refresh fallback:', err);
-                showFatalErrorFallback('Sebagian data diperbarui dalam mode aman.');
-            }
-        }
-
-        function showAuthGateScreen() {
-            const authGate = document.getElementById('authGateView');
-            const mainApp = document.getElementById('mainAppView');
-
-            if (mainApp) {
-                mainApp.classList.add('hidden');
-                mainApp.style.display = 'none';
-            }
-            if (authGate) {
-                authGate.classList.remove('hidden');
-                authGate.style.display = 'flex';
-            }
-        }
-
-        function handleGateAuthSubmit(e) {
-            e.preventDefault();
-            try {
-                const usernameInput = document.getElementById('gateUsername');
-                const passwordInput = document.getElementById('gatePassword');
-                const username = (usernameInput ? usernameInput.value : '').trim();
-                const password = passwordInput ? passwordInput.value : '';
-
-                if (!username || username.length < 3) {
-                    showToast('Username minimal <b>3 karakter</b>!', 'error');
-                    return;
-                }
-                if (!password || password.length < 3) {
-                    showToast('Password minimal <b>3 karakter</b>!', 'error');
-                    return;
-                }
-
-                const buyers = getBuyers();
-                const nowStr = new Date().toLocaleString('id-ID');
-
-                if (currentAuthMode === 'register') {
-                    if (buyers[username]) {
-                        showToast('Username sudah dipakai! Silakan pilih tab <b>Login Buyer</b> atau ganti username lain.', 'error');
-                        return;
-                    }
-                    buyers[username] = {
-                        username,
-                        password,
-                        saldo: 0,
-                        createdAt: nowStr
-                    };
-                    saveBuyers(buyers);
-                    setSessionUsername(username);
-                    showMainAppScreen();
-                    showToast(`Register berhasil! Selamat datang di <b>Sleath.website</b>, <b>${escapeHtml(username)}</b>!`, 'success');
-                } else {
-                    const existing = buyers[username];
-                    if (!existing) {
-                        showToast('Username belum terdaftar! Silakan klik tab <b>Register Buyer</b> dulu.', 'error');
-                        return;
-                    }
-                    if (existing.password !== password) {
-                        showToast('Password salah! Periksa kembali password kamu.', 'error');
-                        return;
-                    }
-                    setSessionUsername(username);
-                    showMainAppScreen();
-                    showToast(`Login berhasil! Halo kembali, <b>${escapeHtml(username)}</b>.`, 'success');
-                }
-            } catch (err) {
-                console.error('Auth error:', err);
-                showFatalErrorFallback('Terjadi kendala saat login, namun tampilan tetap dipulihkan.');
-            }
-        }
-
-        function logoutBuyer() {
-            setSessionUsername('');
-            showAuthGateScreen();
-            showToast('Kamu telah keluar dari akun buyer.', 'info');
-        }
-
-        function checkBuyerAccessGate() {
-            const activeBuyer = getActiveBuyer();
-            if (activeBuyer) {
-                showMainAppScreen();
-            } else {
-                showAuthGateScreen();
-            }
-        }
-
-        function refreshMainDashboardUI() {
-            const buyer = getActiveBuyer();
-            const navUsername = document.getElementById('navBuyerUsername');
-            const navSaldo = document.getElementById('navBuyerSaldo');
-            const orderModalSaldo = document.getElementById('orderModalSaldoText');
-
-            if (buyer) {
-                if (navUsername) navUsername.textContent = buyer.username;
-                if (navSaldo) navSaldo.textContent = formatRupiah(buyer.saldo);
-                if (orderModalSaldo) orderModalSaldo.textContent = formatRupiah(buyer.saldo);
-            }
-
-            renderLiveBuyersFeed();
-            renderBuyerTopupHistory();
-            if (isOwnerLoggedIn) {
-                renderOwnerDashboardLists();
-            }
-        }
-
-        // ==========================================
-        // 5. MODAL 1: TOP-UP QRIS POPUP & WEBHOOK 1
-        // ==========================================
-        function openTopupModal() {
-            const modal = document.getElementById('topupModal');
-            if (modal) modal.classList.remove('hidden');
-            renderBuyerTopupHistory();
-        }
-
-        function closeTopupModal() {
-            const modal = document.getElementById('topupModal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function setTopupAmount(amount) {
-            const input = document.getElementById('topupAmountInput');
-            if (input) input.value = amount;
-        }
-
-        async function handleTopupSubmit(e) {
-            e.preventDefault();
-            try {
-                const buyer = getActiveBuyer();
-                if (!buyer) {
-                    showToast('Silakan login buyer terlebih dahulu!', 'error');
-                    return;
-                }
-
-                const amountInput = document.getElementById('topupAmountInput');
-                const fileInput = document.getElementById('topupProofFile');
-                const submitBtn = document.getElementById('submitTopupBtn');
-
-                const amount = Number(amountInput ? amountInput.value : 0);
-                if (isNaN(amount) || amount < 30000) {
-                    showToast('Nominal top-up minimal <b>Rp30.000</b>!', 'error');
-                    return;
-                }
-
-                const file = fileInput && fileInput.files ? fileInput.files[0] : null;
-                if (!file) {
-                    showToast('Wajib upload gambar bukti transfer QRIS!', 'error');
-                    return;
-                }
-
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Mengirim Bukti TF...</span>`;
-                }
-
-                const proofBase64 = await fileToBase64(file);
-                const topupId = 'TOP-' + Math.floor(100000 + Math.random() * 900000);
-                const nowStr = new Date().toLocaleString('id-ID');
-                const websiteLink = window.location.href;
-
-                const topups = getTopupRequests();
-                topups.unshift({
-                    id: topupId,
-                    username: buyer.username,
-                    amount,
-                    proofBase64,
-                    status: 'PENDING',
-                    createdAt: nowStr
-                });
-                saveTopupRequests(topups);
-
-                // Send notification + proof image + direct website link to Webhook 1
-                const embed = {
-                    title: '🔔 PENGAJUAN TOP-UP QRIS BARU (MENUNGGU KONFIRMASI OWNER)',
-                    color: 15548997,
-                    description: `Buyer **${buyer.username}** telah mengirim bukti transfer QRIS.\n\n👉 **Link Website Konfirmasi Owner:**\n${websiteLink}\n*(Klik link di atas -> tekan **Owner Login** -> masukkan password Owner untuk konfirmasi saldo)*`,
-                    fields: [
-                        { name: 'ID Top-Up', value: `\`${topupId}\``, inline: true },
-                        { name: 'Username Buyer', value: `**${buyer.username}**`, inline: true },
-                        { name: 'Nominal Top-Up', value: `**${formatRupiah(amount)}**`, inline: true },
-                        { name: 'Status Saldo', value: '⏳ Menunggu ACC Owner', inline: true },
-                        { name: 'Waktu Kirim', value: nowStr, inline: true }
-                    ],
-                    footer: { text: 'Sleath.website • Konfirmasi Khusus Owner' }
-                };
-
-                const blob = proofBase64 ? dataURLToBlob(proofBase64) : file;
-                await postToDiscordWebhook(
-                    WEBHOOK_TOPUP_PENDING,
-                    embed,
-                    blob,
-                    `bukti_tf_${topupId}.png`,
-                    `🚨 **Top-Up Baru Masuk!** Link Konfirmasi Owner: ${websiteLink}`
-                );
-
-                if (fileInput) fileInput.value = '';
-                const previewEl = document.getElementById('topupProofPreview');
-                if (previewEl) previewEl.classList.add('hidden');
-
-                renderBuyerTopupHistory();
-                if (isOwnerLoggedIn) renderOwnerDashboardLists();
-
-                showToast('Bukti TF berhasil dikirim ke Admin! Saldo akan masuk setelah dikonfirmasi oleh <b>Owner</b>.', 'success');
-
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Kirim Bukti Top-Up ke Admin</span>`;
-                }
-            } catch (err) {
-                console.error('Topup submit error:', err);
-                showToast('Gagal memproses pengajuan top-up. Silakan coba lagi.', 'error');
-                const submitBtn = document.getElementById('submitTopupBtn');
-                if (submitBtn) {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> <span>Kirim Bukti Top-Up ke Admin</span>`;
-                }
-            }
-        }
-
-        function renderBuyerTopupHistory() {
-            const container = document.getElementById('buyerTopupHistoryList');
-            const buyer = getActiveBuyer();
-            if (!container || !buyer) return;
-
-            const mine = getTopupRequests().filter((t) => t.username === buyer.username);
-            if (mine.length === 0) {
-                container.innerHTML = `<div class="text-zinc-500 text-center py-2">Belum ada riwayat top-up.</div>`;
-                return;
-            }
-
-            container.innerHTML = mine.map((t) => {
-                const badge = t.status === 'CONFIRMED'
-                    ? `<span class="px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-500/40 font-bold text-[10px]">Dikonfirmasi ✅</span>`
-                    : t.status === 'REJECTED'
-                        ? `<span class="px-2 py-0.5 rounded-full bg-red-950 text-red-400 border border-red-500/40 font-bold text-[10px]">Ditolak ❌</span>`
-                        : `<span class="px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-500/40 font-bold text-[10px]">Menunggu Owner ⏳</span>`;
-
-                return `
-                    <div class="p-2.5 rounded-xl bg-black/70 border border-red-900/40 flex items-center justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-white">${formatRupiah(t.amount)} <span class="text-[10px] text-zinc-500">(${escapeHtml(t.id)})</span></div>
-                            <div class="text-[10px] text-zinc-400">${escapeHtml(t.createdAt)}</div>
-                        </div>
-                        <div>${badge}</div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // ==========================================
-        // 6. MODAL 2: ORDER WEBSITE + CANVAS "ORDER BERHASIL ✅" + WEBHOOK ORDER
-        // ==========================================
-        function openOrderModal(packageKey = 'PRO') {
-            const modal = document.getElementById('orderModal');
-            const select = document.getElementById('orderPackageSelect');
-            const successBox = document.getElementById('orderSuccessImageContainer');
-
-            if (select && PACKAGES[packageKey]) {
-                select.value = packageKey;
-            }
-            if (successBox) {
-                successBox.classList.add('hidden');
-            }
-            updateOrderModalPackageInfo();
-            if (modal) modal.classList.remove('hidden');
-        }
-
-        function closeOrderModal() {
-            const modal = document.getElementById('orderModal');
-            if (modal) modal.classList.add('hidden');
-        }
-
-        function updateOrderModalPackageInfo() {
-            const buyer = getActiveBuyer();
-            const saldoEl = document.getElementById('orderModalSaldoText');
-            if (saldoEl && buyer) {
-                saldoEl.textContent = formatRupiah(buyer.saldo);
-            }
-        }
-
-        function generateOrderSuccessCanvasImage(orderData) {
-            return new Promise((resolve) => {
-                try {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 900;
-                    canvas.height = 500;
-                    const ctx = canvas.getContext('2d');
-
-                    // Background Dark Crimson Gradient
-                    const bgGrad = ctx.createLinearGradient(0, 0, 900, 500);
-                    bgGrad.addColorStop(0, '#190508');
-                    bgGrad.addColorStop(0.5, '#0b0304');
-                    bgGrad.addColorStop(1, '#26070c');
-                    ctx.fillStyle = bgGrad;
-                    ctx.fillRect(0, 0, 900, 500);
-
-                    // Outer Crimson Border
-                    ctx.strokeStyle = '#ef4444';
-                    ctx.lineWidth = 6;
-                    ctx.strokeRect(18, 18, 864, 464);
-
-                    // Top Accent Bar
-                    ctx.fillStyle = '#dc2626';
-                    ctx.fillRect(18, 18, 864, 14);
-
-                    // Header Brand
-                    ctx.fillStyle = '#fca5a5';
-                    ctx.font = 'bold 20px Inter, sans-serif';
-                    ctx.fillText('SLEATH.WEBSITE • OFFICIAL ORDER RECEIPT', 48, 72);
-
-                    // Big "ORDER BERHASIL ✅" Title
-                    ctx.fillStyle = '#10b981';
-                    ctx.font = '900 44px Inter, sans-serif';
-                    ctx.fillText('ORDER BERHASIL ✅', 48, 132);
-
-                    // Divider Line
-                    ctx.strokeStyle = 'rgba(239, 68, 68, 0.45)';
-                    ctx.lineWidth = 2;
-                    ctx.beginPath();
-                    ctx.moveTo(48, 156);
-                    ctx.lineTo(852, 156);
-                    ctx.stroke();
-
-                    // Order Details Rows
-                    const rows = [
-                        ['ID Order', orderData.id],
-                        ['Buyer Web', orderData.username],
-                        ['Username Discord', orderData.discord],
-                        ['Paket Dipilih', `${orderData.packageName} (${formatRupiah(orderData.price)})`],
-                        ['Tema Warna Web', orderData.theme],
-                        ['Konsep Website', orderData.concept],
-                        ['Waktu Transaksi', orderData.createdAt]
-                    ];
-
-                    let y = 202;
-                    rows.forEach(([label, val]) => {
-                        ctx.fillStyle = '#a1a1aa';
-                        ctx.font = '600 19px Inter, sans-serif';
-                        ctx.fillText(label + ':', 48, y);
-
-                        ctx.fillStyle = '#ffffff';
-                        ctx.font = 'bold 19px Inter, sans-serif';
-                        const clippedVal = String(val).length > 46 ? String(val).slice(0, 46) + '...' : String(val);
-                        ctx.fillText(clippedVal, 275, y);
-                        y += 38;
-                    });
-
-                    // Footer Badge
-                    ctx.fillStyle = 'rgba(16, 185, 129, 0.16)';
-                    ctx.fillRect(48, 434, 804, 34);
-                    ctx.fillStyle = '#6ee7b7';
-                    ctx.font = 'bold 15px Inter, sans-serif';
-                    ctx.fillText('STATUS: PEMBAYARAN SALDO TERVERIFIKASI • PESANAN SEDANG DIPROSES SLEATH', 64, 456);
-
-                    const dataUrl = canvas.toDataURL('image/png');
-                    canvas.toBlob((blob) => {
-                        resolve({ dataUrl, blob });
-                    }, 'image/png');
-                } catch (_) {
-                    resolve({ dataUrl: '', blob: null });
-                }
-            });
-        }
-
-        async function handleWebsiteOrderSubmit(e) {
-            e.preventDefault();
-            try {
-                const buyer = getActiveBuyer();
-                if (!buyer) {
-                    showToast('Silakan login terlebih dahulu!', 'error');
-                    return;
-                }
-
-                const pkgKey = document.getElementById('orderPackageSelect').value;
-                const pkg = PACKAGES[pkgKey] || PACKAGES.PRO;
-                const discordUser = document.getElementById('orderDiscordUsername').value.trim();
-                const webTheme = document.getElementById('orderWebTheme').value;
-                const webConcept = document.getElementById('orderWebConcept').value;
-                const notes = document.getElementById('orderNotes').value.trim();
-                const submitBtn = document.getElementById('submitOrderBtn');
-
-                if (!discordUser) {
-                    showToast('Isi username Discord kamu terlebih dahulu!', 'error');
-                    return;
-                }
-
-                if (Number(buyer.saldo) < pkg.price) {
-                    showToast(`Saldo tidak mencukupi! Dibutuhkan <b>${formatRupiah(pkg.price)}</b>, saldo kamu <b>${formatRupiah(buyer.saldo)}</b>. Silakan Topup dulu.`, 'error');
-                    return;
-                }
-
-                if (submitBtn) {
-                    submitBtn.disabled = true;
-                    submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Memproses Order...</span>`;
-                }
-
-                // Deduct buyer balance
-                const buyers = getBuyers();
-                buyers[buyer.username].saldo = Number(buyers[buyer.username].saldo) - pkg.price;
-                saveBuyers(buyers);
-
-                const orderId = 'WEB-' + Math.floor(100000 + Math.random() * 900000);
-                const nowStr = new Date().toLocaleString('id-ID');
-
-                const newOrder = {
-                    id: orderId,
-                    username: buyer.username,
-                    discord: discordUser,
-                    packageKey: pkg.key,
-                    packageName: pkg.name,
-                    price: pkg.price,
-                    theme: webTheme,
-                    concept: webConcept,
-                    notes: notes || '-',
-                    status: 'Web Selesai / Aktif',
- 
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // ==========================================
+    // INISIALISASI HALAMAN SAAT DIBUKA
+    // ==========================================
+    document.addEventListener('DOMContentLoaded', () => {
+      initFallingBonesAnimation();
+      const activeBuyer = getActiveBuyer();
+      if (activeBuyer) {
+        showMainAppScreen();
+      } else {
+        switchAuthTab('register');
+      }
+    });
+  </script>
+</body>
+</html>
