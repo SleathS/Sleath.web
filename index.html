@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Orbitron:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-gray: #111317;
+      --bg-gray: #d1d5db;
       --surface-gray: #1c1f26;
       --border-gray: #343944;
     }
@@ -23,7 +23,7 @@
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: #111317;
+      background-color: #d1d5db;
       color: #f3f4f6;
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
@@ -47,11 +47,11 @@
     }
 
     .gray-grid {
-      background-color: #111317;
+      background-color: #d1d5db;
       background-image:
-        radial-gradient(circle at 50% 6%, rgba(156, 163, 175, 0.14), transparent 55%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        radial-gradient(circle at 50% 6%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(to right, rgba(31, 41, 55, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 41, 55, 0.08) 1px, transparent 1px);
       background-size: 100% 100%, 42px 42px, 42px 42px;
     }
 
@@ -79,7 +79,6 @@
       animation: eyePulse 1.8s ease-in-out infinite;
     }
 
-    /* Cahaya kilau bergeser dari kanan ke kiri di kotak price list */
     @keyframes sheenRightToLeft {
       0% {
         transform: translateX(180%) skewX(-22deg);
@@ -130,7 +129,7 @@
       background: linear-gradient(155deg, #232730 0%, #181b21 55%, #121419 100%);
       border: 1.5px solid #3c4250;
       box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 18px 40px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(12px);
     }
@@ -139,12 +138,11 @@
       background: linear-gradient(155deg, #2b303c 0%, #1c1f27 55%, #14171d 100%);
       border: 2px solid #6b7280;
       box-shadow:
-        0 20px 46px rgba(0, 0, 0, 0.72),
+        0 20px 46px rgba(0, 0, 0, 0.42),
         0 0 24px rgba(156, 163, 175, 0.14),
         inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
-    /* Lingkaran hijau berkedip mati lalu nyala berulang di pojok kanan atas setiap tombol */
     @keyframes greenLedBlink {
       0%, 42% {
         opacity: 1;
@@ -168,7 +166,7 @@
       background: linear-gradient(180deg, #2c303a 0%, #1b1e24 100%);
       color: #f3f4f6;
       border: 1.5px solid #4b5262;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
     }
 
@@ -183,11 +181,12 @@
       transform: translateY(0);
     }
 
-    .sleath-btn::before {
+    /* Titik hijau berkedip hanya pada tombol Pesan Sekarang di price list */
+    .pricelist-order-btn::before {
       content: "";
       position: absolute;
-      top: 5px;
-      right: 5px;
+      top: 7px;
+      right: 9px;
       width: 7px;
       height: 7px;
       border-radius: 9999px;
@@ -200,7 +199,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(8, 9, 12, 0.86);
+      background: rgba(17, 24, 39, 0.65);
       backdrop-filter: blur(8px);
       z-index: 60;
       display: none;
@@ -219,7 +218,7 @@
       height: 7px;
     }
     ::-webkit-scrollbar-track {
-      background: #111317;
+      background: #d1d5db;
     }
     ::-webkit-scrollbar-thumb {
       background: #4b5563;
@@ -330,20 +329,20 @@
               <div class="text-[10px] uppercase tracking-wider text-gray-400">Saldo Akun</div>
               <div id="navBuyerBalance" class="font-tech font-bold text-xs sm:text-sm text-white">Rp0</div>
             </div>
-            <button type="button" onclick="openTopupModal()" class="px-3 py-1.5 pr-4 rounded-lg text-[11px] font-extrabold uppercase tracking-wider sleath-btn">
+            <button type="button" onclick="openTopupModal()" class="px-3 py-1.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider sleath-btn">
               + Topup
             </button>
           </div>
 
-          <button type="button" onclick="openRatingModal()" class="px-3.5 py-2 pr-4 rounded-xl text-xs font-bold sleath-btn flex items-center gap-1.5">
+          <button type="button" onclick="openRatingModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold sleath-btn flex items-center gap-1.5">
             <span>★</span> Rating
           </button>
 
-          <button type="button" onclick="openOwnerLoginModal()" class="px-3.5 py-2 pr-4 rounded-xl text-xs font-bold sleath-btn">
+          <button type="button" onclick="openOwnerLoginModal()" class="px-3.5 py-2 rounded-xl text-xs font-bold sleath-btn">
             Owner
           </button>
 
-          <button type="button" onclick="logoutBuyer()" class="px-3 py-2 pr-4 rounded-xl text-xs font-semibold sleath-btn" title="Keluar Akun">
+          <button type="button" onclick="logoutBuyer()" class="px-3 py-2 rounded-xl text-xs font-semibold sleath-btn" title="Keluar Akun">
             Keluar
           </button>
         </div>
@@ -377,10 +376,10 @@
         </div>
 
         <div>
-          <h1 class="text-3xl sm:text-5xl font-skull font-black tracking-tight text-white">
+          <h1 class="text-3xl sm:text-5xl font-skull font-black tracking-tight text-gray-900">
             Jasa bikin Website By sleath
           </h1>
-          <p class="text-sm sm:text-base text-gray-300 mt-2 font-medium">
+          <p class="text-sm sm:text-base text-gray-700 mt-2 font-semibold">
             Buat website mu jadi lebih menarik dengan Sleath.website
           </p>
         </div>
@@ -388,32 +387,32 @@
         <!-- TOMBOL SOSMED & KONTAK ADMIN -->
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a href="https://discord.gg/Uz2QYYsJMr" target="_blank" rel="noopener noreferrer"
-            class="px-5 py-3 pr-6 rounded-xl text-xs sm:text-sm font-bold sleath-btn flex items-center gap-2">
+            class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold sleath-btn flex items-center gap-2">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/></svg>
             Join Discord
           </a>
 
           <a href="https://www.tiktok.com/@sleath.id?_r=1&_t=ZS-9Bz7wVOMZ76" target="_blank" rel="noopener noreferrer"
-            class="px-5 py-3 pr-6 rounded-xl text-xs sm:text-sm font-bold sleath-btn flex items-center gap-2">
+            class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold sleath-btn flex items-center gap-2">
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
             TikTok Sleath
           </a>
 
           <a href="https://wa.me/6283893895704" target="_blank" rel="noopener noreferrer"
-            class="px-5 py-3 pr-6 rounded-xl text-xs sm:text-sm font-bold sleath-btn flex items-center gap-2">
+            class="px-5 py-3 rounded-xl text-xs sm:text-sm font-bold sleath-btn flex items-center gap-2">
             <span>💬</span> Contact Admin
           </a>
         </div>
 
         <!-- TOMBOL AKSI CEPAT -->
         <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
-          <button type="button" onclick="openTopupModal()" class="px-4 py-2.5 pr-5 rounded-xl text-xs font-bold sleath-btn">
+          <button type="button" onclick="openTopupModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold sleath-btn">
             💳 Topup Saldo QRIS
           </button>
-          <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)" class="px-4 py-2.5 pr-5 rounded-xl text-xs font-bold sleath-btn">
+          <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)" class="px-4 py-2.5 rounded-xl text-xs font-bold sleath-btn">
             🛒 Form Pesan Website
           </button>
-          <button type="button" onclick="openRatingModal()" class="px-4 py-2.5 pr-5 rounded-xl text-xs font-bold sleath-btn">
+          <button type="button" onclick="openRatingModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold sleath-btn">
             ⭐ Beri Rating & Ulasan
           </button>
         </div>
@@ -424,9 +423,9 @@
       ========================================================== -->
       <section id="pricelistSection" class="space-y-6">
         <div class="text-center">
-          <span class="text-xs font-tech uppercase tracking-[0.2em] text-gray-400">PRICE LIST WEBSITE</span>
-          <h2 class="text-2xl sm:text-3xl font-skull font-black text-white mt-1">Pilih Paket Pembuatan Website</h2>
-          <p class="text-xs sm:text-sm text-gray-300 mt-1">Pembayaran menggunakan saldo akun Sleath.website Anda. Top-up saldo terlebih dahulu jika saldo belum mencukupi.</p>
+          <span class="text-xs font-tech uppercase tracking-[0.2em] text-gray-700 font-bold">PRICE LIST WEBSITE</span>
+          <h2 class="text-2xl sm:text-3xl font-skull font-black text-gray-900 mt-1">Pilih Paket Pembuatan Website</h2>
+          <p class="text-xs sm:text-sm text-gray-700 mt-1">Pembayaran menggunakan saldo akun Sleath.website Anda. Top-up saldo terlebih dahulu jika saldo belum mencukupi.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -468,14 +467,14 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Starter / Link Bio', 30000)"
-              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold sleath-btn">
+              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold sleath-btn pricelist-order-btn">
               Pesan Sekarang
             </button>
           </div>
 
           <!-- PAKET 2 -->
           <div class="sleath-card-popular price-shine-box shine-delay-2 rounded-3xl p-6 flex flex-col justify-between relative">
-            <div class="absolute -top-3.5 right-5 px-3.5 py-1 pr-5 rounded-full text-[11px] font-black uppercase tracking-wider sleath-btn z-20">
+            <div class="absolute -top-3.5 right-5 px-3.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider sleath-btn z-20">
               PALING LARIS
             </div>
 
@@ -515,7 +514,7 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Pro / Katalog & Store', 50000)"
-              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold sleath-btn">
+              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold sleath-btn pricelist-order-btn">
               Pesan Sekarang
             </button>
           </div>
@@ -558,7 +557,7 @@
             </div>
 
             <button type="button" onclick="openOrderModal('Paket Custom / Full Fitur', 100000)"
-              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold sleath-btn">
+              class="relative z-10 mt-7 w-full py-3.5 rounded-2xl text-sm font-bold sleath-btn pricelist-order-btn">
               Pesan Sekarang
             </button>
           </div>
@@ -595,8 +594,8 @@
       <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
         <span>© 2026 <strong class="text-white">Sleath.website</strong> — Jasa bikin Website By sleath</span>
         <div class="flex items-center gap-3">
-          <button type="button" onclick="openOwnerLoginModal()" class="px-3 py-1.5 pr-4 rounded-lg text-xs font-bold sleath-btn">Owner Panel</button>
-          <button type="button" onclick="logoutBuyer()" class="px-3 py-1.5 pr-4 rounded-lg text-xs font-bold sleath-btn">Ganti Akun</button>
+          <button type="button" onclick="openOwnerLoginModal()" class="px-3 py-1.5 rounded-lg text-xs font-bold sleath-btn">Owner Panel</button>
+          <button type="button" onclick="logoutBuyer()" class="px-3 py-1.5 rounded-lg text-xs font-bold sleath-btn">Ganti Akun</button>
         </div>
       </div>
     </footer>
@@ -633,10 +632,10 @@
           <input type="number" id="topupAmountInput" min="30000" step="1000" value="30000" required
             class="w-full px-4 py-3 rounded-xl bg-[#111317] border border-gray-600 text-sm font-bold text-white focus:outline-none focus:border-gray-400" />
           <div class="flex flex-wrap gap-2 mt-2">
-            <button type="button" onclick="setTopupAmount(30000)" class="px-3 py-1.5 pr-4 rounded-lg text-xs font-bold sleath-btn">Rp30.000</button>
-            <button type="button" onclick="setTopupAmount(50000)" class="px-3 py-1.5 pr-4 rounded-lg text-xs font-bold sleath-btn">Rp50.000</button>
-            <button type="button" onclick="setTopupAmount(100000)" class="px-3 py-1.5 pr-4 rounded-lg text-xs font-bold sleath-btn">Rp100.000</button>
-            <button type="button" onclick="setTopupAmount(150000)" class="px-3 py-1.5 pr-4 rounded-lg text-xs font-bold sleath-btn">Rp150.000</button>
+            <button type="button" onclick="setTopupAmount(30000)" class="px-3 py-1.5 rounded-lg text-xs font-bold sleath-btn">Rp30.000</button>
+            <button type="button" onclick="setTopupAmount(50000)" class="px-3 py-1.5 rounded-lg text-xs font-bold sleath-btn">Rp50.000</button>
+            <button type="button" onclick="setTopupAmount(100000)" class="px-3 py-1.5 rounded-lg text-xs font-bold sleath-btn">Rp100.000</button>
+            <button type="button" onclick="setTopupAmount(150000)" class="px-3 py-1.5 rounded-lg text-xs font-bold sleath-btn">Rp150.000</button>
           </div>
         </div>
 
@@ -819,7 +818,7 @@
           <div class="text-xs text-gray-200">
             Status: <span class="font-bold text-green-400">Owner Aktif (Tersimpan Otomatis)</span>
           </div>
-          <button type="button" onclick="lockOwnerPanel()" class="px-3.5 py-1.5 pr-5 rounded-lg text-xs font-bold sleath-btn">
+          <button type="button" onclick="lockOwnerPanel()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold sleath-btn">
             Kunci Panel
           </button>
         </div>
@@ -836,7 +835,7 @@
               class="px-3.5 py-2.5 rounded-xl bg-[#111317] border border-gray-600 text-xs text-white focus:outline-none focus:border-gray-400" />
             <input type="number" id="manualBuyerAmount" required min="1000" step="1000" placeholder="Nominal (Rp)"
               class="px-3.5 py-2.5 rounded-xl bg-[#111317] border border-gray-600 text-xs text-white focus:outline-none focus:border-gray-400" />
-            <button type="submit" class="py-2.5 px-4 pr-5 rounded-xl text-xs font-bold uppercase sleath-btn">
+            <button type="submit" class="py-2.5 px-4 rounded-xl text-xs font-bold uppercase sleath-btn">
               Tambah Saldo
             </button>
           </form>
@@ -1298,10 +1297,10 @@
             </div>
             ${isPending ? `
               <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="confirmTopupByOwner('${item.id}')" class="px-3.5 py-2 pr-5 rounded-xl text-xs font-bold sleath-btn">
+                <button type="button" onclick="confirmTopupByOwner('${item.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold sleath-btn">
                   ✓ Confirm Saldo
                 </button>
-                <button type="button" onclick="rejectTopupByOwner('${item.id}')" class="px-3 py-2 pr-5 rounded-xl text-xs font-bold sleath-btn">
+                <button type="button" onclick="rejectTopupByOwner('${item.id}')" class="px-3 py-2 rounded-xl text-xs font-bold sleath-btn">
                   Tolak
                 </button>
               </div>
@@ -1602,7 +1601,6 @@
       `).join('');
     }
 
-    /* ANIMASI BENTUK KOTAK, SEGITIGA, BULET, DAN X BERJATUHAN */
     function initFallingShapesAnimation() {
       const canvas = document.getElementById('shapeRainCanvas');
       if (!canvas) return;
@@ -1638,7 +1636,7 @@
         ctx.translate(p.x, p.y);
         ctx.rotate(p.angle);
         ctx.globalAlpha = p.alpha;
-        ctx.strokeStyle = '#d1d5db';
+        ctx.strokeStyle = '#374151';
         ctx.lineWidth = 2;
 
         const r = p.size * 0.6;
